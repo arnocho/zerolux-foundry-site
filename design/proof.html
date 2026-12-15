@@ -1,0 +1,49 @@
+<section class="proof block" id="console" aria-labelledby="proof-h">
+  <div class="copy">
+    <h2 id="proof-h">Voyez ce qui<br> a changé.</h2>
+    <p>La console réunit les captures d’écran, les résultats des tests et la revue du code pour chaque modification.</p>
+    <p>Comparez le rendu avant et après. Si la fusion est bloquée, vous voyez quel contrôle a échoué et pourquoi.</p>
+  </div>
+  <div class="comparison" role="group" aria-label="Exemple interactif de la console Foundry">
+    <div class="console-window">
+      <div class="console-head"><svg aria-hidden="true"><use href="#z"/></svg>Console</div>
+      <div class="proof-tabs" role="tablist" aria-label="Détails de la modification">
+        <button id="shots-tab" aria-selected="true" aria-controls="shots" role="tab">Captures</button>
+        <button id="checks-tab" aria-selected="false" aria-controls="checks" role="tab" tabindex="-1">Tests</button>
+        <button id="review-tab" aria-selected="false" aria-controls="verdict" role="tab" tabindex="-1">Revue</button>
+      </div>
+      <div class="proof-body">
+        <div id="shots" class="shots" role="tabpanel" aria-labelledby="shots-tab">
+          <div class="mini">
+            <div class="mini-ui" role="img" aria-label="Réglages avant la modification, en thème clair">
+              <strong>Réglages</strong>
+              <div><svg class="icon"><use href="#person"/></svg>Mon compte</div>
+              <div><svg class="icon"><use href="#globe"/></svg>Langue</div>
+            </div>
+            <span>Avant</span>
+          </div>
+          <div class="mini">
+            <div class="mini-ui night" role="img" aria-label="Réglages après la modification, avec le mode sombre activé">
+              <strong>Réglages</strong>
+              <div><svg class="icon"><use href="#person"/></svg>Mon compte</div>
+              <div><svg class="icon"><use href="#globe"/></svg>Langue</div>
+              <div><svg class="icon"><use href="#moon"/></svg>Mode sombre<i></i></div>
+            </div>
+            <span>Après</span>
+          </div>
+        </div>
+        <div id="checks" role="tabpanel" aria-labelledby="checks-tab" hidden>
+          <div class="test-report"><svg class="icon"><use href="#tick"/></svg>Tests du projet<span>Réussis</span></div>
+          <div class="test-report"><svg class="icon"><use href="#tick"/></svg>Tests indépendants<span>Réussis</span></div>
+          <div class="test-report"><svg class="icon"><use href="#tick"/></svg>Affichage mobile<span>Validé</span></div>
+        </div>
+        <div id="verdict" role="tabpanel" aria-labelledby="review-tab" hidden>
+          <div class="verdict-icon"><svg class="icon"><use href="#tick"/></svg></div>
+          <strong>Code approuvé</strong>
+          <p>Un second agent a relu la version testée. Aucun point bloquant.</p>
+        </div>
+      </div>
+    </div>
+    <span class="legend">Exemple interactif</span>
+  </div>
+</section>
