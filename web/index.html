@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M16 7H96V28L44 70H69L56 93H4V72L56 30H3Z' fill='%23211f24'/%3E%3Cpath d='M78 70H99L86 93H65Z' fill='%23ff570a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./page.css">
+  <link rel="stylesheet" href="./scene.css">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -16,6 +17,10 @@
 <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 9.9 10Z"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.6 20a7.6 6 0 0 1 14.8 0Z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </defs>
 </svg>
 <header>
@@ -41,7 +46,33 @@
     <span class="docker"><svg aria-hidden="true" focusable="false" viewBox="0 0 42 32" fill="currentColor"><path d="M1 16h28c3 0 5-2 5-2q-3-4-1.5-8 4 1 5 5 3-1 5 .4-1 4.4-7 5C31 33 4 37 1 16Z"/><path d="M2 10h5v4H2zm6 0h5v4H8zm6 0h5v4h-5zm6 0h5v4h-5zm6 0h5v4h-5zM8 5h5v4H8zm6 0h5v4h-5zm6 0h5v4h-5zM14 0h5v4h-5z"/></svg>docker</span>
   </div></div>
 </section>
-<section class="destination" tabindex="-1" id="demo" aria-labelledby="demo-h"><h2 id="demo-h">Du ticket à l’écran.</h2></section>
+<section class="destination" tabindex="-1" id="demo" aria-labelledby="demo-h">
+  <span id="replay" aria-hidden="true"></span>
+  <div class="demoHeading">
+    <h2 id="demo-h">Du ticket à l’écran.</h2>
+    <p>Un agent développe la fonctionnalité, un autre vérifie son travail. Foundry lance les tests et fusionne le code validé.</p>
+  </div>
+  <figure class="story" data-part="light">
+    <figcaption class="sr">Exemple animé. Vous demandez un mode sombre sur GitHub. Foundry fait ajouter un interrupteur dans les réglages de l’application.</figcaption>
+    <div class="issue">
+      <div class="request-head"><svg class="gh-icon" aria-hidden="true"><use href="#github"/></svg>Ticket GitHub</div>
+      <strong>Ajouter un mode sombre</strong>
+    </div>
+    <div class="relay" aria-hidden="true">
+      <div class="thread"><i></i></div>
+      <div class="forge"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg><b>Foundry</b></div>
+      <div class="thread output"><i></i></div>
+    </div>
+    <div class="settings" role="group" aria-label="Exemple de réglages de l’application">
+      <div class="settings-head">Réglages</div>
+      <div class="pref"><svg aria-hidden="true" focusable="false" class="icon"><use href="#person"/></svg>Mon compte<svg aria-hidden="true" focusable="false" class="icon arrow"><use href="#chevron"/></svg></div>
+      <div class="pref"><svg aria-hidden="true" focusable="false" class="icon"><use href="#globe"/></svg>Langue<span>Français</span><svg aria-hidden="true" focusable="false" class="icon arrow"><use href="#chevron"/></svg></div>
+      <div class="pref theme-pref"><svg aria-hidden="true" focusable="false" class="icon"><use href="#moon"/></svg>Mode sombre
+        <button type="button" class="theme-switch" role="switch" aria-label="Mode sombre de l’exemple" aria-checked="false"><i></i></button>
+      </div>
+    </div>
+  </figure>
+</section>
 <section class="destination" tabindex="-1" id="fonctionnalites" aria-labelledby="feat-h"><h2 id="feat-h">Gardez la main<br> sur votre backlog.</h2></section>
 <section class="destination" tabindex="-1" id="console" aria-labelledby="proof-h"><h2 id="proof-h">Voyez ce qui<br> a changé.</h2></section>
 <section class="outro">

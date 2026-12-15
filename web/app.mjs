@@ -1,3 +1,4 @@
+import { demo } from './demo.mjs';
 import { clouds } from './art.mjs';
 
 const nav = document.querySelector('#links'), button = document.querySelector('.menu');
@@ -63,3 +64,5 @@ try {
 motion.addEventListener('change', syncMotion);
 document.addEventListener('visibilitychange', visibility);
 visibility();
+
+demo();
