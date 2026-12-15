@@ -1,3 +1,4 @@
+import { features } from './features.mjs';
 import { demo } from './demo.mjs';
 import { clouds } from './art.mjs';
 
@@ -66,3 +67,5 @@ document.addEventListener('visibilitychange', visibility);
 visibility();
 
 demo();
+
+features();
