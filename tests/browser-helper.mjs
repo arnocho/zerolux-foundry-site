@@ -1,9 +1,25 @@
 import { spawn } from 'node:child_process';
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
+import { mkdtemp } from 'node:fs/promises';
+import { resolve as absolute } from 'node:path';
 
 // CDP pipes and intercepted resources keep the browser entirely offline.
 export async function browser() {
+  // Keep the original resource paths, but give each browser its own disposable root.
+  const temporary = await mkdtemp(absolute('.verification-'));
+  const resolve = (...parts) => parts[0] === '.verification/chromium'
+    ? absolute(temporary, 'chromium') : absolute(...parts);
+  let process, closed;
+  async function cleanup() {
+    try {
+      if (process && process.exitCode === null && process.signalCode === null) process.kill('SIGKILL');
+      await closed;
+    } finally {
+      await rm(temporary, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    }
+  }
+  try {
   const profile = resolve('.verification/chromium');
   await mkdir(profile, { recursive: true });
   const child = spawn('chromium', [
@@ -12,8 +28,20 @@ export async function browser() {
     '--no-first-run', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND',
     '--remote-debugging-pipe', `--user-data-dir=${profile}`, 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  process = child;
+  closed = new Promise(resolve => child.once('close', resolve));
   let sequence = 0, buffer = '';
   const pending = new Map(), listeners = new Map();
+  let failure;
+  function fail(error) {
+    failure = error;
+    for (const task of pending.values()) task.reject(error);
+    pending.clear();
+  }
+  child.once('error', fail);
+  child.once('exit', () => fail(new Error('Browser exited')));
+  child.stdio[3].on('error', fail);
+  child.stdio[4].on('error', fail);
   child.stdio[4].on('data', chunk => {
     buffer += chunk;
     let end;
@@ -22,6 +50,7 @@ export async function browser() {
       buffer = buffer.slice(end + 1);
       if (message.id) {
         const task = pending.get(message.id);
+        if (!task) continue;
         pending.delete(message.id);
         if (message.error) task.reject(new Error(JSON.stringify(message.error)));
         else task.resolve(message.result);
@@ -29,6 +58,7 @@ export async function browser() {
     }
   });
   function send(method, params = {}, sessionId) {
+    if (failure) return Promise.reject(failure);
     return new Promise((resolve, reject) => {
       const id = ++sequence;
       pending.set(id, { resolve, reject });
@@ -100,10 +130,19 @@ export async function browser() {
       });
     },
     async close() {
+      if (failure) return cleanup();
+      try {
       const exited = new Promise(resolve => child.once('exit', resolve));
       await send('Browser.close');
       await exited;
       await rm(profile, { recursive: true, force: true });
+      } finally {
+        await cleanup();
+      }
     },
   };
+  } catch (error) {
+    await cleanup();
+    throw error;
+  }
 }

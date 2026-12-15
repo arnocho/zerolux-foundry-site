@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./page.css">
   <link rel="stylesheet" href="./scene.css">
   <link rel="stylesheet" href="./features.css">
+  <link rel="stylesheet" href="./console.css">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -133,7 +134,55 @@
     <span class="sample">Simulation</span>
   </div>
 </section>
-<section class="destination" tabindex="-1" id="console" aria-labelledby="proof-h"><h2 id="proof-h">Voyez ce qui<br> a changé.</h2></section>
+<section class="proof destination" tabindex="-1" id="console" aria-labelledby="proof-h">
+  <div class="copy">
+    <h2 id="proof-h">Voyez ce qui<br> a changé.</h2>
+    <p>La console réunit les captures d’écran, les résultats des tests et la revue du code pour chaque modification.</p>
+    <p>Comparez le rendu avant et après. Si la fusion est bloquée, vous voyez quel contrôle a échoué et pourquoi.</p>
+  </div>
+  <div class="comparison" role="group" aria-label="Exemple interactif de la console Foundry">
+    <div class="console-window">
+      <div class="console-head"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>Console</div>
+      <div class="proof-tabs" role="tablist" aria-label="Détails de la modification">
+        <button type="button" id="shots-tab" aria-selected="true" aria-controls="shots" role="tab">Captures</button>
+        <button type="button" id="checks-tab" aria-selected="false" aria-controls="checks" role="tab" tabindex="-1">Tests</button>
+        <button type="button" id="review-tab" aria-selected="false" aria-controls="verdict" role="tab" tabindex="-1">Revue</button>
+      </div>
+      <div class="proof-body">
+        <div id="shots" class="shots" role="tabpanel" tabindex="0" aria-labelledby="shots-tab">
+          <div class="mini">
+            <div class="mini-ui" role="img" aria-label="Réglages avant la modification, en thème clair">
+              <strong>Réglages</strong>
+              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#person"/></svg>Mon compte</div>
+              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#globe"/></svg>Langue</div>
+            </div>
+            <span>Avant</span>
+          </div>
+          <div class="mini">
+            <div class="mini-ui night" role="img" aria-label="Réglages après la modification, avec l’interrupteur Mode sombre ajouté et activé">
+              <strong>Réglages</strong>
+              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#person"/></svg>Mon compte</div>
+              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#globe"/></svg>Langue</div>
+              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#moon"/></svg>Mode sombre<i></i></div>
+            </div>
+            <span>Après</span>
+          </div>
+        </div>
+        <div id="checks" role="tabpanel" tabindex="0" aria-labelledby="checks-tab" hidden inert>
+          <div class="test-report"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Tests du projet<span>Réussis</span></div>
+          <div class="test-report"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Tests indépendants<span>Réussis</span></div>
+          <div class="test-report"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Affichage mobile<span>Validé</span></div>
+        </div>
+        <div id="verdict" role="tabpanel" tabindex="0" aria-labelledby="review-tab" hidden inert>
+          <div class="verdict-icon"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg></div>
+          <strong>Code approuvé</strong>
+          <p>Un second agent a relu la version testée. Aucun point bloquant.</p>
+        </div>
+      </div>
+    </div>
+    <span class="legend">Exemple interactif</span>
+  </div>
+</section>
 <section class="outro">
   <h2>Un ticket en tête ?</h2>
   <a class="button" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="gh-icon"><use href="#github"/></svg>Explorer Foundry sur GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>

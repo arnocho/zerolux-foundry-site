@@ -1,3 +1,4 @@
+import { proof } from './console.mjs';
 import { features } from './features.mjs';
 import { demo } from './demo.mjs';
 import { clouds } from './art.mjs';
@@ -69,3 +70,5 @@ visibility();
 demo();
 
 features();
+
+proof();
