@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M16 7H96V28L44 70H69L56 93H4V72L56 30H3Z' fill='%23211f24'/%3E%3Cpath d='M78 70H99L86 93H65Z' fill='%23ff570a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./page.css">
   <link rel="stylesheet" href="./scene.css">
+  <link rel="stylesheet" href="./features.css">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -21,6 +22,14 @@
 <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.6 20a7.6 6 0 0 1 14.8 0Z"/></symbol>
 <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
 <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="15" r="2.5"/><path d="M6 7.5v9M6 8c0 3 4 7 9 7"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="2.5"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
 </defs>
 </svg>
 <header>
@@ -73,7 +82,57 @@
     </div>
   </figure>
 </section>
-<section class="destination" tabindex="-1" id="fonctionnalites" aria-labelledby="feat-h"><h2 id="feat-h">Gardez la main<br> sur votre backlog.</h2></section>
+<section class="destination feature" tabindex="-1" id="fonctionnalites" aria-labelledby="feat-h">
+  <div class="copy">
+    <h2 id="feat-h">Gardez la main<br> sur votre backlog.</h2>
+    <div class="choices">
+      <div>
+        <h3><button type="button" id="f0" aria-expanded="true" aria-controls="a0 viz0"><svg aria-hidden="true" focusable="false" class="icon"><use href="#stack"/></svg>Avancez en parallèle<span class="choice-sign" aria-hidden="true"></span></button></h3>
+        <p id="a0">Chaque ticket a son propre espace de travail. Deux agents peuvent modifier la même application en parallèle. Si un ticket dépend d’un autre, Foundry attend que le premier soit fusionné.</p>
+      </div>
+      <div>
+        <h3><button type="button" id="f1" aria-expanded="false" aria-controls="a1 viz1"><svg aria-hidden="true" focusable="false" class="icon"><use href="#merge"/></svg>Fixez les règles de fusion<span class="choice-sign" aria-hidden="true"></span></button></h3>
+        <p id="a1" hidden>Foundry vérifie que le code à fusionner est bien celui qui a été testé et approuvé. Si la branche cible change après approbation, la fusion attend de nouveaux contrôles.</p>
+      </div>
+      <div>
+        <h3><button type="button" id="f2" aria-expanded="false" aria-controls="a2 viz2"><svg aria-hidden="true" focusable="false" class="icon"><use href="#controls"/></svg>Suspendez un seul ticket<span class="choice-sign" aria-hidden="true"></span></button></h3>
+        <p id="a2" hidden>Une décision produit reste à prendre ? Mettez le ticket en attente depuis la console. Les autres continuent. Vous pouvez aussi suspendre tout un projet ou la fonderie entière.</p>
+      </div>
+    </div>
+  </div>
+  <div class="lab" role="group" aria-label="Exemples interactifs des fonctionnalités">
+    <div id="viz0" class="view flow" role="group" aria-labelledby="f0">
+      <div class="node root"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub</div>
+      <svg class="branch" viewBox="0 0 400 72" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V12C200 54 90 18 90 62V72 M200 12C200 54 310 18 310 62V72"/></svg>
+      <div class="lanes">
+        <div class="node work"><small><svg aria-hidden="true" focusable="false" class="icon"><use href="#ticket"/></svg>Accès</small><b>Inscription</b><span><i></i>Développement</span></div>
+        <div class="node work"><small><svg aria-hidden="true" focusable="false" class="icon"><use href="#ticket"/></svg>Interface</small><b>Mode sombre</b><span><i></i>Tests en cours</span></div>
+      </div>
+      <svg class="branch end" viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0V58"/></svg>
+      <div class="lanes"><div class="node work waiting"><small><svg aria-hidden="true" focusable="false" class="icon"><use href="#ticket"/></svg>Compte</small><b>Modifier le profil</b><span><svg aria-hidden="true" focusable="false" class="icon"><use href="#time"/></svg>Attend l’inscription</span></div></div>
+    </div>
+    <div id="viz1" class="view gates" role="group" aria-labelledby="f1" hidden>
+      <div class="sheet">
+        <div class="sheetTop"><svg aria-hidden="true" focusable="false" class="icon"><use href="#merge"/></svg><b>Contrôles avant fusion</b></div>
+        <div class="gateset">
+          <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Tests indépendants<span>Réussis</span></div>
+          <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Revue du code<span>Approuvée</span></div>
+          <div class="mismatch"><svg aria-hidden="true" focusable="false" class="icon"><use href="#again"/></svg>Branche cible<span>Modifiée</span></div>
+        </div>
+        <div class="guard"><svg aria-hidden="true" focusable="false" class="icon"><use href="#lock"/></svg>Fusion suspendue avant vérification</div>
+      </div>
+    </div>
+    <div id="viz2" class="view holds" role="group" aria-labelledby="f2" hidden>
+      <div class="sheet">
+        <div class="sheetTop"><svg aria-hidden="true" focusable="false" class="icon"><use href="#stack"/></svg><b>File de travail</b></div>
+        <div class="queue">Inscription<span id="qstate" role="status" aria-live="polite" aria-atomic="true">En attente</span></div>
+        <div class="queue">Mode sombre<span>En cours</span></div>
+        <button id="hold" class="button" type="button" aria-controls="qstate"><svg aria-hidden="true" focusable="false" class="icon"><use href="#controls"/></svg><span class="hold-label">Reprendre l’inscription</span></button>
+      </div>
+    </div>
+    <span class="sample">Simulation</span>
+  </div>
+</section>
 <section class="destination" tabindex="-1" id="console" aria-labelledby="proof-h"><h2 id="proof-h">Voyez ce qui<br> a changé.</h2></section>
 <section class="outro">
   <h2>Un ticket en tête ?</h2>
