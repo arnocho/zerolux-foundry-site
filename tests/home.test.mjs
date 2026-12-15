@@ -8,6 +8,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
   const page = await browser();
   t.after(() => page.close());
   const value = expression => page.evaluate(expression);
+  let verifyDestinations;
   const active = () => value('document.activeElement.id || document.activeElement.className');
   const open = () => value(`${$('.menu')}.getAttribute('aria-expanded') === 'true'`);
   const running = () => value(`${$('.mist')}.classList.contains('running')`);
@@ -24,11 +25,79 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
       ['GitHub', 'Codex', 'git', 'Claude Code', 'docker']);
     assert.equal(await value(`${$('.claude path')}.getAttribute('d').split('M').length - 1`), 15);
     assert.deepEqual(await value(`[...document.fonts].map(f => [f.family, f.status])`), [['Geist', 'loaded'], ['Mono', 'loaded']]);
+    verifyDestinations = async () => {
     assert.deepEqual(await value(`['demo','fonctionnalites','console'].map(id => {
-      const e = document.getElementById(id); return [e.children.length, e.textContent.replace(/\\s+/g, ' ').trim()];
+      const e = document.getElementById(id); return [e.querySelectorAll('h2').length, e.querySelector('h2')?.textContent.replace(/\\s+/g, ' ').trim() ?? ''];
     })`), [[1, 'Du ticket à l’écran.'], [1, 'Gardez la main sur votre backlog.'], [1, 'Voyez ce qui a changé.']]);
+      assert.equal(await value(`['demo','fonctionnalites','console'].every(id => {
+        const section = document.getElementById(id);
+        return document.getElementById(section.getAttribute('aria-labelledby')) === section.querySelector('h2');
+      })`), true);
+      assert.deepEqual(await value(`[...document.querySelectorAll('#links a')].map(e =>
+        [e.textContent.replace(/\\s+/g, ' ').trim(), e.getAttribute('href')])`),
+      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console']]);
+      assert.equal(await value(`document.getElementById(${$('.menu')}.getAttribute('aria-controls')) === ${$('#links')}`), true);
+    };
+    await verifyDestinations();
     assert.equal(await value(`[...document.querySelectorAll('a[href^="#"], use')].every(e => document.getElementById(e.getAttribute('href').slice(1)))`), true);
     assert.equal(await value(`${$('.mist')}.getAttribute('aria-hidden')`), 'true');
+  });
+
+  await t.test('destination checks accept enriched sections and reject heading, ARIA and menu regressions', async () => {
+    try {
+      await value(`['demo','fonctionnalites','console'].forEach(id => {
+        const section = document.getElementById(id), heading = section.querySelector('h2');
+        heading.innerHTML = '<span> \\n\\t' + heading.innerHTML + ' \\n</span>';
+        section.insertAdjacentHTML('beforeend', '<p>Un paragraphe supplémentaire.</p><div><h3>Démonstration</h3><p>Contenu local.</p></div>');
+      })`);
+      await verifyDestinations();
+      // Each mutation starts from the same enriched local DOM; reload restores listeners below.
+      const baseline = await value('document.body.innerHTML');
+      const cases = [
+        ['missing heading', 'heading.remove()'],
+        ['wrong heading level', "heading.outerHTML = '<h3 id=\"' + heading.id + '\">' + heading.innerHTML + '</h3>'"],
+        ['duplicate heading', 'section.append(heading.cloneNode(true))'],
+        ['nested duplicate heading', "section.querySelector('div').append(heading.cloneNode(true))"],
+        ['empty heading', "heading.textContent = ''"],
+        ['incorrect heading', "heading.textContent = 'Autre titre.'"],
+        ['near-miss heading', "heading.textContent = heading.textContent.trim().slice(0, -1)"],
+        ['missing label association', "section.removeAttribute('aria-labelledby')"],
+        ['empty label association', "section.setAttribute('aria-labelledby', '')"],
+        ['dangling label association', "section.setAttribute('aria-labelledby', 'missing-heading')"],
+        ['another section heading', "section.setAttribute('aria-labelledby', other.querySelector('h2').id)"],
+        ['existing non-heading label', "section.querySelector('p').id = 'paragraph-label'; section.setAttribute('aria-labelledby', 'paragraph-label')"],
+        ['multiple labels', "section.setAttribute('aria-labelledby', heading.id + ' ' + other.querySelector('h2').id)"],
+        ['missing heading id', "heading.removeAttribute('id')"],
+        ['duplicate id resolving outside section', "const impostor = heading.cloneNode(true); section.before(impostor)"],
+        ['missing menu destination', "link.removeAttribute('href')"],
+        ['dangling menu destination', "link.setAttribute('href', '#missing-section')"],
+        ['another existing destination', "link.setAttribute('href', '#' + other.id)"],
+        ['heading instead of section', "link.setAttribute('href', '#' + heading.id)"],
+        ['incorrect menu label', "link.textContent = 'Autre lien'"],
+        ['missing menu link', 'link.remove()'],
+        ['duplicate menu link', 'link.after(link.cloneNode(true))'],
+        ['reordered menu links', "link.parentElement.insertBefore(link === link.parentElement.firstElementChild ? link.nextElementSibling : link, link.parentElement.firstElementChild)"],
+        ['missing menu control target', "document.querySelector('.menu').removeAttribute('aria-controls')"],
+        ['dangling menu control target', "document.querySelector('.menu').setAttribute('aria-controls', 'missing-menu')"],
+        ['existing wrong menu control target', "document.querySelector('.menu').setAttribute('aria-controls', section.id)"],
+      ];
+      for (const [index, id] of ['demo', 'fonctionnalites', 'console'].entries()) {
+        for (const [name, mutation] of cases) {
+          await value(`{
+            const section = document.getElementById(${JSON.stringify(id)});
+            const heading = section.querySelector('h2');
+            const other = document.getElementById(${JSON.stringify(['fonctionnalites', 'console', 'demo'][index])});
+            const link = document.querySelectorAll('#links a')[${index}];
+            ${mutation};
+          }`);
+          await assert.rejects(verifyDestinations, { code: 'ERR_ASSERTION' }, `${id}: ${name}`);
+          await value(`document.body.innerHTML = ${JSON.stringify(baseline)}`);
+          await verifyDestinations();
+        }
+      }
+    } finally {
+      await page.load();
+    }
   });
 
   await t.test('mobile keyboard, Escape, focus departure, outside click and anchor focus', async () => {
