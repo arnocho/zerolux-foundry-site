@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { browser } from './browser-helper.mjs';
+import { classicScrollbar } from './classic-scrollbar-fixture.mjs';
 
 const ids = ['demo', 'fonctionnalites', 'console'];
 const geometry = page => page.evaluate(`(() => {
@@ -67,6 +68,8 @@ for (const motion of ['no-preference', 'reduce']) {
     t.after(() => page.close());
     for (const width of [320, 1440]) {
       await load(page, width, motion);
+      // These assertions intentionally cover the visible-scrollbar control.
+      await classicScrollbar(page);
       await nativeScrolling(page, width);
       const before = await geometry(page);
       for (const id of ids) {
@@ -91,11 +94,13 @@ test('measurement controls isolate viewport typography from gutter and unrelated
   t.after(() => page.close());
   for (const motion of ['no-preference', 'reduce']) {
     await load(page, 1440, motion);
+    await classicScrollbar(page);
     // Validate the fixed control first, then change only heading sizing to the former rule.
     const fixed = await headings(page);
     await capture(page, 'demo');
     assert.deepEqual(await headings(page), fixed);
     await load(page, 1440, motion);
+    await classicScrollbar(page);
     await page.evaluate(`const fixture = document.createElement('style');
       fixture.textContent = '.destination h2 {font-size:clamp(34px,3.8vw,64px)}';
       document.head.append(fixture)`);
@@ -112,11 +117,13 @@ test('measurement controls isolate viewport typography from gutter and unrelated
   }
   // Natural overflow disappearance exercises the gutter independently of font sizing.
   await load(page, 1440);
+  await classicScrollbar(page);
   const horizontal = async () => (await headings(page)).map(([id, x, , w]) => [id, x, w]);
   const stable = await horizontal();
   await page.viewport(1440, 12000);
   assert.deepEqual(await horizontal(), stable, 'unchanged gutter control passes');
   await load(page, 1440);
+  await classicScrollbar(page);
   await page.evaluate("document.documentElement.style.scrollbarGutter = 'auto'");
   const unreserved = await horizontal();
   assert.deepEqual(unreserved, stable, 'classic scrollbar initially occupies the same width');
