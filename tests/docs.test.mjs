@@ -77,6 +77,15 @@ test('docs: every guide is reachable, readable and usable offline', async t => {
     }
     await value('history.back()');
     await page.wait(`document.querySelector('article[data-open]').id === 'moteur'`);
+    await value(`location.hash = '#demarrage-agent'`);
+    await page.wait(`document.activeElement.id === 'demarrage-agent' && scrollY > 200`);
+    const place = await value('scrollY');
+    await value(`document.querySelector('#demarrage-agent').parentElement.querySelector('a').click()`);
+    await page.wait(`document.querySelector('article[data-open]').id === 'regler' && scrollY === 0`);
+    await value('history.back()');
+    await page.wait(`document.querySelector('article[data-open]').id === 'demarrage' && Math.abs(scrollY - ${place}) < 2`);
+    await value(`document.querySelector('.index a[href="#moteur"]').click()`);
+    await page.wait(`document.querySelector('article[data-open]').id === 'moteur'`);
     await value(`document.querySelector('article[data-open] .turn .next').click()`);
     await page.wait(`document.querySelector('article[data-open]').id === 'sources'`);
     assert.equal(await value(`!!document.querySelector('article[data-open] .turn .next')`), false);
@@ -90,7 +99,7 @@ test('docs: every guide is reachable, readable and usable offline', async t => {
       const { top, bottom } = await value(`({ top: document.querySelector('#suspendre-arreter').getBoundingClientRect().top,
         bottom: document.querySelector('header').getBoundingClientRect().bottom })`);
       assert.ok(top >= bottom && top < 800, `${width}px: ${top} under ${bottom}`);
-      for (const hash of ['#absent', '#%E0%A4%A']) {
+      for (const hash of ['#absent', '#%E0%A4%A', '#contenu']) {
         await open('/docs.html', hash);
         assert.deepEqual(await shown(), ['accueil']);
       }
@@ -113,6 +122,7 @@ test('docs: every guide is reachable, readable and usable offline', async t => {
     assert.deepEqual(await type('demarrage'), await type('Démarrage'));
     assert.equal((await type('demarrage'))[0], '#demarrage');
     assert.ok((await type('SAUVEG')).includes('#sauvegarder'));
+    assert.match(await value(`document.querySelector('.results [role=status]').textContent`), /^\d résultats?$/);
     assert.ok((await type('Cannot bind')).includes('#depanner-attente'));
     assert.ok((await type('l’adresse')).length && (await type("l'adresse")).length);
     assert.deepEqual(await type('zzzz'), []);
@@ -158,8 +168,12 @@ test('docs: every guide is reachable, readable and usable offline', async t => {
     const menu = () => value(`({ open: document.querySelector('.menu').getAttribute('aria-expanded'),
       visible: document.querySelector('.index').getClientRects().length > 0 })`);
     assert.deepEqual(await menu(), { open: 'false', visible: false });
-    await value(`document.querySelector('.menu').click()`);
+    await value(`scrollTo({ top: 600, behavior: 'instant' }); document.querySelector('.menu').click()`);
     assert.deepEqual(await menu(), { open: 'true', visible: true });
+    assert.deepEqual(await value(`(() => { const index = document.querySelector('.index').getBoundingClientRect();
+      const first = document.querySelector('.index a').getBoundingClientRect();
+      return [scrollY, index.top >= document.querySelector('header').getBoundingClientRect().bottom - 1, first.top > 0 && first.bottom < innerHeight,
+        document.elementFromPoint(first.left + 5, first.top + 5).closest('.index') !== null]; })()`), [600, true, true, true]);
     await page.key('Escape');
     assert.deepEqual(await menu(), { open: 'false', visible: false });
     assert.equal(await value(`document.activeElement.className`), 'menu');

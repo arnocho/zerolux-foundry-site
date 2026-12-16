@@ -15,7 +15,7 @@ const expected = {
     '#f0': 'Avancez en parallèle', '#f1': 'Fixez les règles de fusion', '#f2': 'Suspendez un seul ticket',
     '.actions a': 'Voir la démo', '.actions .pale': 'Découvrir Foundry',
     '.outro a': 'Explorer Foundry sur GitHub', 'footer a:last-child': 'Haut de page ↑',
-    '#shots-tab': 'Captures', '#checks-tab': 'Tests', '#review-tab': 'Revue', '.sample': 'Simulation',
+    '#shots-tab': 'Captures', '#checks-tab': 'Tests', '#review-tab': 'Revue', '#docs-h': 'Lancez votre premier ticket.', '.check b': 'Contrôle',
   },
   en: {
     '#titre': 'You write the issue. Foundry delivers the code.',
@@ -24,7 +24,7 @@ const expected = {
     '#f0': 'Work in parallel', '#f1': 'Set the merge rules', '#f2': 'Pause a single issue',
     '.actions a': 'Watch the demo', '.actions .pale': 'Discover Foundry',
     '.outro a': 'Explore Foundry on GitHub', 'footer a:last-child': 'Back to top ↑',
-    '#shots-tab': 'Screenshots', '#checks-tab': 'Tests', '#review-tab': 'Review', '.sample': 'Simulation',
+    '#shots-tab': 'Screenshots', '#checks-tab': 'Tests', '#review-tab': 'Review', '#docs-h': 'Run your first issue.', '.check b': 'Checks',
   },
 };
 async function headings(page, locale) {
@@ -54,7 +54,7 @@ function snapshot() {
   };
 }
 const common = new Set(['zerolux-foundry', 'Foundry', 'GitHub', 'Codex', 'git', 'Claude Code', 'docker',
-  'Console', 'Menu', 'Tests', 'Interface', 'Simulation']);
+  'Console', 'Menu', 'Tests', 'Interface', 'Docs', 'Code', 'Plan', '#42', '01', '02', '03', '0']);
 function translated(french, english) {
   assert.deepEqual(english.links, french.links);
   assert.deepEqual(english.brands, french.brands);
@@ -228,7 +228,7 @@ test('language acceptance controls reject partial translations and preserve comm
   await page.load(); await headings(page, 'fr'); const french = await run(page, snapshot);
   await page.load({ language: language(['en']) }); await headings(page, 'en');
   const english = await run(page, snapshot); translated(french, english);
-  assert.ok(english.words.includes('Simulation')); assert.ok(english.words.includes('Interface'));
+  assert.ok(english.words.includes('Docs')); assert.ok(english.words.includes('Interface'));
   for (const [selector, value, attribute] of [
     ['#titre', 'Vous écrivez le ticket.'],
     ['.intro p', 'Vos agents IA codent, testent et se relisent.'],

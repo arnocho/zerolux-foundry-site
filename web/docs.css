@@ -17,7 +17,7 @@
 .results a { display: block; padding: 10px 12px; border-radius: 9px; font-size: 15px; line-height: 1.35; }
 .results a:hover, .results a:focus-visible { background: var(--tint); outline-offset: -2px; }
 .results small { display: block; color: var(--mute); font-size: 13px; }
-.results p { margin: 0; padding: 10px 12px; font-size: 14px; color: var(--mute); }
+.results p { margin: 0; padding: 8px 12px 4px; font-size: 13px; color: var(--mute); }
 .results p:empty { display: none; }
 .shelf { max-width: 1488px; margin-inline: auto; padding: 0 24px; display: grid; grid-template-columns: 256px minmax(0, 1fr) 208px; gap: 0 clamp(36px, 4.6cqw, 76px); align-items: start; }
 .index, .toc { display: block; width: auto; order: 0; position: sticky; top: var(--top); max-height: calc(100svh - var(--top)); overflow-y: auto; padding-block: 34px 48px; scrollbar-width: thin; }
@@ -41,8 +41,8 @@ article + article { margin-top: 88px; }
 .paged article:not([data-open]) { display: none; }
 .crumb { margin: 0 0 8px; font-size: 14px; color: var(--accent); font-weight: 510; }
 article h1 { font-size: clamp(31px, 2.9cqw, 40px); font-weight: 580; line-height: 1.12; letter-spacing: -.042em; color: var(--ink); }
-article h1:focus, .docs main:focus { outline: none; }
-article h1:focus-visible { text-decoration: underline solid #117bd4 3px; text-underline-offset: .14em; }
+article :is(h1, h2):focus, .docs main:focus { outline: none; }
+article :is(h1, h2):focus-visible { text-decoration: underline solid #117bd4 3px; text-underline-offset: .14em; }
 .title { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .lead { margin: 12px 0 30px; font-size: 18px; line-height: 1.55; color: var(--mute); text-wrap: pretty; }
 article h2 { margin: 44px 0 0; font-size: 23px; font-weight: 580; line-height: 1.25; letter-spacing: -.032em; color: var(--ink); }
@@ -104,6 +104,7 @@ td { padding-right: 0; }
   .toc { display: none; }
 }
 @media (max-width: 860px) {
+  .docs { --top: 122px; }
   .docs header { flex-wrap: wrap; padding: 12px 24px; gap: 10px 12px; }
   .docs .brand { margin-right: auto; }
   .docs .repo { order: 1; }
@@ -115,6 +116,8 @@ td { padding-right: 0; }
   :root:has(.docs) { scroll-padding-top: 140px; }
   .shelf { display: block; }
   .index { position: static; max-height: none; padding-block: 20px 26px; border-bottom: 1px solid var(--hair); }
+  /* The menu opens under the header, wherever the reader is. */
+  .paged .index { position: fixed; inset: var(--top) 0 0; z-index: 4; margin: 0; padding: 20px 24px 40px; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 0; }
   .index a { padding-block: 11px; }
   main { padding-top: 32px; }
 }

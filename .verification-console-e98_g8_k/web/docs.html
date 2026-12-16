@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs Foundry</title>
+  <meta name="description" content="Connectez GitHub et votre agent, lancez un premier ticket, suivez-le et relisez le résultat. Guides et commandes de Foundry.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M16 7H96V28L44 70H69L56 93H4V72L56 30H3Z' fill='%23211f24'/%3E%3Cpath d='M78 70H99L86 93H65Z' fill='%23ff570a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./page.css">
+  <link rel="stylesheet" href="./docs.css">
+  <script>
+    // One guide at a time. Any script failure brings every guide back.
+    document.documentElement.classList.add('paged');
+    addEventListener('error', () => document.documentElement.classList.remove('paged'), true);
+  </script>
+</head>
+<body class="docs">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+<defs>
+<symbol id="z" viewBox="0 0 100 100"><path d="M16 7H96V28L44 70H69L56 93H4V72L56 30H3Z" fill="currentColor"/><path d="M78 70H99L86 93H65Z" fill="#ff570a"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.1.8-.25.8-.57v-2.2c-3.25.71-3.94-1.37-3.94-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.73 1.28 3.4.98.11-.76.41-1.27.74-1.56-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.22 1.2a11 11 0 0 1 5.86 0c2.23-1.52 3.21-1.2 3.21-1.2.65 1.61.25 2.8.13 3.1.75.82 1.2 1.87 1.2 3.15 0 4.49-2.74 5.48-5.34 5.77.42.37.79 1.08.79 2.18v3.21c0 .32.21.68.8.57A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="15" r="2.5"/><path d="M6 7.5v9M6 8c0 3 4 7 9 7"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="2.5"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M9 15l-3-3c1.5-5 5.5-9 14-9 0 8.5-4 12.5-9 14ZM9 15l-4 4M6 12H3l3-4h3M12 18v3l4-3v-3"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+</defs>
+</svg>
+<header>
+  <a class="brand" href="./"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>zerolux-foundry</a>
+  <div class="search" role="search" hidden>
+    <svg aria-hidden="true" focusable="false" class="icon"><use href="#search"/></svg><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher dans la documentation" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">⌘K</kbd>
+    <div class="results" hidden><ul></ul><p role="status"></p></div>
+  </div>
+  <button class="menu" type="button" hidden aria-label="Menu" aria-controls="guides" aria-expanded="false"><svg aria-hidden="true" focusable="false" class="icon"><use href="#menu"/></svg></button>
+  <a class="repo" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer" aria-label="GitHub (ouvre un nouvel onglet)"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
+</header>
+<div class="shelf">
+<nav id="guides" class="index" aria-label="Guides">
+<div><h2><svg aria-hidden="true" focusable="false" class="icon"><use href="#rocket"/></svg>Démarrer</h2><ul>
+  <li><a href="#accueil">Vue d’ensemble</a></li>
+  <li><a href="#demarrage">Démarrage rapide</a></li>
+  <li><a href="#projet">Préparer un projet</a></li>
+  <li><a href="#rediger">Rédiger un bon ticket</a></li>
+</ul></div>
+<div><h2><svg aria-hidden="true" focusable="false" class="icon"><use href="#ticket"/></svg>Utiliser</h2><ul>
+  <li><a href="#suivre">Suivre un ticket</a></li>
+  <li><a href="#relire">Relire et publier</a></li>
+  <li><a href="#corriger">Demander une correction</a></li>
+  <li><a href="#suspendre">Suspendre et reprendre</a></li>
+</ul></div>
+<div><h2><svg aria-hidden="true" focusable="false" class="icon"><use href="#controls"/></svg>Exploiter</h2><ul>
+  <li><a href="#regler">Régler les modèles</a></li>
+  <li><a href="#sauvegarder">Sauvegarder</a></li>
+  <li><a href="#proteger">Protéger l’installation</a></li>
+  <li><a href="#depanner">Résoudre un blocage</a></li>
+</ul></div>
+<div><h2><svg aria-hidden="true" focusable="false" class="icon"><use href="#code"/></svg>Référence</h2><ul>
+  <li><a href="#commandes">Commandes</a></li>
+  <li><a href="#workflow">Workflow de livraison</a></li>
+  <li><a href="#moteur">Composants du moteur</a></li>
+  <li><a href="#sources">Documents du dépôt</a></li>
+</ul></div>
+</nav>
+<main id="contenu" tabindex="-1">
+<article id="accueil" aria-labelledby="accueil-h">
+<p class="crumb">Démarrer</p>
+<h1 id="accueil-h" tabindex="-1">Vue d’ensemble</h1>
+<p class="lead">Foundry transforme un ticket en commit testé et relu. Vous décrivez le changement, des agents IA l’écrivent et le contrôlent sur votre machine.</p>
+<a class="card wide" href="#demarrage"><svg aria-hidden="true" focusable="false" class="icon"><use href="#rocket"/></svg><span><strong>Démarrage rapide</strong><span>Connectez GitHub et votre agent, puis lancez un premier ticket.</span></span></a>
+<div class="cards"><a class="card" href="#rediger"><svg aria-hidden="true" focusable="false" class="icon"><use href="#ticket"/></svg><span><strong>Rédiger un bon ticket</strong><span>Les quatre informations qui évitent les allers-retours.</span></span></a><a class="card" href="#suivre"><svg aria-hidden="true" focusable="false" class="icon"><use href="#stack"/></svg><span><strong>Suivre un ticket</strong><span>L’état du travail dans le terminal et la console.</span></span></a><a class="card" href="#relire"><svg aria-hidden="true" focusable="false" class="icon"><use href="#merge"/></svg><span><strong>Relire et publier</strong><span>Les contrôles à passer avant d’ouvrir la pull request.</span></span></a></div>
+<h2 id="etapes">Comment ça marche</h2>
+<dl><div><dt>Conception</dt><dd>Un agent lit le code, choisit une approche et liste les risques à tester.</dd></div><div><dt>Développement</dt><dd>Un agent écrit le code et les tests dans une copie séparée de votre projet.</dd></div><div><dt>Tests</dt><dd>Un script lance la suite de tests de votre projet.</dd></div><div><dt>Relecture</dt><dd>Un nouvel agent compare le commit à votre demande et rend son verdict.</dd></div></dl>
+<h2 id="reste">Ce qui reste entre vos mains</h2>
+<p>Vous choisissez quand publier. Foundry prépare le commit, vous ouvrez la pull request et vous fusionnez.</p>
+</article>
+
+<article id="demarrage" aria-labelledby="demarrage-h">
+<p class="crumb">Démarrer</p>
+<h1 id="demarrage-h" tabindex="-1">Démarrage rapide</h1>
+<p class="lead">Connectez GitHub, connectez votre agent et lancez votre premier ticket.</p>
+<p>Utilisez un environnement Linux que vous pouvez recréer sans risque. Il vous faut Git avec votre nom et votre e-mail, un compilateur C, Rust 1.100 ou plus récent, Node.js 26, Bun et Python 3, ainsi que les outils en ligne de commande de GitHub (<code>gh</code>) et de Codex (<code>codex</code>).</p>
+<ol class="steps"><li><h2 id="demarrage-installer">Installez Foundry</h2><pre><code>git clone https://github.com/arnocho/zerolux-foundry.git
+cd zerolux-foundry
+(cd console &amp;&amp; npm ci <span>--ignore-scripts</span> &amp;&amp; npm run build)
+(cd engine &amp;&amp; cargo build <span>--locked</span> -p foundry-cli)</code></pre></li><li><h2 id="demarrage-github">Connectez GitHub</h2><p>Identifiez-vous, puis récupérez le projet sur lequel vous voulez travailler. Choisissez SSH quand <code>gh</code> vous demande le protocole : Foundry pourra lire aussi vos dépôts privés.</p><pre><code>gh auth login
+gh repo clone VOTRE-COMPTE/mon-projet ~/mon-projet</code></pre></li><li><h2 id="demarrage-agent">Connectez votre agent</h2><p>Foundry utilise Codex avec votre compte. Le modèle se choisit dans les <a href="#regler">réglages</a>.</p><pre><code>codex login</code></pre></li><li><h2 id="demarrage-lancer">Lancez votre ticket</h2><p>Votre projet doit avoir des <a href="#projet-tests">tests que Foundry sait lancer</a>. Enregistrez-le et démarrez le service, puis laissez ce terminal ouvert.</p><pre><code>scripts/local project add ~/mon-projet
+scripts/local serve <span>--offline</span></code></pre><p>Dans un second terminal, depuis le dossier de Foundry, décrivez le changement :</p><pre><code>scripts/local item start issue-1 <span>--workflow</span> deliver <span>--inputs</span> '{"request":"Corriger le compteur quand la liste est vide et ajouter un test de non-régression."}'</code></pre></li></ol>
+<h2 id="demarrage-suite">Et ensuite</h2>
+<p>Ouvrez la console sur <code>http://127.0.0.1:3200</code> ou demandez où en est le ticket :</p>
+<pre><code>scripts/local item show issue-1</code></pre>
+<p>Quand la relecture se termine par <code>approved</code>, suivez le guide <a href="#relire">Relire et publier</a>. Si rien ne démarre, passez par <a href="#depanner">Résoudre un blocage</a>.</p>
+<h2 id="demarrage-demo">Essayer la console sans agent</h2>
+<p>Un mode de démonstration remplit la console de données fictives. Elle s’ouvre sur <code>http://127.0.0.1:5181</code>.</p>
+<pre><code>cd console
+npm run dev:mock</code></pre>
+</article>
+
+<article id="projet" aria-labelledby="projet-h">
+<p class="crumb">Démarrer</p>
+<h1 id="projet-h" tabindex="-1">Préparer un projet</h1>
+<p class="lead">Foundry travaille sur un dépôt Git présent sur votre machine et s’appuie sur ses tests.</p>
+<h2 id="projet-ajouter">Ajouter le projet</h2>
+<p>Poussez d’abord vos commits : chaque ticket part de la branche de départ sur <code>origin</code>, pas de votre copie locale. Donnez ensuite le chemin complet du dépôt.</p>
+<pre><code>scripts/local project add /chemin/complet/vers/mon-projet
+scripts/local project check mon-projet</code></pre>
+<p>Si la branche de départ n’est pas la branche par défaut, précisez-la avec <code><span>--base-branch</span></code>.</p>
+<h2 id="projet-tests">Donner des tests à Foundry</h2>
+<p>Un ticket ne peut pas être approuvé sans tests. Foundry cherche dans cet ordre :</p>
+<ul><li>un fichier exécutable <code>scripts/check</code> à la racine du projet ;</li><li>à défaut, les tests Node dans <code>tests/*.test.mjs</code> et les tests Python dans <code>tests/test_*.py</code>.</li></ul>
+<p>Pour tout autre langage, créez <code>scripts/check</code> et poussez-le. Le script doit échouer si un test échoue et ne laisser aucun fichier nouveau dans le dépôt. La copie de travail ne contient que les fichiers suivis par Git : le script installe lui-même les dépendances dont il a besoin.</p>
+<pre><code>#!/bin/sh
+set -eu
+cargo fmt <span>--all</span> <span>--check</span>
+cargo test <span>--locked</span></code></pre>
+</article>
+
+<article id="rediger" aria-labelledby="rediger-h">
+<p class="crumb">Démarrer</p>
+<h1 id="rediger-h" tabindex="-1">Rédiger un bon ticket</h1>
+<p class="lead">L’agent ne connaît que votre texte et le code du projet. Décrivez le résultat attendu et la façon de le vérifier.</p>
+<h2 id="rediger-contenu">Ce que le ticket doit dire</h2>
+<dl><div><dt>Le comportement</dt><dd>Ce que l’utilisateur fait, et ce qu’il doit voir.</dd></div><div><dt>Les cas limites</dt><dd>Une liste vide, une valeur absente, un petit écran.</dd></div><div><dt>Ce qui ne change pas</dt><dd>Les parties du produit à laisser intactes.</dd></div><div><dt>La vérification</dt><dd>Le test qui prouvera que c’est terminé.</dd></div></dl>
+<h2 id="rediger-exemple">Un exemple complet</h2>
+<pre class="prose"><code>Ajouter un mode sombre dans les réglages.
+L’interrupteur change le thème tout de suite et le choix est conservé après un rechargement.
+Sans choix enregistré, suivre le thème du système.
+Ne pas modifier les autres réglages.
+Ajouter un test pour chaque cas.</code></pre>
+<h2 id="rediger-taille">La bonne taille</h2>
+<p>Un sujet par ticket suffit. Si vous hésitez entre deux comportements, tranchez avant de lancer : un point ambigu peut arrêter le ticket sur une décision à prendre.</p>
+</article>
+
+<article id="suivre" aria-labelledby="suivre-h">
+<p class="crumb">Utiliser</p>
+<h1 id="suivre-h" tabindex="-1">Suivre un ticket</h1>
+<p class="lead">Le terminal donne l’état exact d’un ticket. La console montre l’activité du moteur.</p>
+<h2 id="suivre-terminal">Dans le terminal</h2>
+<pre><code>scripts/local status
+scripts/local item show issue-1
+scripts/local run show ID_EXECUTION</code></pre>
+<p><code>item show</code> liste les exécutions du ticket, avec l’identifiant à donner à <code>run show</code>. Le champ <code>working_path</code> de cette dernière commande indique le dossier de la copie de travail.</p>
+<h2 id="suivre-console">Dans la console</h2>
+<dl><div><dt>Flow</dt><dd>Les suspensions en cours, les demandes qui vous attendent et le parcours des tickets.</dd></div><div><dt>Operations</dt><dd>Les places occupées par le moteur, la file et les décisions en attente.</dd></div><div><dt>Rights</dt><dd>Ce que chaque étape a le droit de faire, avec son modèle et ses outils.</dd></div><div><dt>Quality</dt><dd>Les relectures et les fusions enregistrées, quand votre workflow les fournit.</dd></div></dl>
+<p class="note">Le workflow <code>deliver</code> fourni n’occupe pas les colonnes de Flow, prévues pour des workflows en plusieurs stades. Suivez ses tickets avec <code>item show</code>.</p>
+<h2 id="suivre-question">Répondre à une question</h2>
+<p>Un workflow peut s’arrêter sur une question. Répondez dans la console ou depuis le terminal avec l’une des options proposées.</p>
+<pre><code>scripts/local ask list
+scripts/local ask answer ID_QUESTION OPTION <span>--text</span> "Votre précision"</code></pre>
+</article>
+
+<article id="relire" aria-labelledby="relire-h">
+<p class="crumb">Utiliser</p>
+<h1 id="relire-h" tabindex="-1">Relire et publier</h1>
+<p class="lead">Contrôlez le commit approuvé, poussez-le sur une branche et ouvrez la pull request.</p>
+<h2 id="relire-verdict">Lire le verdict</h2>
+<dl><div><dt>approved</dt><dd>Aucun point bloquant sur le commit testé.</dd></div><div><dt>changes</dt><dd>Des corrections sont nécessaires. Suivez <a href="#corriger">Demander une correction</a>.</dd></div><div><dt>decision</dt><dd>Le ticket laisse une ambiguïté que vous devez trancher.</dd></div></dl>
+<h2 id="relire-controler">Contrôler le commit</h2>
+<p>Cette commande vérifie que la relecture, les tests et la copie de travail désignent la même version. Donnez aussi le commit de départ du ticket. Remplacez <code>main</code> si votre branche de départ porte un autre nom.</p>
+<pre><code>BASE=$(git -C ~/mon-projet rev-parse origin/main)
+scripts/check-reviewed ~/.local/share/zerolux-foundry/runtime/foundry.db ID_EXECUTION "$BASE"</code></pre>
+<p>Elle affiche le commit à publier, ou la raison du refus. Elle n’envoie rien.</p>
+<h2 id="relire-publier">Ouvrir la pull request</h2>
+<pre><code>cd ~/mon-projet
+git push origin COMMIT:refs/heads/ma-branche
+gh pr create <span>--head</span> ma-branche</code></pre>
+<p>Laissez votre intégration continue repasser les tests avant de fusionner.</p>
+<p class="note">Une relecture peut laisser passer un défaut. Si la branche cible a bougé, si un test manque ou si le commit a changé, relancez les contrôles.</p>
+</article>
+
+<article id="corriger" aria-labelledby="corriger-h">
+<p class="crumb">Utiliser</p>
+<h1 id="corriger-h" tabindex="-1">Demander une correction</h1>
+<p class="lead">Relancez le ticket avec la demande d’origine et les remarques de la relecture.</p>
+<h2 id="corriger-relancer">Relancer le ticket</h2>
+<pre><code>scripts/local item start issue-1 <span>--workflow</span> deliver <span>--inputs</span> '{"request":"Corriger le compteur quand la liste est vide.","feedback":"Le test ne couvre pas une liste absente."}'</code></pre>
+<h2 id="corriger-depart">Le point de départ</h2>
+<p>Chaque lancement part d’une copie neuve. Si la correction doit s’appuyer sur le travail précédent, décrivez-le dans le texte, ou fusionnez-le et poussez-le d’abord.</p>
+</article>
+
+<article id="suspendre" aria-labelledby="suspendre-h">
+<p class="crumb">Utiliser</p>
+<h1 id="suspendre-h" tabindex="-1">Suspendre et reprendre</h1>
+<p class="lead">Une suspension retient les nouveaux départs. Le travail déjà lancé continue jusqu’au bout.</p>
+<h2 id="suspendre-poser">Suspendre</h2>
+<p>Vous pouvez suspendre toute l’installation :</p>
+<pre><code>scripts/local hold set <span>--reason</span> "Maintenance"</code></pre>
+<p>Un seul projet :</p>
+<pre><code>scripts/local hold set <span>--reason</span> "Version en cours" <span>--project</span> mon-projet</code></pre>
+<p>Ou un seul ticket :</p>
+<pre><code>scripts/local hold set <span>--reason</span> "Cadrage à revoir" <span>--item</span> issue-1</code></pre>
+<h2 id="suspendre-lever">Reprendre</h2>
+<p>Un ticket lancé pendant une suspension reste en attente. Il démarre une fois levées toutes celles qui le concernent.</p>
+<pre><code>scripts/local hold list
+scripts/local hold lift ID_SUSPENSION</code></pre>
+<h2 id="suspendre-arreter">Arrêter un travail en cours</h2>
+<pre><code>scripts/local run cancel ID_EXECUTION</code></pre>
+</article>
+
+<article id="regler" aria-labelledby="regler-h">
+<p class="crumb">Exploiter</p>
+<h1 id="regler-h" tabindex="-1">Régler les modèles</h1>
+<p class="lead">Deux fichiers du dossier <code>config</code> suffisent. Redémarrez le service après une modification.</p>
+<h2 id="regler-modeles">Modèles et effort</h2>
+<p><code>config/run-config.yaml</code> associe chaque rôle à un modèle et à un niveau d’effort. Choisissez un modèle disponible sur votre compte Codex.</p>
+<pre><code>aliases:
+  '@planner': { provider: codex, model: gpt-6-astra, effort: high }
+  '@builder': { provider: codex, model: gpt-6-astra, effort: high }
+  '@reviewer': { provider: codex, model: gpt-6-astra, effort: high }</code></pre>
+<h2 id="regler-service">Service</h2>
+<p><code>config/foundry.yaml</code> règle le moteur et la console.</p>
+<dl><div><dt><code>run_limit</code></dt><dd>Nombre de tickets traités en même temps. La valeur fournie est 2.</dd></div><div><dt><code>listen</code></dt><dd>Adresse de la console, <code>127.0.0.1:3200</code> par défaut.</dd></div><div><dt><code>poll_seconds</code></dt><dd>Délai entre deux lectures de GitHub, en secondes.</dd></div><div><dt><code>owners</code></dt><dd>Comptes GitHub autorisés à agir sur les tickets.</dd></div></dl>
+</article>
+
+<article id="sauvegarder" aria-labelledby="sauvegarder-h">
+<p class="crumb">Exploiter</p>
+<h1 id="sauvegarder-h" tabindex="-1">Sauvegarder</h1>
+<p class="lead">Foundry garde son historique dans un dossier privé de votre compte.</p>
+<h2 id="sauvegarder-lancer">Faire une sauvegarde</h2>
+<pre><code>scripts/local backup</code></pre>
+<p>La commande vérifie la copie puis la range dans <code>backups</code>. Les 14 plus récentes sont conservées.</p>
+<h2 id="sauvegarder-contenu">Ce qui est couvert</h2>
+<p>La sauvegarde couvre la base de données. Pour tout garder, copiez aussi les dossiers <code>workspaces</code>, <code>runs</code> et <code>foundry.db.streams</code>, et conservez le dépôt d’origine. Restaurer la base ne défait pas ce qui a déjà été publié sur GitHub.</p>
+<h2 id="sauvegarder-dossier">Changer de dossier</h2>
+<p>Les données se trouvent dans <code>~/.local/share/zerolux-foundry/runtime</code>. Définissez <code>FOUNDRY_HOME</code> avec un chemin complet pour en utiliser un autre.</p>
+</article>
+
+<article id="proteger" aria-labelledby="proteger-h">
+<p class="crumb">Exploiter</p>
+<h1 id="proteger-h" tabindex="-1">Protéger l’installation</h1>
+<p class="lead">La console s’ouvre sans mot de passe et un workflow exécute du code avec les droits de votre utilisateur.</p>
+<h2 id="proteger-regles">Les règles à suivre</h2>
+<ul><li>Gardez l’adresse <code>127.0.0.1</code>. N’exposez jamais la console sur un réseau.</li><li>N’ajoutez que des projets et des contributeurs de confiance.</li><li>Créez un utilisateur dédié, avec le minimum d’accès.</li><li>Ne donnez pas accès au socket Docker ni à vos dossiers personnels.</li><li>Faites repasser les tests par une intégration continue que l’agent ne peut pas modifier.</li></ul>
+<h2 id="proteger-offline">Ce que fait le mode hors ligne</h2>
+<p><code><span>--offline</span></code> arrête la lecture périodique de GitHub. Chaque lancement récupère quand même la branche de départ depuis <code>origin</code>. Les agents appellent toujours leur fournisseur de modèles et le code exécuté garde son accès au réseau.</p>
+</article>
+
+<article id="depanner" aria-labelledby="depanner-h">
+<p class="crumb">Exploiter</p>
+<h1 id="depanner-h" tabindex="-1">Résoudre un blocage</h1>
+<p class="lead">Cherchez le message affiché par Foundry ou le comportement observé.</p>
+<h2 id="depanner-attente">Rien ne démarre</h2>
+<dl class="cases"><div><dt>Le ticket reste en attente</dt><dd>Cherchez une suspension avec <code>hold list</code>, puis regardez avec <code>status</code> si la limite <code>run_limit</code> est atteinte.</dd></div><div><dt>An engine is already serving this home</dt><dd>Un service tourne déjà sur ces données. Utilisez-le, ou arrêtez-le avant d’en démarrer un autre.</dd></div><div><dt>Cannot bind the listener</dt><dd>L’adresse est déjà prise. Choisissez un autre port avec <code>serve <span>--listen</span> 127.0.0.1:3201</code>.</dd></div></dl>
+<h2 id="depanner-commande">Une commande est refusée</h2>
+<dl class="cases"><div><dt>Project registration failed</dt><dd>Le chemin doit mener à un dépôt Git qui n’est pas déjà enregistré depuis un autre dossier. Vérifiez aussi le nom donné à <code><span>--base-branch</span></code>.</dd></div><div><dt>Specify one registered project with <code><span>--project</span></code></dt><dd>Plusieurs projets sont enregistrés, ou aucun. <code>project list</code> affiche les noms à utiliser.</dd></div><div><dt>Supply the issue text in <code><span>--inputs</span></code> as request</dt><dd>Le texte du ticket manque. Passez un objet JSON avec une clé <code>request</code>.</dd></div></dl>
+<h2 id="depanner-execution">Une exécution échoue</h2>
+<dl class="cases"><div><dt>Cannot detect default branch</dt><dd>Foundry n’a pas pu lire <code>origin</code>. Un dépôt privé doit être cloné en SSH.</dd></div><div><dt>node design (…) failed</dt><dd>Le premier agent n’a pas pu répondre. Vérifiez que Codex est installé, connecté, et que le modèle de <code>run-config.yaml</code> est disponible sur votre compte.</dd></div><div><dt>Provide a scripts/check executable</dt><dd>Aucun test n’a été trouvé. Suivez <a href="#projet">Préparer un projet</a>.</dd></div><div><dt>L’exécution a été interrompue</dt><dd>Vérifiez qu’aucun fichier n’est resté à moitié écrit dans la copie de travail, puis lancez <code>run resume ID_EXECUTION</code>.</dd></div></dl>
+</article>
+
+<article id="commandes" aria-labelledby="commandes-h">
+<p class="crumb">Référence</p>
+<h1 id="commandes-h" tabindex="-1">Commandes</h1>
+<p class="lead">Toutes commencent par <code>scripts/local</code>, depuis le dossier de Foundry.</p>
+<p>Ajoutez <code><span>--json</span></code> pour une réponse compacte à lire par un script, et <code><span>--help</span></code> pour les options. Avec plusieurs projets, précisez <code><span>--project</span> NOM</code>.</p>
+<h2 id="commandes-service">Service</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>serve [<span>--offline</span>] [<span>--listen</span> ADRESSE]</code></th><td>Démarre le moteur et la console.</td></tr><tr><th scope="row"><code>status</code></th><td>Résume les suspensions, les travaux en cours et les demandes.</td></tr><tr><th scope="row"><code>pack check DOSSIER</code></th><td>Vérifie un workflow sans le lancer.</td></tr></tbody></table>
+<h2 id="commandes-projets">Projets</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>project add CHEMIN</code></th><td>Enregistre un dépôt.</td></tr><tr><th scope="row"><code>project list</code></th><td>Liste les projets.</td></tr><tr><th scope="row"><code>project check [NOM]</code></th><td>Contrôle un projet.</td></tr></tbody></table>
+<h2 id="commandes-tickets">Tickets et exécutions</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>item start CLÉ <span>--inputs</span> JSON</code></th><td>Lance un ticket.</td></tr><tr><th scope="row"><code>item show CLÉ</code></th><td>Montre l’état et les exécutions d’un ticket.</td></tr><tr><th scope="row"><code>item end CLÉ <span>--reason</span> TEXTE</code></th><td>Clôt un ticket sans travail en cours.</td></tr><tr><th scope="row"><code>run show ID</code></th><td>Détaille une exécution.</td></tr><tr><th scope="row"><code>run cancel ID</code></th><td>Arrête une exécution.</td></tr><tr><th scope="row"><code>run resume ID</code></th><td>Reprend une exécution interrompue.</td></tr></tbody></table>
+<h2 id="commandes-decisions">Questions et suspensions</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>ask list</code></th><td>Liste les questions en attente.</td></tr><tr><th scope="row"><code>ask answer ID OPTION</code></th><td>Répond à une question.</td></tr><tr><th scope="row"><code>ask withdraw ID</code></th><td>Retire une question.</td></tr><tr><th scope="row"><code>hold set <span>--reason</span> TEXTE</code></th><td>Pose une suspension.</td></tr><tr><th scope="row"><code>hold list</code></th><td>Liste les suspensions.</td></tr><tr><th scope="row"><code>hold lift ID</code></th><td>Lève une suspension.</td></tr></tbody></table>
+<h2 id="commandes-donnees">Mesures et données</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>metrics</code></th><td>Donne les tokens, les tours et la durée par workflow.</td></tr><tr><th scope="row"><code>quality [<span>--since</span> AAAA-MM-JJ]</code></th><td>Résume les relectures et les fusions enregistrées.</td></tr><tr><th scope="row"><code>identity list</code></th><td>Liste les accès déclarés, sans leur valeur.</td></tr><tr><th scope="row"><code>identity check</code></th><td>Vérifie que ces accès sont présents.</td></tr><tr><th scope="row"><code>backup</code></th><td>Sauvegarde la base de données.</td></tr><tr><th scope="row"><code>replay SOURCE</code></th><td>Rejoue un historique dans une base neuve, hors ligne.</td></tr></tbody></table>
+</article>
+
+<article id="workflow" aria-labelledby="workflow-h">
+<p class="crumb">Référence</p>
+<h1 id="workflow-h" tabindex="-1">Workflow de livraison</h1>
+<p class="lead">Le workflow <code>deliver</code> est un fichier YAML que vous pouvez lire et adapter.</p>
+<h2 id="workflow-etapes">Les quatre étapes</h2>
+<dl><div><dt><code>design</code></dt><dd>Un agent lit le code, choisit une approche et liste les risques. Il n’écrit rien.</dd></div><div><dt><code>implement</code></dt><dd>Un agent écrit le code et les tests, puis crée un commit. Ses consignes lui interdisent de le pousser.</dd></div><div><dt><code>verify</code></dt><dd>Un script lance les tests du projet et vérifie que la copie de travail est restée propre.</dd></div><div><dt><code>review</code></dt><dd>Un nouvel agent compare le commit à la demande et rend son verdict.</dd></div></dl>
+<h2 id="workflow-entrees">Les entrées</h2>
+<dl><div><dt><code>request</code></dt><dd>Le texte du ticket, obligatoire.</dd></div><div><dt><code>feedback</code></dt><dd>Les remarques à traiter lors d’un second passage.</dd></div></dl>
+<h2 id="workflow-adapter">Adapter le workflow</h2>
+<p>Après une modification, contrôlez le dossier avant de démarrer un ticket. La réponse doit contenir <code>"ok": true</code>.</p>
+<pre><code>scripts/local pack check packs/software</code></pre>
+</article>
+
+<article id="moteur" aria-labelledby="moteur-h">
+<p class="crumb">Référence</p>
+<h1 id="moteur-h" tabindex="-1">Composants du moteur</h1>
+<p class="lead">Le moteur est écrit en Rust, en dix modules. Chaque nom mène à sa fiche dans le dépôt, en anglais.</p>
+<dl><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-cli/README.md" target="_blank" rel="noopener noreferrer">foundry-cli<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Le service et les commandes du terminal.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-engine/README.md" target="_blank" rel="noopener noreferrer">foundry-engine<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les départs, les suspensions, les questions et les reprises.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-dag/README.md" target="_blank" rel="noopener noreferrer">foundry-dag<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>L’ordre des étapes, les conditions et les nouvelles tentatives.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-runner/README.md" target="_blank" rel="noopener noreferrer">foundry-runner<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>L’exécution des agents, des scripts et des commandes.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-pack/README.md" target="_blank" rel="noopener noreferrer">foundry-pack<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>La lecture et le contrôle des workflows.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-git/README.md" target="_blank" rel="noopener noreferrer">foundry-git<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les copies de travail séparées.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-store/README.md" target="_blank" rel="noopener noreferrer">foundry-store<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>L’historique dans SQLite.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-api/README.md" target="_blank" rel="noopener noreferrer">foundry-api<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>L’API locale utilisée par la console.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-forge/README.md" target="_blank" rel="noopener noreferrer">foundry-forge<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les échanges avec GitHub.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/engine/crates/foundry-sync/README.md" target="_blank" rel="noopener noreferrer">foundry-sync<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Le rapprochement entre les projets et les événements GitHub.</dd></div></dl>
+</article>
+
+<article id="sources" aria-labelledby="sources-h">
+<p class="crumb">Référence</p>
+<h1 id="sources-h" tabindex="-1">Documents du dépôt</h1>
+<p class="lead">Les documents d’origine sont en anglais et suivent le code. En cas de différence avec ces guides, ce sont eux qui font foi.</p>
+<h2 id="sources-produit">Produit</h2>
+<dl><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/README.md" target="_blank" rel="noopener noreferrer">Présentation et démarrage<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Le contenu de la version et les premières commandes.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/docs/operations.md" target="_blank" rel="noopener noreferrer">Exploitation locale<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les limites de confiance, l’état, la reprise et les vérifications.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/docs/status.md" target="_blank" rel="noopener noreferrer">État de la version<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Ce qui a été testé et ce qui reste à vérifier.</dd></div></dl>
+<h2 id="sources-workflow">Workflow</h2>
+<dl><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/packs/software/README.md" target="_blank" rel="noopener noreferrer">Workflow logiciel<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les étapes de <code>deliver</code> et le contrôle avant publication.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/packs/software/deliver/deliver.yaml" target="_blank" rel="noopener noreferrer">Définition du workflow<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Le fichier YAML complet.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/packs/software/deliver/commands/design.md" target="_blank" rel="noopener noreferrer">Consignes de conception<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les instructions données à l’agent qui prépare le travail.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/packs/software/deliver/commands/implement.md" target="_blank" rel="noopener noreferrer">Consignes de développement<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les instructions données à l’agent qui écrit le code.</dd></div><div><dt><a href="https://github.com/arnocho/zerolux-foundry/blob/main/packs/software/deliver/commands/review.md" target="_blank" rel="noopener noreferrer">Consignes de relecture<span class="sr"> (ouvre un nouvel onglet)</span></a></dt><dd>Les instructions données à l’agent qui relit.</dd></div></dl>
+</article>
+</main>
+<nav class="toc" aria-label="Sur cette page" hidden><h2>Sur cette page</h2><ul></ul></nav>
+</div>
+<script type="module" src="./docs.mjs"></script>
+</body></html>

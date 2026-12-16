@@ -88,7 +88,7 @@
 @keyframes job-in{to{grid-template-rows:1fr}}
 @keyframes arrive{0%{opacity:1}5%,89%{opacity:0}95%,100%{opacity:1}}
 /* The result, held during the dark phase, with reduced motion and once the switch is tried. */
-.story:is([data-part=dark],.is-tried) :is(.job,.done,.count,.step span):is(*,:after){transition:none}
+.story:is([data-part=dark],.is-tried) :is(.job,.done,.step span),.story:is([data-part=dark],.is-tried) .count:after{transition:none}
 .story:is([data-part=dark],.is-tried) .merge{box-shadow:0 1px 3px #5023000d,0 6px 12px -6px #60250014,0 23px 42px -18px #52240c29,0 0 0 1.5px #5dbd95,0 0 0 5px #20996914}
 .story:is([data-part=dark],.is-tried) .merge .icon{color:#13714e}
 .story:is([data-part=dark],.is-tried) .merge .count:after{opacity:1;background:#d8f2e6;color:#13714e}

@@ -86,12 +86,12 @@
 <p class="crumb">Démarrer</p>
 <h1 id="demarrage-h" tabindex="-1">Démarrage rapide</h1>
 <p class="lead">Connectez GitHub, connectez votre agent et lancez votre premier ticket.</p>
-<p>Il vous faut Git, Rust 1.100 ou plus récent, Node.js 26, Bun et Python 3, ainsi que les outils en ligne de commande de GitHub (<code>gh</code>) et de Codex (<code>codex</code>). Préférez un environnement de développement que vous pouvez recréer sans risque.</p>
+<p>Utilisez un environnement Linux que vous pouvez recréer sans risque. Il vous faut Git avec votre nom et votre e-mail, un compilateur C, Rust 1.100 ou plus récent, Node.js 26, Bun et Python 3, ainsi que les outils en ligne de commande de GitHub (<code>gh</code>) et de Codex (<code>codex</code>).</p>
 <ol class="steps"><li><h2 id="demarrage-installer">Installez Foundry</h2><pre><code>git clone https://github.com/arnocho/zerolux-foundry.git
 cd zerolux-foundry
 (cd console &amp;&amp; npm ci <span>--ignore-scripts</span> &amp;&amp; npm run build)
-(cd engine &amp;&amp; cargo build <span>--locked</span> -p foundry-cli)</code></pre></li><li><h2 id="demarrage-github">Connectez GitHub</h2><p>Identifiez-vous, puis récupérez le projet sur lequel vous voulez travailler.</p><pre><code>gh auth login
-gh repo clone VOTRE-COMPTE/mon-projet ~/mon-projet</code></pre></li><li><h2 id="demarrage-agent">Connectez votre agent</h2><p>Foundry utilise Codex avec votre compte. Le modèle se choisit dans les <a href="#regler">réglages</a>.</p><pre><code>codex login</code></pre></li><li><h2 id="demarrage-lancer">Lancez votre ticket</h2><p>Enregistrez le projet et démarrez le service. Laissez ce terminal ouvert.</p><pre><code>scripts/local project add ~/mon-projet
+(cd engine &amp;&amp; cargo build <span>--locked</span> -p foundry-cli)</code></pre></li><li><h2 id="demarrage-github">Connectez GitHub</h2><p>Identifiez-vous, puis récupérez le projet sur lequel vous voulez travailler. Choisissez SSH quand <code>gh</code> vous demande le protocole : Foundry pourra lire aussi vos dépôts privés.</p><pre><code>gh auth login
+gh repo clone VOTRE-COMPTE/mon-projet ~/mon-projet</code></pre></li><li><h2 id="demarrage-agent">Connectez votre agent</h2><p>Foundry utilise Codex avec votre compte. Le modèle se choisit dans les <a href="#regler">réglages</a>.</p><pre><code>codex login</code></pre></li><li><h2 id="demarrage-lancer">Lancez votre ticket</h2><p>Votre projet doit avoir des <a href="#projet-tests">tests que Foundry sait lancer</a>. Enregistrez-le et démarrez le service, puis laissez ce terminal ouvert.</p><pre><code>scripts/local project add ~/mon-projet
 scripts/local serve <span>--offline</span></code></pre><p>Dans un second terminal, depuis le dossier de Foundry, décrivez le changement :</p><pre><code>scripts/local item start issue-1 <span>--workflow</span> deliver <span>--inputs</span> '{"request":"Corriger le compteur quand la liste est vide et ajouter un test de non-régression."}'</code></pre></li></ol>
 <h2 id="demarrage-suite">Et ensuite</h2>
 <p>Ouvrez la console sur <code>http://127.0.0.1:3200</code> ou demandez où en est le ticket :</p>
@@ -108,14 +108,14 @@ npm run dev:mock</code></pre>
 <h1 id="projet-h" tabindex="-1">Préparer un projet</h1>
 <p class="lead">Foundry travaille sur un dépôt Git présent sur votre machine et s’appuie sur ses tests.</p>
 <h2 id="projet-ajouter">Ajouter le projet</h2>
-<p>Validez ou rangez vos modifications en cours, puis donnez le chemin complet du dépôt.</p>
+<p>Poussez d’abord vos commits : chaque ticket part de la branche de départ sur <code>origin</code>, pas de votre copie locale. Donnez ensuite le chemin complet du dépôt.</p>
 <pre><code>scripts/local project add /chemin/complet/vers/mon-projet
 scripts/local project check mon-projet</code></pre>
 <p>Si la branche de départ n’est pas la branche par défaut, précisez-la avec <code><span>--base-branch</span></code>.</p>
 <h2 id="projet-tests">Donner des tests à Foundry</h2>
 <p>Un ticket ne peut pas être approuvé sans tests. Foundry cherche dans cet ordre :</p>
 <ul><li>un fichier exécutable <code>scripts/check</code> à la racine du projet ;</li><li>à défaut, les tests Node dans <code>tests/*.test.mjs</code> et les tests Python dans <code>tests/test_*.py</code>.</li></ul>
-<p>Pour tout autre langage, créez <code>scripts/check</code>. Le script doit échouer si un test échoue et ne laisser aucun fichier nouveau dans le dépôt.</p>
+<p>Pour tout autre langage, créez <code>scripts/check</code> et poussez-le. Le script doit échouer si un test échoue et ne laisser aucun fichier nouveau dans le dépôt. La copie de travail ne contient que les fichiers suivis par Git : le script installe lui-même les dépendances dont il a besoin.</p>
 <pre><code>#!/bin/sh
 set -eu
 cargo fmt <span>--all</span> <span>--check</span>
@@ -163,8 +163,8 @@ scripts/local ask answer ID_QUESTION OPTION <span>--text</span> "Votre précisio
 <h2 id="relire-verdict">Lire le verdict</h2>
 <dl><div><dt>approved</dt><dd>Aucun point bloquant sur le commit testé.</dd></div><div><dt>changes</dt><dd>Des corrections sont nécessaires. Suivez <a href="#corriger">Demander une correction</a>.</dd></div><div><dt>decision</dt><dd>Le ticket laisse une ambiguïté que vous devez trancher.</dd></div></dl>
 <h2 id="relire-controler">Contrôler le commit</h2>
-<p>Cette commande vérifie que la relecture, les tests et la copie de travail désignent la même version. Donnez le commit de départ, relevé dans votre propre dépôt.</p>
-<pre><code>BASE=$(git -C ~/mon-projet rev-parse main)
+<p>Cette commande vérifie que la relecture, les tests et la copie de travail désignent la même version. Donnez aussi le commit de départ du ticket. Remplacez <code>main</code> si votre branche de départ porte un autre nom.</p>
+<pre><code>BASE=$(git -C ~/mon-projet rev-parse origin/main)
 scripts/check-reviewed ~/.local/share/zerolux-foundry/runtime/foundry.db ID_EXECUTION "$BASE"</code></pre>
 <p>Elle affiche le commit à publier, ou la raison du refus. Elle n’envoie rien.</p>
 <h2 id="relire-publier">Ouvrir la pull request</h2>
@@ -182,7 +182,7 @@ gh pr create <span>--head</span> ma-branche</code></pre>
 <h2 id="corriger-relancer">Relancer le ticket</h2>
 <pre><code>scripts/local item start issue-1 <span>--workflow</span> deliver <span>--inputs</span> '{"request":"Corriger le compteur quand la liste est vide.","feedback":"Le test ne couvre pas une liste absente."}'</code></pre>
 <h2 id="corriger-depart">Le point de départ</h2>
-<p>Chaque lancement part d’une copie neuve. Si la correction doit s’appuyer sur le travail précédent, décrivez-le dans le texte ou intégrez-le d’abord au projet.</p>
+<p>Chaque lancement part d’une copie neuve. Si la correction doit s’appuyer sur le travail précédent, décrivez-le dans le texte, ou fusionnez-le et poussez-le d’abord.</p>
 </article>
 
 <article id="suspendre" aria-labelledby="suspendre-h">
@@ -227,7 +227,7 @@ scripts/local hold lift ID_SUSPENSION</code></pre>
 <pre><code>scripts/local backup</code></pre>
 <p>La commande vérifie la copie puis la range dans <code>backups</code>. Les 14 plus récentes sont conservées.</p>
 <h2 id="sauvegarder-contenu">Ce qui est couvert</h2>
-<p>La sauvegarde couvre la base de données. Copiez séparément <code>workspaces</code> si vous voulez aussi garder les copies de travail. Restaurer la base ne défait pas ce qui a déjà été publié sur GitHub.</p>
+<p>La sauvegarde couvre la base de données. Pour tout garder, copiez aussi les dossiers <code>workspaces</code>, <code>runs</code> et <code>foundry.db.streams</code>, et conservez le dépôt d’origine. Restaurer la base ne défait pas ce qui a déjà été publié sur GitHub.</p>
 <h2 id="sauvegarder-dossier">Changer de dossier</h2>
 <p>Les données se trouvent dans <code>~/.local/share/zerolux-foundry/runtime</code>. Définissez <code>FOUNDRY_HOME</code> avec un chemin complet pour en utiliser un autre.</p>
 </article>
@@ -239,7 +239,7 @@ scripts/local hold lift ID_SUSPENSION</code></pre>
 <h2 id="proteger-regles">Les règles à suivre</h2>
 <ul><li>Gardez l’adresse <code>127.0.0.1</code>. N’exposez jamais la console sur un réseau.</li><li>N’ajoutez que des projets et des contributeurs de confiance.</li><li>Créez un utilisateur dédié, avec le minimum d’accès.</li><li>Ne donnez pas accès au socket Docker ni à vos dossiers personnels.</li><li>Faites repasser les tests par une intégration continue que l’agent ne peut pas modifier.</li></ul>
 <h2 id="proteger-offline">Ce que fait le mode hors ligne</h2>
-<p><code><span>--offline</span></code> arrête les échanges de Foundry avec GitHub. Les agents appellent toujours leur fournisseur de modèles et le code exécuté garde son accès au réseau.</p>
+<p><code><span>--offline</span></code> arrête la lecture périodique de GitHub. Chaque lancement récupère quand même la branche de départ depuis <code>origin</code>. Les agents appellent toujours leur fournisseur de modèles et le code exécuté garde son accès au réseau.</p>
 </article>
 
 <article id="depanner" aria-labelledby="depanner-h">
@@ -249,9 +249,9 @@ scripts/local hold lift ID_SUSPENSION</code></pre>
 <h2 id="depanner-attente">Rien ne démarre</h2>
 <dl class="cases"><div><dt>Le ticket reste en attente</dt><dd>Cherchez une suspension avec <code>hold list</code>, puis regardez avec <code>status</code> si la limite <code>run_limit</code> est atteinte.</dd></div><div><dt>An engine is already serving this home</dt><dd>Un service tourne déjà sur ces données. Utilisez-le, ou arrêtez-le avant d’en démarrer un autre.</dd></div><div><dt>Cannot bind the listener</dt><dd>L’adresse est déjà prise. Choisissez un autre port avec <code>serve <span>--listen</span> 127.0.0.1:3201</code>.</dd></div></dl>
 <h2 id="depanner-commande">Une commande est refusée</h2>
-<dl class="cases"><div><dt>Project registration failed</dt><dd>Le chemin doit mener à un dépôt Git. Vérifiez aussi le nom donné à <code><span>--base-branch</span></code>.</dd></div><div><dt>Specify one registered project with <code><span>--project</span></code></dt><dd>Plusieurs projets sont enregistrés, ou aucun. <code>project list</code> affiche les noms à utiliser.</dd></div><div><dt>Supply the issue text in <code><span>--inputs</span></code> as request</dt><dd>Le texte du ticket manque. Passez un objet JSON avec une clé <code>request</code>.</dd></div></dl>
+<dl class="cases"><div><dt>Project registration failed</dt><dd>Le chemin doit mener à un dépôt Git qui n’est pas déjà enregistré depuis un autre dossier. Vérifiez aussi le nom donné à <code><span>--base-branch</span></code>.</dd></div><div><dt>Specify one registered project with <code><span>--project</span></code></dt><dd>Plusieurs projets sont enregistrés, ou aucun. <code>project list</code> affiche les noms à utiliser.</dd></div><div><dt>Supply the issue text in <code><span>--inputs</span></code> as request</dt><dd>Le texte du ticket manque. Passez un objet JSON avec une clé <code>request</code>.</dd></div></dl>
 <h2 id="depanner-execution">Une exécution échoue</h2>
-<dl class="cases"><div><dt>node design (fatal) failed</dt><dd>Le premier agent n’a pas pu répondre. Vérifiez que Codex est installé, connecté, et que le modèle de <code>run-config.yaml</code> est disponible sur votre compte.</dd></div><div><dt>Provide a scripts/check executable</dt><dd>Aucun test n’a été trouvé. Suivez <a href="#projet">Préparer un projet</a>.</dd></div><div><dt>L’exécution a été interrompue</dt><dd>Vérifiez qu’aucun fichier n’est resté à moitié écrit dans la copie de travail, puis lancez <code>run resume ID_EXECUTION</code>.</dd></div></dl>
+<dl class="cases"><div><dt>Cannot detect default branch</dt><dd>Foundry n’a pas pu lire <code>origin</code>. Un dépôt privé doit être cloné en SSH.</dd></div><div><dt>node design (…) failed</dt><dd>Le premier agent n’a pas pu répondre. Vérifiez que Codex est installé, connecté, et que le modèle de <code>run-config.yaml</code> est disponible sur votre compte.</dd></div><div><dt>Provide a scripts/check executable</dt><dd>Aucun test n’a été trouvé. Suivez <a href="#projet">Préparer un projet</a>.</dd></div><div><dt>L’exécution a été interrompue</dt><dd>Vérifiez qu’aucun fichier n’est resté à moitié écrit dans la copie de travail, puis lancez <code>run resume ID_EXECUTION</code>.</dd></div></dl>
 </article>
 
 <article id="commandes" aria-labelledby="commandes-h">
@@ -263,7 +263,7 @@ scripts/local hold lift ID_SUSPENSION</code></pre>
 <h2 id="commandes-projets">Projets</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>project add CHEMIN</code></th><td>Enregistre un dépôt.</td></tr><tr><th scope="row"><code>project list</code></th><td>Liste les projets.</td></tr><tr><th scope="row"><code>project check [NOM]</code></th><td>Contrôle un projet.</td></tr></tbody></table>
 <h2 id="commandes-tickets">Tickets et exécutions</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>item start CLÉ <span>--inputs</span> JSON</code></th><td>Lance un ticket.</td></tr><tr><th scope="row"><code>item show CLÉ</code></th><td>Montre l’état et les exécutions d’un ticket.</td></tr><tr><th scope="row"><code>item end CLÉ <span>--reason</span> TEXTE</code></th><td>Clôt un ticket sans travail en cours.</td></tr><tr><th scope="row"><code>run show ID</code></th><td>Détaille une exécution.</td></tr><tr><th scope="row"><code>run cancel ID</code></th><td>Arrête une exécution.</td></tr><tr><th scope="row"><code>run resume ID</code></th><td>Reprend une exécution interrompue.</td></tr></tbody></table>
 <h2 id="commandes-decisions">Questions et suspensions</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>ask list</code></th><td>Liste les questions en attente.</td></tr><tr><th scope="row"><code>ask answer ID OPTION</code></th><td>Répond à une question.</td></tr><tr><th scope="row"><code>ask withdraw ID</code></th><td>Retire une question.</td></tr><tr><th scope="row"><code>hold set <span>--reason</span> TEXTE</code></th><td>Pose une suspension.</td></tr><tr><th scope="row"><code>hold list</code></th><td>Liste les suspensions.</td></tr><tr><th scope="row"><code>hold lift ID</code></th><td>Lève une suspension.</td></tr></tbody></table>
-<h2 id="commandes-donnees">Mesures et données</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>metrics</code></th><td>Donne les tokens, les tours et la durée par étape.</td></tr><tr><th scope="row"><code>quality [<span>--since</span> AAAA-MM-JJ]</code></th><td>Résume les relectures et les fusions enregistrées.</td></tr><tr><th scope="row"><code>identity list</code></th><td>Liste les accès déclarés, sans leur valeur.</td></tr><tr><th scope="row"><code>identity check</code></th><td>Vérifie que ces accès sont présents.</td></tr><tr><th scope="row"><code>backup</code></th><td>Sauvegarde la base de données.</td></tr><tr><th scope="row"><code>replay SOURCE</code></th><td>Rejoue un historique dans une base neuve, hors ligne.</td></tr></tbody></table>
+<h2 id="commandes-donnees">Mesures et données</h2><table><thead><tr><th scope="col">Commande</th><th scope="col">Effet</th></tr></thead><tbody><tr><th scope="row"><code>metrics</code></th><td>Donne les tokens, les tours et la durée par workflow.</td></tr><tr><th scope="row"><code>quality [<span>--since</span> AAAA-MM-JJ]</code></th><td>Résume les relectures et les fusions enregistrées.</td></tr><tr><th scope="row"><code>identity list</code></th><td>Liste les accès déclarés, sans leur valeur.</td></tr><tr><th scope="row"><code>identity check</code></th><td>Vérifie que ces accès sont présents.</td></tr><tr><th scope="row"><code>backup</code></th><td>Sauvegarde la base de données.</td></tr><tr><th scope="row"><code>replay SOURCE</code></th><td>Rejoue un historique dans une base neuve, hors ligne.</td></tr></tbody></table>
 </article>
 
 <article id="workflow" aria-labelledby="workflow-h">

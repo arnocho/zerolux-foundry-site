@@ -32,10 +32,10 @@ function closeSearch() { results.hidden = true; }
 
 // Navigation: the address after the # names a guide, or a title inside one.
 let current;
-function show(focus) {
+function show(focus, position) {
   let id = '';
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* An unreadable address opens the first guide. */ }
-  if (id === 'contenu') return;
+  if (id === 'contenu' && current) return;
   const target = document.getElementById(id), article = target?.closest('article') ?? articles[0];
   const changed = article !== current;
   if (changed) {
@@ -52,9 +52,11 @@ function show(focus) {
   }
   toggleMenu(false);
   closeSearch();
-  if (target && target !== article) target.scrollIntoView();
+  const inside = target && target !== article;
+  if (position !== undefined) scrollTo(0, position);
+  else if (inside) target.scrollIntoView();
   else if (changed || focus) scrollTo(0, 0);
-  if (focus) (target && target !== article ? article : article.querySelector('h1')).focus?.({ preventScroll: true });
+  if (focus) (inside && target.matches('h1, h2') ? target : article.querySelector('h1')).focus({ preventScroll: true });
   follow();
 }
 function follow() {
@@ -64,6 +66,14 @@ function follow() {
     : links.findLast(a => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= innerHeight / 3) ?? links[0];
   for (const link of links) link === active ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
 }
+
+// Going back returns to the place left, which the browser cannot do across guides.
+history.scrollRestoration = 'manual';
+const remember = () => history.replaceState({ y: scrollY }, '');
+document.addEventListener('click', event => {
+  if (event.target.closest?.('a[href^="#"]')) remember();
+}, true);
+addEventListener('pagehide', remember);
 
 // Copy a command, or a whole guide as Markdown for a note or an agent.
 const inline = node => [...node.childNodes].map(child => child.nodeType === 3 ? child.data
@@ -98,6 +108,7 @@ function copier(button, read, label) {
 
 articles.forEach((article, i) => {
   const heading = article.querySelector('h1');
+  for (const section of article.querySelectorAll('h2[id]')) section.tabIndex = -1;
   if (navigator.clipboard) {
     for (const block of article.querySelectorAll('pre')) {
       const label = make('span', { className: 'sr', textContent: 'Copier' });
@@ -142,7 +153,7 @@ function find() {
     .filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 8) : [];
   hits.replaceChildren(...found.map(({ entry }) => make('li', {}, make('a', { href: '#' + entry.hash },
     entry.title, make('small', { textContent: entry.under })))));
-  status.textContent = words.length && !found.length ? 'Aucun résultat' : '';
+  status.textContent = !words.length ? '' : !found.length ? 'Aucun résultat' : found.length === 1 ? '1 résultat' : `${found.length} résultats`;
 }
 input.addEventListener('input', find);
 input.addEventListener('focus', find);
@@ -168,12 +179,15 @@ document.addEventListener('keydown', event => {
 document.addEventListener('pointerdown', event => { if (!search.contains(event.target)) closeSearch(); });
 search.addEventListener('focusout', event => { if (event.relatedTarget && !search.contains(event.relatedTarget)) closeSearch(); });
 menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+index.addEventListener('focusout', event => {
+  if (narrow.matches && event.relatedTarget && event.relatedTarget !== menu && !index.contains(event.relatedTarget)) toggleMenu(false);
+});
 
 if (!/Mac|iPhone|iPad/.test(navigator.platform)) search.querySelector('kbd').textContent = 'Ctrl K';
 search.hidden = false;
 narrow.addEventListener('change', layout);
-addEventListener('hashchange', () => show(true));
+addEventListener('hashchange', () => show(true, history.state?.y));
 addEventListener('scroll', follow, { passive: true });
 addEventListener('resize', follow);
 layout();
-show(false);
+show(false, history.state?.y);
