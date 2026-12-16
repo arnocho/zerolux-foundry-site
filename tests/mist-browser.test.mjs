@@ -87,7 +87,7 @@ test('first paint, stable rendered text and early keyboard controls at narrow an
       await page.viewport(width);
       // A rendered, unenhanced control uses exactly the same extraction and whitespace rules.
       await page.load({ js: false, prefix: '/nested/' });
-      const baseline = await page.evaluate(call(texts));
+      const baseline = await referenceTexts(page);
       assert.deepEqual(baseline[3], ['Du ticket à l’écran.', 'Gardez la main sur votre backlog.', 'Voyez ce qui a changé.']);
       assert.ok(baseline.every(group => group.length && group.every(Boolean)));
       await page.command('Emulation.setScriptExecutionDisabled', { value: false });
@@ -231,4 +231,190 @@ test('browser verification releases resources after success, an assertion and ex
     assert.equal(child.stdio[4].destroyed, true);
     await assert.rejects(stat(dirname(profiles.at(-1))), { code: 'ENOENT' });
   }
+});
+
+// Shared content still comes from rendered text. Only interactive control labels
+// come from the static DOM, where the controls themselves may be hidden.
+async function referenceTexts(page) {
+  const baseline = await page.evaluate(call(texts));
+  const entries = await page.evaluate(call(() =>
+    ['.choices button', '[role=tab]'].map(selector =>
+      [...document.querySelectorAll(selector)].map(el => {
+        const copy = el.cloneNode(true);
+        copy.querySelectorAll('svg, [aria-hidden=true]').forEach(node => node.remove());
+        return { id: el.id, label: copy.textContent.replace(/\s+/gu, ' ').trim() };
+      }))));
+  assert.deepEqual(entries.map(group => group.map(entry => entry.id)), [
+    ['f0', 'f1', 'f2'], ['shots-tab', 'checks-tab', 'review-tab'],
+  ]);
+  const controls = entries.map(group => group.map(entry => entry.label));
+  for (const labels of controls) {
+    assert.equal(labels.length, 3);
+    assert.ok(labels.every(Boolean), 'Every static control needs a nonempty label');
+  }
+  [baseline[4], baseline[5]] = controls;
+  return baseline;
+}
+
+const controlSelectors = ['#f0', '#f1', '#f2', '#shots-tab', '#checks-tab', '#review-tab'];
+
+// Retain the original nodes (including listeners), and restore their position
+// even when a mutation removes or moves its clone or an assertion fails.
+async function withTextMutation(page, selector, change, check) {
+  await page.evaluate(call(selector => {
+    const original = document.querySelector(selector);
+    const marker = document.createComment('text regression');
+    const copy = original.cloneNode(true);
+    original.replaceWith(marker);
+    marker.after(copy);
+    window.restoreTextMutation = () => {
+      copy.remove();
+      marker.replaceWith(original);
+      delete window.restoreTextMutation;
+    };
+  }, selector));
+  try {
+    await page.evaluate(`(${change})(document.querySelector(${JSON.stringify(selector)}))`);
+    await check();
+  } finally {
+    await page.evaluate('window.restoreTextMutation()');
+  }
+}
+
+const textChanges = {
+  display: el => el.style.setProperty('display', 'none', 'important'),
+  visibility: el => el.style.setProperty('visibility', 'hidden', 'important'),
+  labelHidden: el => {
+    const label = document.createElement('span');
+    label.textContent = el.textContent;
+    label.style.display = 'none';
+    el.replaceChildren(label);
+  },
+  rename: el => { el.textContent = 'Unexpected title'; },
+  empty: el => { el.textContent = ''; },
+  whitespace: el => { el.textContent = ' \n\t\u00a0 '; },
+  remove: el => el.remove(),
+  reorder: el => {
+    const group = [...document.querySelectorAll(el.matches('[role=tab]') ? '[role=tab]' : '.choices button')];
+    if (el === group[0]) group.at(-1).after(el);
+    else group[0].before(el);
+  },
+  wrongId: el => { el.id = 'unexpected-control'; },
+  decorationsOnly: el => {
+    el.innerHTML = '<svg><title>Icon title</title><text>Icon text</text></svg><span aria-hidden="true">+</span>';
+  },
+  markup: el => {
+    const label = el.textContent.replace(/\s+/gu, ' ').trim();
+    el.innerHTML = '<svg><title>Icon title</title></svg><span aria-hidden="true" hidden>Decoration</span>';
+    const span = document.createElement('span');
+    span.textContent = ` \n ${label}\t `;
+    el.append(span);
+  },
+};
+
+test('static control labels survive hidden commands but reject missing, empty or reordered HTML', { timeout: 30000 }, async t => {
+  await usingBrowser(t, async page => {
+    for (const width of [320, 1440]) {
+      await page.viewport(width);
+      await page.load({ js: false, prefix: '/nested/' });
+      const baseline = await referenceTexts(page);
+      const rendered = await page.evaluate(call(texts));
+      for (const index of [0, 1, 2, 3, 6]) assert.deepEqual(baseline[index], rendered[index]);
+      for (const selector of [...controlSelectors, '.choices', '[role=tablist]']) {
+        for (const change of ['display', 'visibility']) {
+          await withTextMutation(page, selector, textChanges[change], async () => {
+            assert.deepEqual(await referenceTexts(page), baseline, `${width}: static ${selector} ${change}`);
+          });
+        }
+      }
+      for (const [index, selector] of controlSelectors.entries()) {
+        const group = index < 3 ? 4 : 5, position = index % 3;
+        for (const change of ['remove', 'empty', 'whitespace', 'decorationsOnly', 'reorder', 'wrongId']) {
+          await withTextMutation(page, selector, textChanges[change], async () => {
+            await assert.rejects(() => referenceTexts(page), { code: 'ERR_ASSERTION' }, `${width}: ${selector} ${change}`);
+          });
+          assert.deepEqual(await referenceTexts(page), baseline);
+        }
+        for (const change of ['markup', 'labelHidden']) {
+          await withTextMutation(page, selector, textChanges[change], async () => {
+            assert.deepEqual(await referenceTexts(page), baseline, 'Static labels survive nested markup and hidden text');
+          });
+        }
+        await withTextMutation(page, selector, textChanges.rename, async () => {
+          const expected = structuredClone(baseline);
+          expected[group][position] = 'Unexpected title';
+          assert.deepEqual(await referenceTexts(page), expected, 'Labels are read from HTML, not hardcoded');
+        });
+      }
+      for (const selector of ['.choices', '[role=tablist]']) {
+        await withTextMutation(page, selector, el => el.append(el.querySelector('button').cloneNode(true)), async () => {
+          await assert.rejects(() => referenceTexts(page), { code: 'ERR_ASSERTION' }, 'Extra controls cannot enter the reference');
+        });
+      }
+      assert.deepEqual(await referenceTexts(page), baseline);
+    }
+    assert.deepEqual(page.external, []);
+    assert.deepEqual(page.errors, []);
+  });
+});
+
+test('first paint detects invisible, missing, renamed or reordered commands and lost shared text', { timeout: 30000 }, async t => {
+  await usingBrowser(t, async page => {
+    for (const width of [320, 1440]) {
+      await page.viewport(width);
+      await page.load({ js: false, prefix: '/nested/' });
+      const baseline = await referenceTexts(page);
+      await page.evaluate(call(() => {
+        const style = document.createElement('style');
+        style.textContent = '.choices button, [role=tab] {display:none!important}';
+        document.head.append(style);
+      }));
+      assert.deepEqual((await page.evaluate(call(texts))).slice(4, 6), [[], []]);
+      assert.deepEqual(await referenceTexts(page), baseline);
+      // A hidden shared heading must remain absent from the rendered reference.
+      await withTextMutation(page, '#feat-h', textChanges.display, async () => {
+        const expected = structuredClone(baseline);
+        expected[3].splice(1, 1);
+        assert.deepEqual(await referenceTexts(page), expected);
+      });
+      await page.command('Emulation.setScriptExecutionDisabled', { value: false });
+      const { identifier } = await page.command('Page.addScriptToEvaluateOnNewDocument', { source: call(installClock) });
+      try {
+        await page.command('Page.navigate', { url: 'http://foundry.test/nested/' });
+        await page.wait('document.readyState === "complete" && !!window.mistClock && !!document.querySelector(".hero")');
+        await page.evaluate('document.fonts.ready.then(() => true)');
+        const actual = () => page.evaluate(call(texts));
+        assert.deepEqual(await actual(), baseline);
+        for (const selector of controlSelectors) {
+          await withTextMutation(page, selector, textChanges.markup, async () => {
+            assert.deepEqual(await actual(), baseline, 'Visible nested labels retain the same whitespace rules');
+          });
+        }
+        const commonSelectors = ['h1', '.intro p', '.logos', '#demo-h', '#feat-h', '#proof-h', '.actions a'];
+        for (const selector of [...controlSelectors, ...commonSelectors]) {
+          for (const change of ['display', 'visibility', 'labelHidden', 'rename', 'empty', 'whitespace', 'remove',
+            ...(controlSelectors.includes(selector) ? ['reorder'] : [])]) {
+            await withTextMutation(page, selector, textChanges[change], async () => {
+              assert.notDeepEqual(await actual(), baseline, `${width}: interactive ${selector} ${change}`);
+            });
+            assert.deepEqual(await actual(), baseline, 'Every mutation is restored independently');
+          }
+        }
+        for (const selector of ['.choices', '[role=tablist]']) {
+          for (const change of ['display', 'visibility']) {
+            await withTextMutation(page, selector, textChanges[change], async () => {
+              assert.notDeepEqual(await actual(), baseline, 'Hidden ancestors cannot expose interactive labels');
+            });
+          }
+        }
+        assert.deepEqual(await actual(), baseline);
+        const initial = await page.evaluate(call(state));
+        assert.equal(initial.painted, false);
+        assert.equal(initial.tasks, 1);
+        assert.deepEqual(initial.uploads, []);
+      } finally { await page.command('Page.removeScriptToEvaluateOnNewDocument', { identifier }); }
+    }
+    assert.deepEqual(page.external, []);
+    assert.deepEqual(page.errors, []);
+  });
 });
