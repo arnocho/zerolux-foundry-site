@@ -1,3 +1,5 @@
+import { resolve as temporaryPath } from 'node:path';
+import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
@@ -7,6 +9,8 @@ import { resolve as absolute } from 'node:path';
 // CDP pipes and intercepted resources keep the browser entirely offline.
 export async function browser() {
   // Keep the original resource paths, but give each browser its own disposable root.
+  const absolute = (...parts) => parts[0] === '.verification-'
+    ? temporaryPath(tmpdir(), '.verification-') : temporaryPath(...parts);
   const temporary = await mkdtemp(absolute('.verification-'));
   const resolve = (...parts) => parts[0] === '.verification/chromium'
     ? absolute(temporary, 'chromium') : absolute(...parts);
@@ -108,12 +112,20 @@ export async function browser() {
     }
     throw new Error(`Timed out: ${expression}; ${JSON.stringify(await evaluate('({scrollY, innerHeight, hero: document.querySelector(".hero").getBoundingClientRect().toJSON()})'))}`);
   }
+  let languageScript;
   let script;
   return { command, evaluate, wait, external, errors, resources,
     async viewport(width, height = 900) {
       await command('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
     },
     async load({ prefix = '/', setup = '', js = true } = {}) {
+      const language = arguments[0]?.language ?? { languages: ['fr-FR'], language: 'fr-FR' };
+      if (languageScript) await command('Page.removeScriptToEvaluateOnNewDocument', { identifier: languageScript });
+      languageScript = (await command('Page.addScriptToEvaluateOnNewDocument', {
+        source: `for (const [key, value] of Object.entries(${JSON.stringify(language)})) {
+          Object.defineProperty(navigator, key, { configurable: true, value });
+        }`,
+      })).identifier;
       if (script) await command('Page.removeScriptToEvaluateOnNewDocument', { identifier: script });
       script = setup ? (await command('Page.addScriptToEvaluateOnNewDocument', { source: setup })).identifier : null;
       await command('Emulation.setScriptExecutionDisabled', { value: !js });

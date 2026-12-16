@@ -1,4 +1,5 @@
 export function features() {
+  const text = globalThis.foundryLanguage?.text ?? (value => value);
   const section = document.querySelector('#fonctionnalites');
   if (!section) return;
   const choices = [...section.querySelectorAll('.choices button')];
@@ -18,8 +19,8 @@ export function features() {
   let held = true;
   hold.addEventListener('click', () => {
     held = !held;
-    state.textContent = held ? 'En attente' : 'Prêt';
+    state.textContent = text(held ? 'En attente' : 'Prêt');
     state.classList.toggle('ready', !held);
-    hold.querySelector('.hold-label').textContent = `${held ? 'Reprendre' : 'Suspendre'} l’inscription`;
+    hold.querySelector('.hold-label').textContent = text(`${held ? 'Reprendre' : 'Suspendre'} l’inscription`);
   });
 }
