@@ -27,7 +27,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #117bd4; outline-offs
 }
 .skip-link:focus { transform: none; outline: 3px solid #117bd4; outline-offset: 3px; }
 /* Keep the section as the focus target, with a keyboard cue on its title only. */
-main:focus, .destination:focus { outline: none; }
+body:focus, main:focus, .destination:focus { outline: none; }
 main:focus-visible h1, .destination:focus-visible h2 {
   text-decoration: underline solid #117bd4 3px; text-underline-offset: .14em;
 }

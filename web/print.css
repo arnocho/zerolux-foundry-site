@@ -25,7 +25,7 @@
   .outro::before, .outro::after { content: none; }
 
   :is(html, body, main, main section, #demo, .intro, .copy, .demoHeading,
-      .feature .choices, .feature .choices > div):not([hidden]) {
+      .feature .choices, .feature .choices > div, .guides-head):not([hidden]) {
     display: block !important;
   }
   html, body, main, main section, #demo, .intro, .copy, .demoHeading,
@@ -47,14 +47,14 @@
   body { margin-bottom: 1000000px !important; }
   h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
   h1 { font-size: 22pt; line-height: 1.15; margin-bottom: 3mm; }
-  main h2, .feature h2, .proof h2, #demo .demoHeading h2 {
+  main h2, .feature h2, .proof h2, .guides-head h2, #demo .demoHeading h2 {
     font-size: 14pt;
     line-height: 1.2;
     margin: 0 0 2mm !important;
     letter-spacing: normal;
   }
   h2 br, .desk { display: none; }
-  .intro p, #demo .demoHeading p, .feature .choices p, .proof .copy p {
+  .intro p, #demo .demoHeading p, .feature .choices p, .proof .copy p, .guides-head p {
     font: inherit;
     letter-spacing: normal;
     text-wrap: wrap;
@@ -80,6 +80,12 @@
     padding: 0;
     width: auto;
   }
+  .guides-list { display: block; margin: 0; }
+  .guides-list h3 { font: bold 11pt/1.4 Arial, sans-serif; letter-spacing: normal; margin: 3mm 0 1mm; }
+  .guides-list ul { border: 0; }
+  .guides-list li { display: inline; border: 0; }
+  .guides-list li + li::before { content: ' · '; }
+  .guides-list a { display: inline; font: inherit; letter-spacing: normal; padding: 0; }
   .outro { break-inside: avoid; page-break-inside: avoid; }
   .outro .button {
     display: block;

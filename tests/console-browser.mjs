@@ -63,11 +63,11 @@ test('console: accessible comparison, stable panels, keyboard, links and privacy
       return !id || [...document.querySelectorAll('[id]')].filter(n => n.id === id).length !== 1;
     }).map(e => e.getAttribute('href'))`), []);
     assert.deepEqual(await value(`[...document.querySelectorAll('#links a')].map(e => [e.textContent, e.getAttribute('href')])`),
-      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console']]);
+      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console'], ['Docs', '#docs']]);
     assert.equal(await value(`${$('.outro a')}.getAttribute('href')`), 'https://github.com/arnocho/zerolux-foundry');
     assert.equal(await value(`[...document.querySelectorAll('a')].every(e => {
       const href = e.getAttribute('href');
-      return href?.startsWith('#') || (href === 'https://github.com/arnocho/zerolux-foundry' &&
+      return href?.startsWith('#') || /^\\.\\/docs\\.html(#[a-z-]+)?$/.test(href) || (href === 'https://github.com/arnocho/zerolux-foundry' &&
         e.target === '_blank' && ['noopener', 'noreferrer'].every(token => e.relList.contains(token)));
     })`), true);
   };
@@ -79,7 +79,6 @@ test('console: accessible comparison, stable panels, keyboard, links and privacy
   await t.test('captures show the added dark switch; reports and approval belong to their panels', async () => {
     await selected(0);
     assert.equal(await value(`${$('#proof-h')}.textContent.replace(/\\s+/g, ' ').trim()`), 'Voyez ce qui a changé.');
-    assert.equal(await value(`${$('.legend')}.textContent`), 'Exemple interactif');
     assert.deepEqual(await value(`[...document.querySelectorAll('#shots .mini > span')].map(e => e.textContent)`), ['Avant', 'Après']);
     assert.deepEqual(await value(`[...document.querySelectorAll('#shots .mini-ui')].map(e => ({
       role: e.getAttribute('role'), label: e.getAttribute('aria-label'),
@@ -139,7 +138,7 @@ test('console: accessible comparison, stable panels, keyboard, links and privacy
       assert.equal(await value('document.activeElement.closest("#console") === null'), true);
       await page.key('Tab'); assert.equal(await active(), tabs[from]);
       await page.key('Tab'); await page.key('Tab');
-      assert.equal(await value('document.activeElement === document.querySelector(".outro a")'), true);
+      assert.equal(await value('document.activeElement === document.querySelector("#docs a")'), true);
       await page.key('Tab', 'Tab', 8); assert.equal(await active(), panels[from]);
       for (const other of panels.filter((_, i) => i !== from)) {
         await value(`${$(`#${other}`)}.focus()`);
@@ -239,9 +238,9 @@ test('console: accessible comparison, stable panels, keyboard, links and privacy
     await links(); // Unrelated example text is not a link.
     const baseline = await value('document.body.innerHTML');
     for (const mutation of [
-      `${$('#links a:last-child')}.removeAttribute('href')`,
-      `${$('#links a:last-child')}.setAttribute('href', '#consol')`,
-      `${$('#links a:last-child')}.setAttribute('href', '#demo')`,
+      `${$('#links a:nth-child(3)')}.removeAttribute('href')`,
+      `${$('#links a:nth-child(3)')}.setAttribute('href', '#consol')`,
+      `${$('#links a:nth-child(3)')}.setAttribute('href', '#demo')`,
       `${$('#console')}.removeAttribute('id')`,
       `${$('#console')}.after(Object.assign(document.createElement('div'), {id: 'console'}))`,
       `${$('.outro a')}.setAttribute('href', 'https://github.com/arnocho/zerolux-foundry-other')`,

@@ -35,7 +35,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
       })`), true);
       assert.deepEqual(await value(`[...document.querySelectorAll('#links a')].map(e =>
         [e.textContent.replace(/\\s+/g, ' ').trim(), e.getAttribute('href')])`),
-      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console']]);
+      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console'], ['Docs', '#docs']]);
       assert.equal(await value(`document.getElementById(${$('.menu')}.getAttribute('aria-controls')) === ${$('#links')}`), true);
     };
     await verifyDestinations();
@@ -119,7 +119,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
     assert.equal(await value('document.activeElement.textContent'), 'zerolux-foundry');
     assert.equal(await open(), false);
     await showMenu();
-    for (let i = 0; i < 4; i++) await page.key('Tab');
+    for (let i = 0; i < 5; i++) await page.key('Tab');
     assert.equal(await active(), 'repo');
     assert.equal(await open(), false);
     await showMenu();

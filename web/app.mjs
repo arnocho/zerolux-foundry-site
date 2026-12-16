@@ -48,7 +48,7 @@ const hero = document.querySelector('.hero'), outro = document.querySelector('.o
 const mist = document.querySelector('.mist'), lowerMist = document.querySelector('.outro .mist');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 // Keep native links for alternate clicks, reduced motion and script-free navigation.
-document.querySelector('.actions')?.addEventListener('click', event => {
+for (const area of ['.actions', 'footer']) document.querySelector(area)?.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || motion.matches || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

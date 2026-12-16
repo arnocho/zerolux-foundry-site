@@ -88,7 +88,7 @@ test('first paint, stable rendered text and early keyboard controls at narrow an
       // A rendered, unenhanced control uses exactly the same extraction and whitespace rules.
       await page.load({ js: false, prefix: '/nested/' });
       const baseline = await referenceTexts(page);
-      assert.deepEqual(baseline[3], ['Du ticket à l’écran.', 'Gardez la main sur votre backlog.', 'Voyez ce qui a changé.']);
+      assert.deepEqual(baseline[3], ['Du ticket à l’écran.', 'Gardez la main sur votre backlog.', 'Voyez ce qui a changé.', 'Lancez votre premier ticket.']);
       assert.ok(baseline.every(group => group.length && group.every(Boolean)));
       await page.command('Emulation.setScriptExecutionDisabled', { value: false });
       const { identifier } = await page.command('Page.addScriptToEvaluateOnNewDocument', { source: call(installClock) });

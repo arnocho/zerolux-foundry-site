@@ -59,7 +59,6 @@ test('backlog examples: selection, suspension, access and offline rendering', { 
       ['Tests indépendantsRéussis', 'Revue du codeApprouvée', 'Branche cibleModifiée']);
     assert.equal(await value(`${$('.guard')}.textContent`), 'Fusion suspendue avant vérification');
     assert.match(await value(`${$('#a1')}.textContent`), /branche cible change après approbation/);
-    assert.equal(await value(`${$('.sample')}.textContent`), 'Simulation');
     assert.doesNotMatch(await value(`${$('#fonctionnalites')}.textContent`), /#\d+|https?:|@/);
     assert.equal(await value(`[...document.querySelectorAll('#fonctionnalites svg')].every(e =>
       e.getAttribute('aria-hidden') === 'true')`), true);

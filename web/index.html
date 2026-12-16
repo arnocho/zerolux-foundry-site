@@ -10,10 +10,11 @@
   <link rel="stylesheet" href="./page.css">
   <link rel="stylesheet" href="./scene.css">
   <link rel="stylesheet" href="./features.css">
+  <link rel="stylesheet" href="./guides.css">
   <link rel="stylesheet" href="./console.css">
   <link rel="stylesheet" href="./print.css" media="print">
 </head>
-<body id="top">
+<body id="top" tabindex="-1">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
 <defs>
@@ -28,6 +29,8 @@
 <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 <symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="15" r="2.5"/><path d="M6 7.5v9M6 8c0 3 4 7 9 7"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.1 18a2 2 0 0 0 1.8 3h12.2a2 2 0 0 0 1.8-3L14 9V3M7 14c3-2.4 6 2.4 10 0"/></symbol>
 <symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
 <symbol id="ticket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
 <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -39,7 +42,7 @@
 <header>
   <a class="brand" href="#top"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>zerolux-foundry</a>
   <button class="menu" type="button" hidden aria-label="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" focusable="false" class="icon"><use href="#menu"/></svg></button>
-  <nav id="links" aria-label="Navigation principale"><a href="#demo">Démo</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#console">Console</a></nav>
+  <nav id="links" aria-label="Navigation principale"><a href="#demo">Démo</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#console">Console</a><a href="#docs">Docs</a></nav>
   <a class="repo" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer" aria-label="GitHub (ouvre un nouvel onglet)"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
 </header>
 <main id="contenu" tabindex="-1">
@@ -66,15 +69,38 @@
     <p>Un agent développe la fonctionnalité, un autre vérifie son travail. Foundry lance les tests et fusionne le code validé.</p>
   </div>
   <figure class="story" data-part="light">
-    <figcaption class="sr">Exemple animé. Vous demandez un mode sombre sur GitHub. Foundry fait ajouter un interrupteur dans les réglages de l’application.</figcaption>
+    <figcaption class="sr">Exemple animé. Vous demandez un mode sombre sur GitHub. Dans Foundry, un agent écrit le code, puis les tests et la relecture d’un second agent le valident. Une fois le code fusionné, l’interrupteur apparaît dans les réglages de l’application.</figcaption>
     <div class="issue">
       <div class="request-head"><svg class="gh-icon" aria-hidden="true"><use href="#github"/></svg>Ticket GitHub</div>
       <strong>Ajouter un mode sombre</strong>
+      <span class="ref">#42</span>
     </div>
     <div class="relay" aria-hidden="true">
-      <div class="thread"><i></i></div>
-      <div class="forge"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg><b>Foundry</b></div>
-      <div class="thread output"><i></i></div>
+      <div class="thread"><i>#42</i></div>
+      <div class="forge">
+        <div class="forge-brand"><svg focusable="false"><use href="#z"/></svg>Foundry</div>
+        <div class="stage build">
+          <div class="stage-head"><svg focusable="false" class="icon"><use href="#code"/></svg><small>01</small><b>Code</b><span class="count">0</span></div>
+          <div class="step"><i></i>Plan<span>#42</span></div>
+          <div class="step"><i></i>Développement<span>#42</span></div>
+          <div class="job"><div><p><b>#42</b><em>en cours</em><span>Ajouter un mode sombre</span></p></div></div>
+        </div>
+        <div class="thread"><i>#42</i></div>
+        <div class="stage check">
+          <div class="stage-head"><svg focusable="false" class="icon"><use href="#flask"/></svg><small>02</small><b>Contrôle</b><span class="count">0</span></div>
+          <div class="step"><i></i>Tests<span>#42</span></div>
+          <div class="step"><i></i>Relecture<span>#42</span></div>
+          <div class="job"><div><p><b>#42</b><em>en cours</em><span>Ajouter un mode sombre</span></p></div></div>
+        </div>
+        <div class="thread"><i>#42</i></div>
+        <div class="stage merge">
+          <div class="stage-head"><svg focusable="false" class="icon"><use href="#merge"/></svg><small>03</small><b>Fusion</b><span class="count">0</span></div>
+          <div class="step"><i></i>Verdict final<span>#42</span></div>
+          <div class="step"><i></i>Fusion GitHub<span>#42</span></div>
+          <div class="job"><div><p><b>#42</b><em>en cours</em><em class="done">fusionné</em><span>Ajouter un mode sombre</span></p></div></div>
+        </div>
+      </div>
+      <div class="thread output"><i>#42</i></div>
     </div>
     <div class="settings" role="group" aria-label="Exemple de réglages de l’application">
       <div class="settings-head">Réglages</div>
@@ -134,7 +160,6 @@
         <button id="hold" class="button" type="button" aria-controls="qstate"><svg aria-hidden="true" focusable="false" class="icon"><use href="#controls"/></svg><span class="hold-label">Reprendre l’inscription</span></button>
       </div>
     </div>
-    <span class="sample">Simulation</span>
   </div>
 </section>
 <section class="proof destination" tabindex="-1" id="console" aria-labelledby="proof-h">
@@ -183,7 +208,39 @@
         </div>
       </div>
     </div>
-    <span class="legend">Exemple interactif</span>
+  </div>
+</section>
+<section class="guides destination" tabindex="-1" id="docs" aria-labelledby="docs-h">
+  <div class="guides-head">
+    <h2 id="docs-h">Lancez votre premier ticket.</h2>
+    <p>Des guides courts pour installer Foundry, suivre un ticket et garder le contrôle jusqu’à la fusion.</p>
+    <a class="button" href="./docs.html">Ouvrir la documentation</a>
+  </div>
+  <div class="guides-list">
+    <div><h3>Démarrer</h3><ul>
+      <li><a href="./docs.html#accueil">Vue d’ensemble</a></li>
+      <li><a href="./docs.html#demarrage">Démarrage rapide</a></li>
+      <li><a href="./docs.html#projet">Préparer un projet</a></li>
+      <li><a href="./docs.html#rediger">Rédiger un bon ticket</a></li>
+    </ul></div>
+    <div><h3>Utiliser</h3><ul>
+      <li><a href="./docs.html#suivre">Suivre un ticket</a></li>
+      <li><a href="./docs.html#relire">Relire et publier</a></li>
+      <li><a href="./docs.html#corriger">Demander une correction</a></li>
+      <li><a href="./docs.html#suspendre">Suspendre et reprendre</a></li>
+    </ul></div>
+    <div><h3>Exploiter</h3><ul>
+      <li><a href="./docs.html#regler">Régler les modèles</a></li>
+      <li><a href="./docs.html#sauvegarder">Sauvegarder</a></li>
+      <li><a href="./docs.html#proteger">Protéger l’installation</a></li>
+      <li><a href="./docs.html#depanner">Résoudre un blocage</a></li>
+    </ul></div>
+    <div><h3>Référence</h3><ul>
+      <li><a href="./docs.html#commandes">Commandes</a></li>
+      <li><a href="./docs.html#workflow">Workflow de livraison</a></li>
+      <li><a href="./docs.html#moteur">Composants du moteur</a></li>
+      <li><a href="./docs.html#sources">Documents du dépôt</a></li>
+    </ul></div>
   </div>
 </section>
 <section class="outro">

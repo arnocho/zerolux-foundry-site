@@ -78,7 +78,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     assert.equal(await value(`document.querySelector('.forge use').getAttribute('href')`), '#z');
     assert.equal(await value(`document.querySelector('#z path[fill="#ff570a"]') !== null`), true);
     assert.equal(await value(`getComputedStyle(document.querySelector('.thread i')).backgroundColor`), 'rgb(255, 87, 10)');
-    for (const width of [280, 320, 390, 569, 570, 760, 761, 970, 1024, 1440]) {
+    for (const width of [280, 320, 390, 569, 570, 760, 761, 970, 1023, 1024, 1199, 1200, 1440]) {
       await page.viewport(width);
       assert.equal(await value('document.documentElement.scrollWidth <= innerWidth'), true, `overflow at ${width}`);
       assert.equal(await value(`(() => {
@@ -92,25 +92,25 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
         });
       })()`), true, `scene content must not be clipped at ${width}`);
       const boxes = await value(`['.issue', '.forge', '.settings'].map(s => document.querySelector(s).getBoundingClientRect().toJSON())`);
-      if (width <= 569) assert.ok(boxes[0].bottom <= boxes[1].top && boxes[1].bottom <= boxes[2].top);
+      if (width <= 1023) assert.ok(boxes[0].bottom <= boxes[1].top && boxes[1].bottom <= boxes[2].top);
       else assert.ok(boxes[0].right <= boxes[1].left && boxes[1].right <= boxes[2].left);
       const arrow = await value(`getComputedStyle(document.querySelector('.thread'), '::before').transform`);
-      assert.match(arrow, width <= 569 ? /^matrix\(0\.707107, 0\.707107, -0\.707107/ : /^matrix\(0\.707107, -0\.707107, 0\.707107/);
+      assert.match(arrow, width <= 1023 ? /^matrix\(0\.707107, 0\.707107, -0\.707107/ : /^matrix\(0\.707107, -0\.707107, 0\.707107/);
     }
   });
 
-  await t.test('3.2 seconds light, 5.6 dark, repeat; duplicate visibility never resets the clock', async () => {
+  await t.test('7.6 seconds light, 5.6 dark, repeat; duplicate visibility never resets the clock', async () => {
     await load();
     assert.equal(await timers(), 0);
     await intersect(1);
     await mode(false);
     assert.equal(await timers(), 1);
-    await tick(3199); await mode(false);
+    await tick(7599); await mode(false);
     await intersect(.8); await tick(1); await mode(true);
     await tick(5599); await mode(true);
     await intersect(1); await tick(1); await mode(false);
     for (let i = 0; i < 3; i++) {
-      await tick(3200); await mode(true);
+      await tick(7600); await mode(true);
       await tick(5600); await mode(false);
       assert.equal(await timers(), 1);
     }
@@ -143,7 +143,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
   });
 
   await t.test('partial visibility and hidden tabs stop motion; repeated resumes leave one timer', async () => {
-    await load(); await intersect(1); await tick(3200); await mode(true);
+    await load(); await intersect(1); await tick(7600); await mode(true);
     for (let i = 0; i < 3; i++) {
       await intersect(.37);
       assert.equal(await timers(), 0);
@@ -156,7 +156,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
       await tick(20000); await mode(false);
       await hidden(false); await hidden(false);
       assert.equal(await timers(), 1);
-      await tick(3200); await mode(true);
+      await tick(7600); await mode(true);
     }
     await intersect(0); assert.equal(await timers(), 0);
   });
@@ -168,7 +168,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     assert.equal(await value(`document.querySelector('.story').getAnimations({subtree:true}).length`), 0);
     await toggle(); await mode(false);
     await motion(false); await tick(20000); await mode(false);
-    await intersect(0); await intersect(1); await tick(3200); await mode(true);
+    await intersect(0); await intersect(1); await tick(7600); await mode(true);
     await motion(true); await page.wait('demoTimers.size === 0');
     await tick(20000); await mode(true);
     await motion(false); await page.wait('demoTimers.size === 1'); await mode(false);
@@ -215,7 +215,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
       await page.key('Tab'); await page.key('Enter');
       await page.wait('demoTimers.size === 1');
       assert.equal(await value('document.activeElement.id'), 'demo');
-      await mode(false); await tick(3300); await mode(true); await tick(5900); await mode(false);
+      await mode(false); await tick(7700); await mode(true); await tick(5900); await mode(false);
       assert.ok(page.resources.includes(prefix + 'demo.mjs'));
       assert.ok(page.resources.includes(prefix + 'scene.css'));
       await value(`location.hash = '#replay'`);
@@ -262,7 +262,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     await intersect(1); await tick(20000); await mode(false);
     assert.equal(await timers(), 0);
     await hidden(false); await mode(false);
-    await tick(3200); await mode(true);
+    await tick(7600); await mode(true);
     await toggle(); await mode(false); await tick(20000); await mode(false);
     assert.deepEqual(page.external, []);
     assert.deepEqual(page.errors, []);
@@ -285,6 +285,6 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     }
     await intersect(0); await intersect(1);
     assert.equal(await timers(), 1);
-    await tick(3200); await mode(true);
+    await tick(7600); await mode(true);
   });
 });

@@ -8,7 +8,7 @@
 .proof .copy h2 + p { margin-top: 30px; }
 .comparison {
   container-type: inline-size; position: relative; isolation: isolate; width: 100%; border-radius: 26px;
-  display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 42px 0 58px;
+  display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 50px 0;
   min-height: clamp(482px, 40.5cqw, 590px);
   background: radial-gradient(ellipse 84% 73% at -3% 39%, #ff9b59 5%, #ffd1aa 41%, transparent 85%), radial-gradient(ellipse 75% 62% at 85% 0, #ffe7c9 20%, transparent), linear-gradient(148deg, #fff1d2, #faf7f5 90%);
 }
@@ -46,7 +46,6 @@
 .verdict-icon svg { width: 55%; height: 55%; }
 #verdict strong { font-weight: 520; font-size: clamp(18px, 3.6cqw, 22px); letter-spacing: -.035em; }
 #verdict p { max-width: 31ch; font-size: clamp(13px, 2.65cqw, 16px); color: #c8c6ca; line-height: 1.45; text-wrap: balance; }
-.legend { font-size: 12px; color: #685549; position: absolute; bottom: 19px; left: 0; right: 0; text-align: center; letter-spacing: -.01em; }
 @container (max-width: 455px) {
   .console-window { width: 93%; padding: 6cqw 4cqw; border-radius: 16px; }
   .mini { gap: 12px; }
@@ -67,7 +66,7 @@
   .proof h2 { font-size: clamp(31px, 7cqw, 46px); }
   .comparison { min-height: 410px; border-radius: 20px; }
 }
-@media (max-width: 435px) { .comparison { min-height: 360px; padding: 33px 0 59px; } }
+@media (max-width: 435px) { .comparison { min-height: 360px; padding: 46px 0; } }
 @media (forced-colors: active) {
   .console-window, .mini-ui { border: 1px solid CanvasText; }
   .console-window, .mini-ui, .mini-ui.night { background: Canvas; color: CanvasText; }
