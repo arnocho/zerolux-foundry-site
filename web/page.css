@@ -7,11 +7,14 @@
 :root {
   --pad: clamp(24px, 6.65cqw, 120px); --max: 1180px;
   font: 16px Geist, Arial, sans-serif; color: #171615; scroll-padding-top: 50px;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
 }
+/* Hide only the document scrollbar; keep native scrolling and inner scrollbars. */
+:root::-webkit-scrollbar { display: none; }
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
-/* Use the gutter-reserved page width for fluid sizing. Nested console units
+/* Use the available page width for fluid sizing. Nested console units
    continue to resolve against their own comparison container. */
 body { container-type: inline-size; background: white; letter-spacing: -.02em; position: relative; }
 a { color: inherit; text-decoration: none; }
