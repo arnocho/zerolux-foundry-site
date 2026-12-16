@@ -1,15 +1,15 @@
 .proof {
   display: grid; grid-template-columns: minmax(0, 53fr) minmax(0, 42fr); gap: 8%; align-items: center;
-  padding-top: 0; margin-top: clamp(120px, 13vw, 230px);
+  padding-top: 0; margin-top: clamp(120px, 13cqw, 230px);
 }
 .proof .copy { grid-column: 2; grid-row: 1; }
 .proof h2 { line-height: 1.07; font-weight: 490; letter-spacing: -.052em; }
-.proof .copy p { margin-top: 20px; max-width: 39ch; color: #625d58; font-size: clamp(16px, 1.32vw, 20px); line-height: 1.55; }
+.proof .copy p { margin-top: 20px; max-width: 39ch; color: #625d58; font-size: clamp(16px, 1.32cqw, 20px); line-height: 1.55; }
 .proof .copy h2 + p { margin-top: 30px; }
 .comparison {
   container-type: inline-size; position: relative; isolation: isolate; width: 100%; border-radius: 26px;
   display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 42px 0 58px;
-  min-height: clamp(482px, 40.5vw, 590px);
+  min-height: clamp(482px, 40.5cqw, 590px);
   background: radial-gradient(ellipse 84% 73% at -3% 39%, #ff9b59 5%, #ffd1aa 41%, transparent 85%), radial-gradient(ellipse 75% 62% at 85% 0, #ffe7c9 20%, transparent), linear-gradient(148deg, #fff1d2, #faf7f5 90%);
 }
 .comparison:before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: var(--grain); pointer-events: none; z-index: -1; }
@@ -64,7 +64,7 @@
 @media (max-width: 760px) {
   .proof { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 90px; max-width: 520px; }
   .proof .copy { grid-column: 1; }
-  .proof h2 { font-size: clamp(31px, 7vw, 46px); }
+  .proof h2 { font-size: clamp(31px, 7cqw, 46px); }
   .comparison { min-height: 410px; border-radius: 20px; }
 }
 @media (max-width: 435px) { .comparison { min-height: 360px; padding: 33px 0 59px; } }
