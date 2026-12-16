@@ -39,36 +39,86 @@ nav.addEventListener('click', event => {
 narrow.addEventListener('change', layout);
 layout();
 
+// All controls are ready before optional artwork starts preparing.
+demo();
+features();
+proof();
+
 const mist = document.querySelector('.mist'), hero = document.querySelector('.hero');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let painted = false, nearby = false;
-try {
-  clouds(document.querySelector('#sky'), document.querySelector('#veil'));
-  painted = true;
-} catch {
-  mist.classList.add('fallback');
+let painted = false, nearby = false, failed = false, away = false;
+let work, frame = null, timer = null, generation = 0;
+function cancelWork() {
+  generation++;
+  if (frame !== null) cancelAnimationFrame(frame);
+  if (timer !== null) clearInterval(timer);
+  frame = timer = null;
+}
+function visible() {
+  const rect = hero.getBoundingClientRect();
+  return rect.bottom > rect.top && rect.right > rect.left
+    && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+}
+function schedule(token) {
+  // One cancellable pulse per bounded slice, without optional scheduling APIs.
+  timer = setInterval(() => advance(token), 0);
+}
+function advance(token) {
+  if (token !== generation) return;
+  nearby = visible();
+  if (document.hidden || away || !nearby) { syncMotion(); return; }
+  try {
+    work ??= clouds(document.querySelector('#sky'), document.querySelector('#veil'));
+    if (work.next().done) {
+      painted = true;
+      work = null;
+      mist.classList.remove('fallback');
+      mist.classList.add('painted');
+    }
+  } catch {
+    failed = true;
+    work = null;
+    mist.classList.add('fallback');
+  }
+  if (painted || failed) syncMotion();
 }
 function syncMotion() {
-  mist.classList.toggle('running', painted && nearby && !motion.matches && !document.hidden);
+  const active = nearby && !document.hidden && !away;
+  mist.classList.toggle('running', painted && active && !motion.matches);
+  if (!active || painted || failed) { cancelWork(); return; }
+  mist.classList.remove('fallback');
+  if (frame !== null || timer !== null) return;
+  const token = generation;
+  // A task after this frame gives the gradient a paint opportunity before work.
+  frame = requestAnimationFrame(() => {
+    if (token !== generation) return;
+    frame = null;
+    schedule(token);
+  });
 }
 function visibility() {
-  const rect = hero.getBoundingClientRect();
-  nearby = rect.bottom > 0 && rect.top < innerHeight;
+  nearby = visible();
   syncMotion();
 }
+let observer, observing = false;
 try {
-  const observer = new IntersectionObserver(([entry]) => { nearby = entry.isIntersecting && entry.intersectionRatio > 0; syncMotion(); }, { threshold: [0, Number.EPSILON] });
+  observer = new IntersectionObserver(entries => {
+    const entry = entries.at(-1);
+    if (!observing || !entry) return;
+    nearby = entry.isIntersecting && entry.intersectionRatio > 0 && visible();
+    syncMotion();
+  }, { threshold: [0, Number.EPSILON] });
   observer.observe(hero);
+  observing = true;
 } catch {
+  try { observer?.disconnect(); } catch { /* Optional observer cleanup. */ }
   addEventListener('scroll', visibility, { passive: true });
   addEventListener('resize', visibility);
 }
-motion.addEventListener('change', syncMotion);
+motion.addEventListener('change', visibility);
 document.addEventListener('visibilitychange', visibility);
+addEventListener('pagehide', () => { away = true; syncMotion(); });
+addEventListener('pageshow', () => { away = false; visibility(); });
+// An initially suspended hero keeps the complete gradient fallback until it can prepare.
+if (document.hidden || !visible()) mist.classList.add('fallback');
 visibility();
-
-demo();
-
-features();
-
-proof();

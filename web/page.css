@@ -76,8 +76,12 @@ section { position: relative; }
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, #000000f5 62%, #000000b3 73%, #00000059 83%, #00000017 92%, transparent 100%);
   background: radial-gradient(ellipse at 42% 33%, #fff 14%, #fff5e8 40%, #ffc798 60%, #ff7b32 100%);
 }
-.mist canvas { position: absolute; width: 109%; height: 100%; left: -4.5%; top: -3%; transform-origin: 50% 42%; display: none; }
-.painted:not(.fallback) canvas { display: block; }
+.mist canvas { position: absolute; width: 109%; height: 100%; left: -4.5%; top: -3%; transform-origin: 50% 42%; }
+/* Filter opacity reveals both completed layers without overriding their animation opacity. */
+.mist canvas, .mist .grain { filter: opacity(0); transition: none; }
+.painted:not(.fallback) canvas, .painted:not(.fallback) .grain { filter: none; }
+.painted.running canvas, .painted.running .grain { transition: filter .6s ease; }
+.fallback canvas, .fallback .grain { display: none; }
 #sky { animation: haze 22s ease-in-out -5s infinite alternate paused; opacity: .97; }
 #veil { width: 128%; left: -15%; height: 109%; animation: wisp 16s ease-in-out -3s infinite alternate paused; }
 .running canvas { animation-play-state: running !important; }
@@ -130,5 +134,6 @@ footer .brand { font: 640 18px Geist, sans-serif; letter-spacing: -.052em; }
 }
 @media (max-width: 365px) { header { padding-inline: 4%; gap: 6px; } .brand { font-size: 15px; } .logos span { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) {
+  .mist canvas, .mist .grain { transition: none !important; }
   .mist canvas { animation: none !important; } #veil { opacity: .52; }
 }
