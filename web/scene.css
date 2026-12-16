@@ -104,3 +104,17 @@
 .story:not(.is-visible) *,.story:not(.is-visible) *:before,.story:not(.is-visible) *:after,.story.is-resetting *,.story.is-resetting *:before,.story.is-resetting *:after{transition:none!important}
 @media(max-width:569px){#demo .demoHeading p{font-size:15px;margin-top:14px}.settings{padding-inline:clamp(14px,6cqw,24px)}.pref{gap:10px}}
 @media(prefers-reduced-motion:reduce){.story *,.story *:after,.story *:before{animation:none!important;transition:none!important}}
+@media (forced-colors: active) {
+  .issue, .forge, .settings { border: 1px solid CanvasText; }
+  .settings, .story[data-part=dark] .settings {
+    --border: CanvasText; --secondary: CanvasText; background: Canvas; color: CanvasText;
+  }
+  .theme-switch:before, .story[data-part=dark] .theme-switch:before {
+    border: 1px solid ButtonText; background: ButtonFace;
+  }
+  .theme-switch i { border: 2px solid ButtonText; background: ButtonFace; }
+  /* Thumb position conveys the state independently of the focus outline. */
+  .theme-switch, .theme-switch i, .theme-switch:before { transition: none; }
+  .theme-switch:after { display: none; }
+  .story:before, .story:after { display: none; }
+}
