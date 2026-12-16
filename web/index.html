@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./console.css">
 </head>
 <body id="top">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
 <defs>
 <symbol id="z" viewBox="0 0 100 100"><path d="M16 7H96V28L44 70H69L56 93H4V72L56 30H3Z" fill="currentColor"/><path d="M78 70H99L86 93H65Z" fill="#ff570a"/></symbol>
@@ -37,9 +38,9 @@
   <a class="brand" href="#top"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>zerolux-foundry</a>
   <button class="menu" type="button" hidden aria-label="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" focusable="false" class="icon"><use href="#menu"/></svg></button>
   <nav id="links" aria-label="Navigation principale"><a href="#demo">Démo</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#console">Console</a></nav>
-  <a class="repo" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
+  <a class="repo" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer" aria-label="GitHub (ouvre un nouvel onglet)"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
 <section class="hero halo" aria-labelledby="titre">
   <div class="mist" aria-hidden="true"><canvas id="sky"></canvas><canvas id="veil"></canvas><div class="grain"></div></div>
   <div class="intro">
@@ -185,7 +186,7 @@
 </section>
 <section class="outro">
   <h2>Un ticket en tête ?</h2>
-  <a class="button" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="gh-icon"><use href="#github"/></svg>Explorer Foundry sur GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
+  <a class="button" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer" aria-label="Explorer Foundry sur GitHub (ouvre un nouvel onglet)"><svg aria-hidden="true" focusable="false" class="gh-icon"><use href="#github"/></svg>Explorer Foundry sur GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
 </section>
 </main>
 <footer><a href="#top" class="brand"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>zerolux-foundry</a><a href="#top">Haut de page ↑</a></footer>
