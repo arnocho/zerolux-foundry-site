@@ -27,7 +27,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #117bd4; outline-offs
 }
 .skip-link:focus { transform: none; outline: 3px solid #117bd4; outline-offset: 3px; }
 /* Keep the section as the focus target, with a keyboard cue on its title only. */
-main:focus, .destination:focus { outline: none; }
+body:focus, main:focus, .destination:focus { outline: none; }
 main:focus-visible h1, .destination:focus-visible h2 {
   text-decoration: underline solid #117bd4 3px; text-underline-offset: .14em;
 }
@@ -79,15 +79,21 @@ section { position: relative; }
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, #000000f5 62%, #000000b3 73%, #00000059 83%, #00000017 92%, transparent 100%);
   background: radial-gradient(ellipse at 42% 33%, #fff 14%, #fff5e8 40%, #ffc798 60%, #ff7b32 100%);
 }
-.mist canvas { position: absolute; width: 109%; height: 100%; left: -4.5%; top: -3%; transform-origin: 50% 42%; }
+.mist canvas { position: absolute; width: 109%; height: 100%; left: -4.5%; top: -3%; transform-origin: 50% 42%; translate: 0 0; }
 /* Filter opacity reveals both completed layers without overriding their animation opacity. */
 .mist canvas, .mist .grain { filter: opacity(0); transition: none; }
 .painted:not(.fallback) canvas, .painted:not(.fallback) .grain { filter: none; }
-.painted.running canvas, .painted.running .grain { transition: filter .6s ease; }
+.painted.running .grain { transition: filter .6s ease; }
 .fallback canvas, .fallback .grain { display: none; }
-#sky { animation: haze 22s ease-in-out -5s infinite alternate paused; opacity: .97; }
-#veil { width: 128%; left: -15%; height: 109%; animation: wisp 16s ease-in-out -3s infinite alternate paused; }
-.running canvas { animation-play-state: running !important; }
+.sky { animation: haze 22s ease-in-out -5s infinite alternate paused; opacity: .97; }
+.mist .veil { width: 128%; left: -15%; height: 109%; animation: wisp 16s ease-in-out -3s infinite alternate paused; }
+/* Translate independently of the slow haze and wisp keyframes. */
+.mist.running canvas {
+  animation-play-state: running;
+  translate: var(--drift-x, 0px) var(--drift-y, 0px);
+  transition: filter .6s ease, translate .85s cubic-bezier(.18,.65,.25,1);
+}
+.mist.running .veil { translate: calc(2.2 * var(--drift-x, 0px)) calc(2 * var(--drift-y, 0px)); }
 @keyframes haze {
   0% { transform: translate3d(-1.5%, -.9%, 0) scale(1.012); }
   52% { transform: translate3d(1.85%, .85%, 0) scale(1.055); }
@@ -99,12 +105,15 @@ section { position: relative; }
   100% { transform: translate3d(7.5%, 1.6%, 0) scale(1.08, 1.06); opacity: .42; }
 }
 .grain { position: absolute; inset: 0; background-image: var(--grain); pointer-events: none; }
-.mist:after { position: absolute; content: ''; inset: 86% 0 0; background: linear-gradient(#fff0, #fff 60%); }
+.hero .mist:after { position: absolute; content: ''; inset: 86% 0 0; background: linear-gradient(#fff0, #fff 60%); }
 .destination, footer { margin-inline: auto; width: min(calc(100% - var(--pad)*2), var(--max)); }
 .destination { padding-top: 90px; }
 .outro { margin-top: 100px; padding: clamp(86px, 9cqw, 145px) 20px clamp(140px, 14cqw, 200px); text-align: center; isolation: isolate; }
-.outro:before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 60% 100% at 4% 125%, #ff9c52, transparent), radial-gradient(ellipse 60% 110% at 90% 145%, #ffad65, transparent), linear-gradient(transparent 25%, #fff0dd); }
-.outro:after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--grain); mask-image: linear-gradient(transparent, #000); }
+.outro .mist {
+  inset: -28% 0 0;
+  mask-image: linear-gradient(transparent, #0002 21%, #000a 48%, #000 81%);
+}
+.outro .mist canvas { top: -7%; height: 116%; }
 .outro .button { display: inline-flex; margin-top: 28px; }
 .gh-icon { width: 1.18em; height: 1.18em; flex: none; }
 footer { position: absolute; bottom: 0; left: 0; right: 0; justify-content: space-between; padding-block: 36px; font: 12px Mono, monospace; gap: 16px; flex-wrap: wrap; }
@@ -138,7 +147,7 @@ footer .brand { font: 640 18px Geist, sans-serif; letter-spacing: -.052em; }
 @media (max-width: 365px) { header { padding-inline: 4%; gap: 6px; } .brand { font-size: 15px; } .logos span { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) {
   .mist canvas, .mist .grain { transition: none !important; }
-  .mist canvas { animation: none !important; } #veil { opacity: .52; }
+  .mist canvas { animation: none !important; translate: none; } .mist .veil { opacity: .52; }
 }
 @media (forced-colors: active) {
   /* Keep boundaries when backgrounds and shadows are replaced by the browser. */
@@ -153,5 +162,5 @@ footer .brand { font: 640 18px Geist, sans-serif; letter-spacing: -.052em; }
     outline: 3px dashed CanvasText; outline-offset: 3px;
   }
   main:focus-visible h1, .destination:focus-visible h2 { text-decoration-color: CanvasText; }
-  .mist, .outro:before, .outro:after { display: none; }
+  .mist { display: none; }
 }

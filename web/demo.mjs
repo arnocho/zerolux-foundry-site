@@ -1,4 +1,6 @@
 // The example owns its theme; the page and the hero keep their own lifecycle.
+// The light phase lasts as long as the ticket's trip through the stages, timed in scene.css.
+const TRIP = 7600, RESULT = 5600;
 export function demo() {
   const story = document.querySelector('#demo .story');
   const control = story?.querySelector('.theme-switch');
@@ -23,7 +25,7 @@ export function demo() {
   }
   function cycle(dark) {
     setMode(dark);
-    timer = setTimeout(() => cycle(!dark), dark ? 5600 : 3200);
+    timer = setTimeout(() => cycle(!dark), dark ? RESULT : TRIP);
   }
   function sync() {
     const run = nearby && !motion.matches && !document.hidden;
@@ -34,6 +36,8 @@ export function demo() {
     else if (!intersecting && !manual) prepare(false);
     story.classList.toggle('is-visible', run);
     story.classList.toggle('is-running', run && !manual);
+    // Trying the switch means the feature is delivered: the stages stay on their result.
+    story.classList.toggle('is-tried', manual);
   }
   function visibility(intersects, ratio) {
     intersecting = intersects;

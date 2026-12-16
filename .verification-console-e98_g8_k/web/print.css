@@ -1,0 +1,100 @@
+@media print {
+  @page { size: A4; margin: 14mm 16mm; }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+  }
+  html, body {
+    container-type: normal;
+    scrollbar-gutter: auto;
+    background: #fff !important;
+    font: 11pt/1.4 Arial, sans-serif;
+    letter-spacing: normal;
+  }
+  /* Remove the interactive examples as units, including their reserved space. */
+  header, .skip-link, .symbols, .mist, canvas, .tools, .actions,
+  .story, .lab, .comparison, .choice-sign, svg, footer,
+  button:not(.choices button) { display: none !important; }
+  .outro::before, .outro::after { content: none; }
+
+  :is(html, body, main, main section, #demo, .intro, .copy, .demoHeading,
+      .feature .choices, .feature .choices > div, .guides-head):not([hidden]) {
+    display: block !important;
+  }
+  html, body, main, main section, #demo, .intro, .copy, .demoHeading,
+  .feature .choices, .feature .choices > div {
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-align: left !important;
+  }
+  main section, #demo { margin-bottom: 5mm !important; }
+  /* Chromium briefly lays out print styles in the screen viewport. Keep its
+     scroll range from collapsing and triggering the demo's exit/reset logic.
+     A trailing body margin is discarded by pagination, unlike extra height. */
+  body { margin-bottom: 1000000px !important; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  h1 { font-size: 22pt; line-height: 1.15; margin-bottom: 3mm; }
+  main h2, .feature h2, .proof h2, .guides-head h2, #demo .demoHeading h2 {
+    font-size: 14pt;
+    line-height: 1.2;
+    margin: 0 0 2mm !important;
+    letter-spacing: normal;
+  }
+  h2 br, .desk { display: none; }
+  .intro p, #demo .demoHeading p, .feature .choices p, .proof .copy p, .guides-head p {
+    font: inherit;
+    letter-spacing: normal;
+    text-wrap: wrap;
+    max-width: none;
+    margin: 0 0 2mm !important;
+    orphans: 3;
+    widows: 3;
+  }
+  /* Override [hidden] only for product descriptions, without changing DOM state. */
+  .feature .choices :is(#a0, #a1, #a2)[hidden] { display: block !important; }
+  .feature .choices > div {
+    border: 0;
+    margin-top: 3mm !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* These buttons contain the feature titles and must remain printable as text. */
+  .feature .choices button {
+    display: block;
+    font: bold 11pt/1.4 Arial, sans-serif;
+    letter-spacing: normal;
+    margin: 0 0 1mm;
+    padding: 0;
+    width: auto;
+  }
+  .guides-list { display: block; margin: 0; }
+  .guides-list h3 { font: bold 11pt/1.4 Arial, sans-serif; letter-spacing: normal; margin: 3mm 0 1mm; }
+  .guides-list ul { border: 0; }
+  .guides-list li { display: inline; border: 0; }
+  .guides-list li + li::before { content: ' · '; }
+  .guides-list a { display: inline; font: inherit; letter-spacing: normal; padding: 0; }
+  .outro { break-inside: avoid; page-break-inside: avoid; }
+  .outro .button {
+    display: block;
+    font: inherit;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .outro a[href]::after { content: "\A" attr(href); white-space: pre-wrap; }
+}
