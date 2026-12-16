@@ -105,3 +105,15 @@
   .feature .view, .feature .choices p { animation: feature-reveal .35s ease-out; }
   @keyframes feature-reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 }
+@media (forced-colors: active) {
+  .feature .choices button {
+    border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; padding-inline: 5px;
+  }
+  .feature .choices button[aria-expanded=true] {
+    text-decoration: underline; text-underline-offset: .2em;
+  }
+  .feature .choices button:focus-visible { outline-offset: 0; }
+  .feature .choices button:hover, .feature .choices button .icon,
+  .feature .choices button[aria-expanded=true] .icon { color: ButtonText; }
+  .feature .node, .feature .sheet { border: 1px solid CanvasText; }
+}

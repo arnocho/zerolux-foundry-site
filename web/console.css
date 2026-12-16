@@ -68,3 +68,13 @@
   .comparison { min-height: 410px; border-radius: 20px; }
 }
 @media (max-width: 435px) { .comparison { min-height: 360px; padding: 33px 0 59px; } }
+@media (forced-colors: active) {
+  .console-window, .mini-ui { border: 1px solid CanvasText; }
+  .console-window, .mini-ui, .mini-ui.night { background: Canvas; color: CanvasText; }
+  .proof-tabs button { border: 1px solid ButtonText; color: ButtonText; background: ButtonFace; }
+  .proof-tabs button[aria-selected=true]:after {
+    background: none; border-bottom: 3px solid ButtonText; height: 0; bottom: 3px;
+  }
+  .proof :focus-visible { outline: 3px dashed CanvasText; outline-offset: 3px; }
+  .mini-ui i, .mini-ui i:after { border: 1px solid CanvasText; background: Canvas; }
+}

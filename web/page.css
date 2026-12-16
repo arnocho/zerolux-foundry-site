@@ -137,3 +137,18 @@ footer .brand { font: 640 18px Geist, sans-serif; letter-spacing: -.052em; }
   .mist canvas, .mist .grain { transition: none !important; }
   .mist canvas { animation: none !important; } #veil { opacity: .52; }
 }
+@media (forced-colors: active) {
+  /* Keep boundaries when backgrounds and shadows are replaced by the browser. */
+  .menu, .repo, .button, .skip-link {
+    border: 1px solid ButtonText; background: ButtonFace; color: ButtonText;
+  }
+  a.repo, a.button, .skip-link { color: LinkText; border-color: LinkText; background: Canvas; }
+  .menu[aria-expanded=true] { border-style: double; border-width: 3px; }
+  .menu:not([hidden]) ~ nav { border: 1px solid CanvasText; background: Canvas; }
+  nav a:hover, footer a:hover { opacity: 1; text-decoration: underline; }
+  a:focus-visible, button:focus-visible, .skip-link:focus {
+    outline: 3px dashed CanvasText; outline-offset: 3px;
+  }
+  main:focus-visible h1, .destination:focus-visible h2 { text-decoration-color: CanvasText; }
+  .mist, .outro:before, .outro:after { display: none; }
+}
