@@ -11,20 +11,22 @@ const expected = {
   fr: {
     '#titre': 'Vous écrivez le ticket. Foundry livre le code.',
     '#demo-h': 'Du ticket à l’écran.', '#feat-h': 'Gardez la main sur votre backlog.',
-    '#proof-h': 'Voyez ce qui a changé.', '.outro h2': 'Un ticket en tête ?',
+    '#bridge-h': 'Bientôt dans vos outils.', '.outro h2': 'Un ticket en tête ?',
     '#f0': 'Avancez en parallèle', '#f1': 'Fixez les règles de fusion', '#f2': 'Suspendez un seul ticket',
-    '.actions a': 'Voir la démo', '.actions .pale': 'Découvrir Foundry',
+    '.actions a': 'Essayer la console', '.actions .pale': 'Voir la démo',
     '.outro a': 'Explorer Foundry sur GitHub', 'footer a:last-child': 'Haut de page ↑',
-    '#shots-tab': 'Captures', '#checks-tab': 'Tests', '#review-tab': 'Revue', '#docs-h': 'Lancez votre premier ticket.', '.check b': 'Contrôle',
+    '#rule-h': 'Rien ne passe sans avoir été testé et relu.', '#ledger-h': 'Ce site est livré par Foundry.',
+    '#t1 .what': 'Créer l’accueil et la navigation', '.ready .state': 'Disponible', '.tool:not(.ready) .state': 'En préparation', '#docs-h': 'Lancez votre premier ticket.', '.check b': 'Contrôle',
   },
   en: {
     '#titre': 'You write the issue. Foundry delivers the code.',
     '#demo-h': 'From issue to screen.', '#feat-h': 'Stay in control of your backlog.',
-    '#proof-h': 'See what changed.', '.outro h2': 'Have an issue in mind?',
+    '#bridge-h': 'Coming soon to your tools.', '.outro h2': 'Have an issue in mind?',
     '#f0': 'Work in parallel', '#f1': 'Set the merge rules', '#f2': 'Pause a single issue',
-    '.actions a': 'Watch the demo', '.actions .pale': 'Discover Foundry',
+    '.actions a': 'Try the console', '.actions .pale': 'Watch the demo',
     '.outro a': 'Explore Foundry on GitHub', 'footer a:last-child': 'Back to top ↑',
-    '#shots-tab': 'Screenshots', '#checks-tab': 'Tests', '#review-tab': 'Review', '#docs-h': 'Run your first issue.', '.check b': 'Checks',
+    '#rule-h': 'Nothing gets through untested or unreviewed.', '#ledger-h': 'This site is delivered by Foundry.',
+    '#t1 .what': 'Create the home page and navigation', '.ready .state': 'Available', '.tool:not(.ready) .state': 'In progress', '#docs-h': 'Run your first issue.', '.check b': 'Checks',
   },
 };
 async function headings(page, locale) {
@@ -39,7 +41,7 @@ function snapshot() {
   const words = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode, parent = node.parentElement;
-    if (parent.closest('script, style') || getComputedStyle(parent).visibility !== 'visible') continue;
+    if (parent.closest('script, style, [translate=no]') || getComputedStyle(parent).visibility !== 'visible') continue;
     const range = document.createRange(); range.selectNodeContents(node);
     if (![...range.getClientRects()].some(r => r.width > 0 && r.height > 0)) continue;
     const text = node.data.replace(/\s+/g, ' ').trim();
@@ -54,7 +56,8 @@ function snapshot() {
   };
 }
 const common = new Set(['zerolux-foundry', 'Foundry', 'GitHub', 'Codex', 'git', 'Claude Code', 'docker',
-  'Console', 'Menu', 'Tests', 'Interface', 'Docs', 'Code', 'Plan', '#42', '01', '02', '03', '0']);
+  'Console', 'Menu', 'Tests', 'Interface', 'Docs', 'Code', 'Plan', '#42', '01', '02', '03', '0',
+  '07668bf', 'zerolux-foundry.com', '14 min', '42 min', '3 h 48', '35 min', 'Jira', 'Linear', 'Slack', 'Teams']);
 function translated(french, english) {
   assert.deepEqual(english.links, french.links);
   assert.deepEqual(english.brands, french.brands);
@@ -155,10 +158,15 @@ async function states(page, locale) {
       locale === 'en' ? (ready ? 'Ready' : 'On hold') : (ready ? 'Prêt' : 'En attente'));
     samples.push(await run(page, snapshot));
   }
-  await activate(page, '#shots-tab');
-  for (const [key, id] of [['ArrowRight', 'checks-tab'], ['End', 'review-tab'], ['Home', 'shots-tab']]) {
-    await page.key(key);
-    assert.equal(await run(page, () => document.activeElement.id), id);
+  // Hold the replay on the spot: both languages then show the same moment of the same ticket.
+  for (const id of ['t2', 't4', 't1']) {
+    await activate(page, `#${id}`);
+    assert.equal(await run(page, id => document.querySelector(`#${id}`).getAttribute('aria-current'), id), 'step');
+    const paced = await run(page, () => getComputedStyle(document.querySelector('.pace')).visibility === 'visible');
+    if (paced) {
+      await activate(page, '.pace');
+      assert.equal(await run(page, () => document.querySelector('.pace').innerText.trim()), locale === 'en' ? 'Resume' : 'Reprendre');
+    }
     samples.push(await run(page, snapshot));
   }
   return samples;
@@ -214,7 +222,7 @@ test('language complete rendering, interactions, focus, first frames and privacy
       assert.ok(samples.fr.some(s => s.words.includes('En attente')));
       assert.ok(samples.fr.some(s => s.words.includes('Prêt')));
       assert.ok(samples.en.some(s => s.words.includes('Ready')));
-      assert.ok(samples.en.some(s => s.words.includes('Code approved')));
+      assert.ok(samples.en.some(s => s.words.includes('In progress')));
     }
   }
   await page.load({ js: false, language: language(['en']), prefix: '/nested/' });
@@ -233,7 +241,8 @@ test('language acceptance controls reject partial translations and preserve comm
     ['#titre', 'Vous écrivez le ticket.'],
     ['.intro p', 'Vos agents IA codent, testent et se relisent.'],
     ['.settings', 'Exemple de réglages de l’application', 'aria-label'],
-    ['.mini-ui.night', 'Réglages après la modification, avec l’interrupteur Mode sombre ajouté et activé', 'aria-label'],
+    ['.window', 'Reconstitution. L’accueil du site apparaît morceau par morceau, puis chaque ticket le modifie.', 'aria-label'],
+    ['.tool:not(.ready) .state', 'En préparation'],
     ['title', french.title], ['meta[name=description]', french.description, 'content'],
   ]) {
     await run(page, (selector, value, attribute) => {
@@ -262,7 +271,7 @@ test('language English layout boundaries and unavailable storage', { timeout: 60
     await page.viewport(width);
     for (const index of [0, 1, 2]) {
       await activate(page, `#f${index}`);
-      await activate(page, ['#shots-tab', '#checks-tab', '#review-tab'][index]);
+      await activate(page, ['#t1', '#t2', '#t4'][index]);
       assert.deepEqual(await run(page, () => {
         const outside = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {

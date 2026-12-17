@@ -145,7 +145,7 @@ footer .brand { font: 640 18px Geist, sans-serif; letter-spacing: -.052em; }
   header { padding: 12px var(--pad); gap: 10px; flex-wrap: wrap; }
   .brand { font-size: 17px; }
   .menu { display: grid; place-items: center; width: 44px; height: 44px; order: 2; }
-  nav { width: 100%; order: 3; justify-content: center; gap: 20px; }
+  nav { width: 100%; order: 3; justify-content: center; gap: clamp(10px, 4.6cqw, 20px); }
   nav a { padding: 13px 0; }
   .menu:not([hidden]) ~ nav { position: absolute; inset: 100% var(--pad) auto; width: auto; display: grid; background: #fffffff5; padding: 16px 22px; gap: 0; border-radius: 20px; box-shadow: 0 12px 32px #0001; }
   .repo { font-size: 12px; padding: 8px 13px; gap: 6px; }

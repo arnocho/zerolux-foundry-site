@@ -64,7 +64,7 @@ test('observer fixture validates normal delivery and exact cycle boundaries', ()
   const demo = fixture();
   demo.check(false, false);
   demo.entry(1); demo.deliver(); demo.check(false, true);
-  demo.tick(7599); demo.check(false, true);
+  demo.tick(12599); demo.check(false, true);
   demo.tick(1); demo.check(true, true);
   demo.tick(5600); demo.check(false, true);
 });
@@ -74,12 +74,12 @@ for (const kind of ['tab', 'motion']) {
     for (const [ratio, intersects, running] of [[0, false, false], [0, true, false],
       [.001, true, false], [.379, true, false], [.38, true, true], [1, true, true]]) {
       const demo = fixture();
-      demo.entry(1); demo.deliver(); demo.tick(7600); demo.check(true, true);
+      demo.entry(1); demo.deliver(); demo.tick(12600); demo.check(true, true);
       demo.lifecycle(kind, true); demo.check(true, false);
       demo.entry(ratio, intersects);
       demo.lifecycle(kind, false); demo.check(intersects && !running, running);
       demo.lifecycle(kind, false); demo.lifecycle(kind, false);
-      demo.tick(7599); demo.check(intersects && !running, running);
+      demo.tick(12599); demo.check(intersects && !running, running);
       demo.tick(1); demo.check(intersects, running);
       demo.deliver(); demo.check(intersects, running);
     }

@@ -8,7 +8,7 @@ import { classicScrollbar } from './classic-scrollbar-fixture.mjs';
 
 const call = (fn, ...args) => `(${fn.toString()})(${args.map(arg => JSON.stringify(arg)).join(',')})`;
 const legacy = ':root {scrollbar-width:auto; scrollbar-gutter:stable} :root::-webkit-scrollbar {display:revert}';
-const selectors = ['#titre', '#demo-h', '#feat-h', '#proof-h', '.actions a', '#f0', '#f1', '#f2', '#shots-tab', '#checks-tab', '#review-tab'];
+const selectors = ['#titre', '#demo-h', '#feat-h', '#bridge-h', '.actions a', '#f0', '#f1', '#f2', '#t1', '#t2', '#t3', '#t4'];
 function rendered(selectors) {
   return selectors.flatMap(selector => [...document.querySelectorAll(selector)].map(e => {
     const s = getComputedStyle(e);
@@ -144,7 +144,7 @@ test('document scrollbar is hidden without losing space, input or nested scrollb
             return [r.x, r.y + scrollY, r.width, r.height, getComputedStyle(e).fontSize];
           });
           const positions = await run(geometry);
-          for (const id of ['demo', 'fonctionnalites', 'console']) {
+          for (const id of ['demo', 'fonctionnalites', 'integrations']) {
             const clip = await run(id => {
               const r = document.getElementById(id).getBoundingClientRect();
               return { x: 0, y: r.y + scrollY, width: innerWidth, height: r.height, scale: 1 };

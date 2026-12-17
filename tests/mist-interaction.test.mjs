@@ -39,7 +39,7 @@ test('mist follows the mouse on both ends of the page without moving any content
   assert.deepEqual(page.errors, []);
 });
 
-test('both hero links scroll through intermediate positions, keep focus and respect reduced motion', async t => {
+test('the hero demo link scrolls through intermediate positions, keep focus and respect reduced motion', async t => {
   const page = await browser();
   t.after(() => page.close());
   for (const width of [375, 1280]) {
@@ -49,7 +49,7 @@ test('both hero links scroll through intermediate positions, keep focus and resp
         features: [{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }],
       });
       await page.load({ prefix: '/nested/' });
-      for (const id of ['demo', 'fonctionnalites']) {
+      for (const id of ['demo']) {
         await page.evaluate('scrollTo(0,0)');
         await page.wait('scrollY === 0');
         const target = await page.evaluate(`(() => {

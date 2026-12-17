@@ -126,8 +126,8 @@ test('native skip navigation and accessible GitHub announcements', { timeout: 12
         [e.textContent.trim(), e.href, e.target, e.rel.split(/\s+/).sort()]),
     }));
     assert.equal(state.title, 'Vous écrivez le ticket. Foundry livre le code.');
-    assert.deepEqual(state.actions, [['Voir la démo', '#demo'], ['Découvrir Foundry', '#fonctionnalites']]);
-    assert.deepEqual(state.nav, [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console'], ['Docs', '#docs']]);
+    assert.deepEqual(state.actions, [['Essayer la console', './console/'], ['Voir la démo', '#demo']]);
+    assert.deepEqual(state.nav, [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Intégrations', '#integrations'], ['Docs', '#docs']]);
     assert.deepEqual(state.github, labels.map(label => [label, repository, '_blank', ['noopener', 'noreferrer']]));
   };
   const announcements = async () => {

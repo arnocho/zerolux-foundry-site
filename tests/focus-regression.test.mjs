@@ -201,8 +201,8 @@ test('local destination cues and unobstructed feature outlines in offline Chromi
           Object.defineProperty(document, 'cookie', {get() {throw Error('Cookie read');}, set() {throw Error('Cookie write');}});
         ` });
         await settle();
-        const links = ['.actions a[href="#demo"]', '.actions a[href="#fonctionnalites"]',
-          '#links a[href="#demo"]', '#links a[href="#fonctionnalites"]', '#links a[href="#console"]'];
+        const links = ['.actions a[href="#demo"]',
+          '#links a[href="#demo"]', '#links a[href="#fonctionnalites"]', '#links a[href="#integrations"]'];
         for (const selector of links) {
           const id = await value(`${$(selector)}.hash.slice(1)`);
           for (const [step, mode] of ['mouse', 'keyboard', 'touch', 'keyboard', 'mouse'].entries()) {
@@ -244,16 +244,14 @@ test('local destination cues and unobstructed feature outlines in offline Chromi
         await page.key(' ');
         assert.equal(await value(`${$('.theme-switch')}.getAttribute('aria-checked')`), String(checked !== 'true'));
         assert.equal(await value('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
-        await tabTo('#shots-tab');
-        for (const id of ['checks-tab', 'review-tab', 'shots-tab']) {
-          await page.key('ArrowRight');
-          assert.equal(await value('document.activeElement.id'), id);
-          assert.equal(await value('document.activeElement.getAttribute("aria-selected")'), 'true');
+        for (const id of ['t1', 't2', 't3', 't4']) {
+          await tabTo(`#${id}`); await page.key('Enter');
+          assert.equal(await value('document.activeElement.getAttribute("aria-current")'), 'step');
           assert.equal(await value('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
+          // Each ticket is followed by the link to its own pull request.
           await page.key('Tab');
-          assert.equal(await value('document.activeElement.getAttribute("role")'), 'tabpanel');
+          assert.match(await value('document.activeElement.href'), /zerolux-foundry-site\/pull\/\d+$/);
           assert.equal(await value('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
-          await page.key('Tab', 'Tab', 8);
         }
         if (width <= 760) {
           await tabTo('.menu'); await page.key('Enter'); await page.key('Tab'); await page.key('Escape');
@@ -313,8 +311,8 @@ test('local destination cues and unobstructed feature outlines in offline Chromi
       "section.before(section.cloneNode(true))",
       "section.before(heading.cloneNode(true))",
       "heading.removeAttribute('id')",
-      "section.setAttribute('aria-labelledby', 'proof-h')",
-      "section.setAttribute('aria-labelledby', 'demo-h proof-h')",
+      "section.setAttribute('aria-labelledby', 'bridge-h')",
+      "section.setAttribute('aria-labelledby', 'demo-h bridge-h')",
     ]) {
       await destination('demo', true);
       await value(`{ const section = document.getElementById('demo'), heading = section.querySelector('h2'); ${mutation} }`);

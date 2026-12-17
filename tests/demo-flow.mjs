@@ -26,7 +26,7 @@ const helpers = `
         .map(e => e.childNodes[1].textContent),
       open: [...document.querySelectorAll('.job')].filter(e => e.offsetHeight > 40).length,
       riding: [...document.querySelectorAll('.thread i')].map(e => style(e).opacity > .9),
-      merged: style(document.querySelector('.done')).opacity === '1',
+      merged: style(document.querySelector('.merge .done')).opacity === '1',
       setting: Number(style(document.querySelector('.theme-pref')).opacity),
       height: document.querySelector('.story').offsetHeight,
     };
@@ -44,8 +44,10 @@ test('the ticket crosses the console stages before the setting appears', { timeo
 
   await t.test('one stage and one step at a time, in order', async () => {
     const heights = new Set();
+    // The review refuses the first version: the ticket goes through the build and the check twice.
     for (const [ms, stage, step] of [[1200, 'Code', 'Plan'], [2000, 'Code', 'Développement'],
-      [3450, 'Contrôle', 'Tests'], [4600, 'Contrôle', 'Relecture'], [5850, 'Fusion', 'Verdict final']]) {
+      [3450, 'Contrôle', 'Tests'], [5200, 'Contrôle', 'Relecture'], [6900, 'Code', 'Développement'],
+      [8600, 'Contrôle', 'Tests'], [9800, 'Contrôle', 'Relecture'], [10850, 'Fusion', 'Verdict final']]) {
       const state = await at(ms);
       assert.deepEqual([state.stages, state.steps, state.open], [[stage], [step], 1], `at ${ms} ms`);
       assert.equal(state.merged, false);
@@ -55,14 +57,23 @@ test('the ticket crosses the console stages before the setting appears', { timeo
     assert.equal(heights.size, 1, 'Opening a stage must not move the page');
   });
 
-  await t.test('the ticket rides each arrow once, then the setting arrives', async () => {
-    for (const [index, ms] of [710, 2710, 5410, 6710].entries()) {
-      assert.deepEqual((await at(ms)).riding, [0, 1, 2, 3].map(i => i === index), `at ${ms} ms`);
+  await t.test('the ticket rides each arrow, comes back once after the refusal, then the setting arrives', async () => {
+    // In document order: to the build, to the check, back to the build, to the merge, to the product.
+    for (const [ms, index] of [[710, 0], [2710, 1], [6110, 2], [7910, 1], [10410, 3], [11710, 4]]) {
+      assert.deepEqual((await at(ms)).riding, [0, 1, 2, 3, 4].map(i => i === index), `at ${ms} ms`);
     }
-    const end = await at(7590);
+    const end = await at(12590);
     assert.equal(end.merged, true);
     assert.equal(end.setting, 1);
     assert.deepEqual(end.stages, ['Fusion']);
+  });
+
+  await t.test('the review shows its refusal and reason first, then its approval', async () => {
+    const verdict = () => value(`['.check .refused', '.check .done', '.check .second', '.build .second']
+      .map(s => Number(getComputedStyle(document.querySelector(s)).opacity) > .9)`);
+    await at(5200); assert.deepEqual((await verdict()).slice(0, 3), [true, false, true]);
+    await at(6900); assert.equal((await verdict())[3], true, 'the build names the correction');
+    await at(9800); assert.deepEqual((await verdict()).slice(0, 3), [false, true, false]);
   });
 
   await t.test('a focused switch is always visible', async () => {

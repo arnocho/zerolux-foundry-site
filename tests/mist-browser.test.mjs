@@ -42,7 +42,7 @@ function installClock() {
   Object.defineProperty(document, 'cookie', { get() { throw Error('Cookie read'); }, set() { throw Error('Cookie write'); } });
 }
 function texts() {
-  const selectors = ['h1', '.intro p', '.logos', '.destination h2', '.choices button', '[role=tab]', '.actions a'];
+  const selectors = ['h1', '.intro p', '.logos', '.destination h2', '.choices button', '.play', '.actions a'];
   return selectors.map(selector => [...document.querySelectorAll(selector)]
     .filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden')
     .map(e => e.innerText.replace(/\s+/gu, ' ').trim()));
@@ -88,7 +88,7 @@ test('first paint, stable rendered text and early keyboard controls at narrow an
       // A rendered, unenhanced control uses exactly the same extraction and whitespace rules.
       await page.load({ js: false, prefix: '/nested/' });
       const baseline = await referenceTexts(page);
-      assert.deepEqual(baseline[3], ['Du ticket à l’écran.', 'Gardez la main sur votre backlog.', 'Voyez ce qui a changé.', 'Lancez votre premier ticket.']);
+      assert.deepEqual(baseline[3], ['Du ticket à l’écran.', 'Rien ne passe sans avoir été testé et relu.', 'Ce site est livré par Foundry.', 'Gardez la main sur votre backlog.', 'Bientôt dans vos outils.', 'Lancez votre premier ticket.']);
       assert.ok(baseline.every(group => group.length && group.every(Boolean)));
       await page.command('Emulation.setScriptExecutionDisabled', { value: false });
       const { identifier } = await page.command('Page.addScriptToEvaluateOnNewDocument', { source: call(installClock) });
@@ -136,9 +136,10 @@ test('first paint, stable rendered text and early keyboard controls at narrow an
         assert.equal(await page.evaluate('document.activeElement.getAttribute("aria-checked")'), String(checked !== 'true'));
         await focus('#f1'); await page.key('Enter');
         assert.equal(await page.evaluate('document.querySelector("#f1").getAttribute("aria-expanded")'), 'true');
-        await focus('#shots-tab'); await page.key('ArrowRight');
-        assert.equal(await page.evaluate('document.activeElement.id'), 'checks-tab');
-        assert.equal(await page.evaluate('document.activeElement.getAttribute("aria-selected")'), 'true');
+        await focus('#t3'); await page.key('Enter');
+        assert.equal(await page.evaluate('document.activeElement.getAttribute("aria-current")'), 'step');
+        // Hold the replay: only the mist must remain scheduled for the checks below.
+        await focus('.pace'); await page.key('Enter');
         assert.equal((await page.evaluate(call(state))).painted, false);
 
         await page.evaluate('scrollTo(0,0); document.activeElement.blur()');
@@ -238,25 +239,24 @@ test('browser verification releases resources after success, an assertion and ex
 async function referenceTexts(page) {
   const baseline = await page.evaluate(call(texts));
   const entries = await page.evaluate(call(() =>
-    ['.choices button', '[role=tab]'].map(selector =>
+    ['.choices button', '.play'].map(selector =>
       [...document.querySelectorAll(selector)].map(el => {
         const copy = el.cloneNode(true);
         copy.querySelectorAll('svg, [aria-hidden=true]').forEach(node => node.remove());
         return { id: el.id, label: copy.textContent.replace(/\s+/gu, ' ').trim() };
       }))));
   assert.deepEqual(entries.map(group => group.map(entry => entry.id)), [
-    ['f0', 'f1', 'f2'], ['shots-tab', 'checks-tab', 'review-tab'],
+    ['f0', 'f1', 'f2'], ['t1', 't2', 't3', 't4'],
   ]);
   const controls = entries.map(group => group.map(entry => entry.label));
   for (const labels of controls) {
-    assert.equal(labels.length, 3);
     assert.ok(labels.every(Boolean), 'Every static control needs a nonempty label');
   }
   [baseline[4], baseline[5]] = controls;
   return baseline;
 }
 
-const controlSelectors = ['#f0', '#f1', '#f2', '#shots-tab', '#checks-tab', '#review-tab'];
+const controlSelectors = ['#f0', '#f1', '#f2', '#t1', '#t2', '#t3', '#t4'];
 
 // Retain the original nodes (including listeners), and restore their position
 // even when a mutation removes or moves its clone or an assertion fails.
@@ -295,7 +295,7 @@ const textChanges = {
   whitespace: el => { el.textContent = ' \n\t\u00a0 '; },
   remove: el => el.remove(),
   reorder: el => {
-    const group = [...document.querySelectorAll(el.matches('[role=tab]') ? '[role=tab]' : '.choices button')];
+    const group = [...document.querySelectorAll(el.matches('.play') ? '.play' : '.choices button')];
     if (el === group[0]) group.at(-1).after(el);
     else group[0].before(el);
   },
@@ -320,7 +320,7 @@ test('static control labels survive hidden commands but reject missing, empty or
       const baseline = await referenceTexts(page);
       const rendered = await page.evaluate(call(texts));
       for (const index of [0, 1, 2, 3, 6]) assert.deepEqual(baseline[index], rendered[index]);
-      for (const selector of [...controlSelectors, '.choices', '[role=tablist]']) {
+      for (const selector of [...controlSelectors, '.choices', '.tickets']) {
         for (const change of ['display', 'visibility']) {
           await withTextMutation(page, selector, textChanges[change], async () => {
             assert.deepEqual(await referenceTexts(page), baseline, `${width}: static ${selector} ${change}`);
@@ -328,7 +328,7 @@ test('static control labels survive hidden commands but reject missing, empty or
         }
       }
       for (const [index, selector] of controlSelectors.entries()) {
-        const group = index < 3 ? 4 : 5, position = index % 3;
+        const group = index < 3 ? 4 : 5, position = index < 3 ? index : index - 3;
         for (const change of ['remove', 'empty', 'whitespace', 'decorationsOnly', 'reorder', 'wrongId']) {
           await withTextMutation(page, selector, textChanges[change], async () => {
             await assert.rejects(() => referenceTexts(page), { code: 'ERR_ASSERTION' }, `${width}: ${selector} ${change}`);
@@ -346,7 +346,7 @@ test('static control labels survive hidden commands but reject missing, empty or
           assert.deepEqual(await referenceTexts(page), expected, 'Labels are read from HTML, not hardcoded');
         });
       }
-      for (const selector of ['.choices', '[role=tablist]']) {
+      for (const selector of ['.choices', '.tickets']) {
         await withTextMutation(page, selector, el => el.append(el.querySelector('button').cloneNode(true)), async () => {
           await assert.rejects(() => referenceTexts(page), { code: 'ERR_ASSERTION' }, 'Extra controls cannot enter the reference');
         });
@@ -366,7 +366,7 @@ test('first paint detects invisible, missing, renamed or reordered commands and 
       const baseline = await referenceTexts(page);
       await page.evaluate(call(() => {
         const style = document.createElement('style');
-        style.textContent = '.choices button, [role=tab] {display:none!important}';
+        style.textContent = '.choices button, .play {display:none!important}';
         document.head.append(style);
       }));
       assert.deepEqual((await page.evaluate(call(texts))).slice(4, 6), [[], []]);
@@ -374,7 +374,7 @@ test('first paint detects invisible, missing, renamed or reordered commands and 
       // A hidden shared heading must remain absent from the rendered reference.
       await withTextMutation(page, '#feat-h', textChanges.display, async () => {
         const expected = structuredClone(baseline);
-        expected[3].splice(1, 1);
+        expected[3].splice(3, 1);
         assert.deepEqual(await referenceTexts(page), expected);
       });
       await page.command('Emulation.setScriptExecutionDisabled', { value: false });
@@ -390,7 +390,7 @@ test('first paint detects invisible, missing, renamed or reordered commands and 
             assert.deepEqual(await actual(), baseline, 'Visible nested labels retain the same whitespace rules');
           });
         }
-        const commonSelectors = ['h1', '.intro p', '.logos', '#demo-h', '#feat-h', '#proof-h', '.actions a'];
+        const commonSelectors = ['h1', '.intro p', '.logos', '#demo-h', '#feat-h', '#bridge-h', '.actions a'];
         for (const selector of [...controlSelectors, ...commonSelectors]) {
           for (const change of ['display', 'visibility', 'labelHidden', 'rename', 'empty', 'whitespace', 'remove',
             ...(controlSelectors.includes(selector) ? ['reorder'] : [])]) {
@@ -400,7 +400,7 @@ test('first paint detects invisible, missing, renamed or reordered commands and 
             assert.deepEqual(await actual(), baseline, 'Every mutation is restored independently');
           }
         }
-        for (const selector of ['.choices', '[role=tablist]']) {
+        for (const selector of ['.choices', '.tickets']) {
           for (const change of ['display', 'visibility']) {
             await withTextMutation(page, selector, textChanges[change], async () => {
               assert.notDeepEqual(await actual(), baseline, 'Hidden ancestors cannot expose interactive labels');

@@ -55,7 +55,7 @@ export function fixture(app, art, { observer = 'working', hidden = false, reduce
     requestAnimationFrame: fn => queue('frame', fn), cancelAnimationFrame: id => tasks.delete(id),
     setTimeout: fn => queue('timer', fn), clearTimeout: id => tasks.delete(id),
     setInterval: fn => queue('interval', fn), clearInterval: id => tasks.delete(id),
-    demo: () => controls.push('demo'), features: () => controls.push('features'), proof: () => controls.push('proof'),
+    demo: () => controls.push('demo'), features: () => controls.push('features'), making: () => controls.push('making'),
   };
   // Accessing any optional scheduler is a fixture failure, even if caught by the app.
   const optional = [];
