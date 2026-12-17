@@ -64,7 +64,7 @@ function example(failure, { reduced = false, bounds = rect(), absent = false } =
 test('fallback fixture cycles at public boundaries and tolerates an absent demo', () => {
   const demo = example('missing');
   demo.running(1); demo.mode(false);
-  demo.tick(7599); demo.mode(false);
+  demo.tick(12599); demo.mode(false);
   demo.tick(1); demo.mode(true);
   demo.tick(5599); demo.mode(true);
   demo.tick(1); demo.mode(false);
@@ -82,13 +82,13 @@ for (const failure of ['missing', 'constructor', 'observe', 'disconnect']) {
         [rect(100, -99), 0], [rect(-99), 0], [rect(100, -63), 0], [rect(-63), 0],
         [rect(100, -62), 1], [rect(-62), 1], [rect(), 1]]) {
         const demo = example(failure);
-        demo.tick(7600); demo.mode(true);
+        demo.tick(12600); demo.mode(true);
         suspend(demo); demo.running(0);
         demo.move(bounds); resume(demo);
         demo.running(active);
         resume(demo); resume(demo); demo.running(active);
         const intersects = bounds.right > 0 && bounds.left < 1000 && bounds.bottom > 0 && bounds.top < 900;
-        demo.tick(7599); demo.mode(intersects && !active);
+        demo.tick(12599); demo.mode(intersects && !active);
         demo.tick(1); demo.mode(intersects);
         demo.move(rect()); demo.scroll(); demo.running(1);
       }

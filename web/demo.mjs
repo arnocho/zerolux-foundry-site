@@ -1,6 +1,6 @@
 // The example owns its theme; the page and the hero keep their own lifecycle.
 // The light phase lasts as long as the ticket's trip through the stages, timed in scene.css.
-const TRIP = 7600, RESULT = 5600;
+const TRIP = 12600, RESULT = 5600;
 export function demo() {
   const story = document.querySelector('#demo .story');
   const control = story?.querySelector('.theme-switch');

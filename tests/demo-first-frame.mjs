@@ -58,7 +58,7 @@ test('painted first frames and subsequent theme transitions', { timeout: 90000 }
     await value(frame);
   };
   const dark = async () => {
-    assert.equal(await value('nextPhase()'), 7600);
+    assert.equal(await value('nextPhase()'), 12600);
     await value(frame); await settle();
     const state = await value(snapshot);
     assert.equal(state.part, 'dark'); assert.equal(state.checked, 'true');
@@ -77,7 +77,7 @@ test('painted first frames and subsequent theme transitions', { timeout: 90000 }
 
   await t.test('control fixture observes the unmodified cycle and real CSS interpolation', async () => {
     await load(); await enter(); await settle();
-    assert.equal(await value('nextPhase()'), 7600);
+    assert.equal(await value('nextPhase()'), 12600);
     await value(frame);
     const transition = await value(`(() => {
       const a = document.querySelector('.settings').getAnimations()

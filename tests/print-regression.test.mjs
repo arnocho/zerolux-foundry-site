@@ -7,12 +7,13 @@ import { inflateSync } from 'node:zlib';
 import { browser } from './browser-helper.mjs';
 
 const repository = 'https://github.com/arnocho/zerolux-foundry';
-const copy = ['h1', '.intro p', '#demo h2', '#demo .demoHeading p', '#fonctionnalites h2',
-  '#f0', '#a0', '#f1', '#a1', '#f2', '#a2', '#console h2', '#console .copy p', '.outro h2', '.outro a'];
+const copy = ['h1', '.intro p', '#demo h2', '#demo .demoHeading p', '#rule-h', '.rule-head p', '.chain h3', '.chain p',
+  '#ledger-h', '.ledger-head p', '.tickets .what', '.tickets .delay', '#fonctionnalites h2',
+  '#f0', '#a0', '#f1', '#a1', '#f2', '#a2', '#integrations h2', '.bridge-head p', '.tool:not(.ask) h3', '.tool:not(.ask) p', '.state', '.outro h2', '.outro a'];
 const screenControls = ['header .brand', '.menu', '#links', 'header .repo', '.skip-link',
-  '.actions a', '#f0', '#f1', '#f2', '#hold', '.theme-switch', '[role=tab]', '.outro a'];
+  '.actions a', '#f0', '#f1', '#f2', '#hold', '.theme-switch', '.play', '.pace', '.outro a'];
 const removed = ['header', '.skip-link', '.mist', 'canvas', '.actions', '.tools', '.story',
-  '.lab', '.comparison', '.choice-sign', 'footer'];
+  '.lab', '.window', '.pace', '.wires', '.hub', '.ask', '.choice-sign', 'footer'];
 const compact = text => text.replace(/\s+/gu, '');
 
 function texts(selectors) {
@@ -31,7 +32,7 @@ function screen(selectors) {
   }));
 }
 function state() {
-  return [...document.querySelectorAll('button, [hidden], [role=tabpanel], .choices p, .view, #qstate, #links')]
+  return [...document.querySelectorAll('button, [hidden], .choices p, .view, #qstate, #links')]
     .map(e => [e.id || e.className, e.hidden, e.inert, e.tabIndex,
       ...['aria-expanded', 'aria-selected', 'aria-checked'].map(a => e.getAttribute(a)),
       e.id === 'qstate' ? e.textContent : null]);
@@ -143,7 +144,7 @@ function checkPdf(pages, expected, maxPages = 2) {
   }
   const printed = compact(pages.map(page => page.text).join(' '));
   for (const text of [...expected, repository]) assert.ok(printed.includes(compact(text)), `complete PDF text: ${text}`);
-  for (const text of ['Voir la démo', 'Découvrir Foundry', 'Haut de page', 'Mode sombre', 'Reprendre l’inscription']) {
+  for (const text of ['Voir la démo', 'Essayer la console', 'Mettre en pause', 'Proposer un outil', 'Haut de page', 'Mode sombre', 'Reprendre l’inscription']) {
     assert.ok(!printed.includes(compact(text)), `no interactive sample: ${text}`);
   }
 }
@@ -177,7 +178,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
     finally { process.chdir(root); await rm(temporary, { recursive: true, force: true }); }
   });
   const html = await readFile('web/index.html', 'utf8');
-  assert.match(html, /href="\.\/console.css"[^>]*>\s*<link rel="stylesheet" href="\.\/print.css" media="print">/);
+  assert.match(html, /href="\.\/trust.css"[^>]*>\s*<link rel="stylesheet" href="\.\/print.css" media="print">/);
   await symlink(resolve('web'), join(temporary, 'web'), 'dir');
   process.chdir(temporary);
   page = await browser();
@@ -210,7 +211,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
       await page.key('Enter');
       await page.key('Tab');
       assert.equal(await run(() => document.activeElement.matches('.actions a')), true);
-      for (const selector of ['#f0', '#f1', '#f2', '[role=tab]', '.outro a']) {
+      for (const selector of ['#f0', '#f1', '#f2', '.play', '.outro a']) {
         await run(selector => document.querySelector(selector).focus(), selector);
         assert.equal(await run(() => getComputedStyle(document.activeElement).outlineStyle), 'solid');
         const [before, without] = await page.evaluate(`(() => {
@@ -226,11 +227,11 @@ test('print is complete, sober, independent of interactions and screen layout', 
     }
   });
 
-  await t.test('every feature and console selection prints all copy and restores attributes, layout and focus', async () => {
+  await t.test('every feature and ticket selection prints all copy and restores attributes, layout and focus', async () => {
     for (const width of [320, 1440]) {
       await page.viewport(width); await page.load();
       for (const feature of ['f0', 'f1', 'f2']) {
-        for (const tab of ['shots-tab', 'checks-tab', 'review-tab']) {
+        for (const tab of ['t1', 't4']) {
           await run((feature, tab) => {
             document.getElementById(feature).click(); document.getElementById(tab).click();
             document.getElementById('hold').click(); document.getElementById(feature).focus();
@@ -326,7 +327,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
       for (let i = 0; i < 45; i++) {
         const p = document.createElement('p');
         p.textContent = `Complément ${i + 1}. Chaque demande conserve ses contrôles et son espace de travail. Le produit reste lisible sur papier.`;
-        document.querySelector('#console .copy').append(p); paragraphs.push(p.textContent);
+        document.querySelector('.bridge-head').append(p); paragraphs.push(p.textContent);
       }
       return paragraphs;
     });
@@ -398,7 +399,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
     await run(repository => {
       // An unrelated correct URL must not conceal a broken repository label.
       const p = document.createElement('p'); p.textContent = repository;
-      document.querySelector('#console .copy').append(p);
+      document.querySelector('.bridge-head').append(p);
     }, repository);
     await media('print');
     const link = async () => assert.deepEqual(await run(() => {
@@ -422,7 +423,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
     }
   });
 
-  await t.test('native printing preserves an open menu and keyboard-selected console panels', async () => {
+  await t.test('native printing preserves an open menu and a ticket chosen with the keyboard', async () => {
     const settle = () => run(() => new Promise(resolve =>
       requestAnimationFrame(() => requestAnimationFrame(resolve))));
     for (const width of [320, 1440]) {
@@ -439,16 +440,13 @@ test('print is complete, sober, independent of interactions and screen layout', 
         await page.key('Escape');
         assert.equal(await run(() => document.activeElement.matches('.menu')), true);
       }
-      await run(() => document.querySelector('#shots-tab').focus());
-      for (const id of ['shots', 'checks', 'verdict']) {
-        assert.equal(await run(() => document.activeElement.getAttribute('aria-controls')), id);
-        await page.key('Tab');
-        assert.equal(await run(() => document.activeElement.id), id);
+      for (const id of ['t1', 't3', 't4']) {
+        await run(id => document.getElementById(id).focus(), id);
+        await page.key('Enter');
         const before = await run(state);
         checkPdf(await pdf(), expected); await settle();
         assert.deepEqual(await run(state), before);
         assert.equal(await run(() => document.activeElement.id), id);
-        await page.key('Tab', 'Tab', 8); await page.key('ArrowRight');
       }
     }
   });

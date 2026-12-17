@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { browser } from './browser-helper.mjs';
 import { classicScrollbar } from './classic-scrollbar-fixture.mjs';
 
-const ids = ['demo', 'fonctionnalites', 'console'];
+const ids = ['demo', 'fonctionnalites', 'integrations'];
 const geometry = page => page.evaluate(`(() => {
-  const selectors = ['.hero h1', '#demo-h', '#feat-h', '#proof-h', '.choices', '.console-window'];
+  const selectors = ['.hero h1', '#demo-h', '#feat-h', '#bridge-h', '.choices', '.window'];
   return selectors.map(selector => {
     const nodes = document.querySelectorAll(selector);
     if (nodes.length !== 1) throw Error('Ambiguous or missing geometry target: ' + selector);
@@ -131,44 +131,44 @@ test('measurement controls isolate viewport typography from gutter and unrelated
   assert.notDeepEqual(await horizontal(), unreserved, 'missing reservation moves centered titles');
 });
 
-test('fluid sizing preserves the original layout and nested console container at responsive boundaries', {timeout: 60000}, async t => {
+test('fluid sizing preserves the original layout and nested page container at responsive boundaries', {timeout: 60000}, async t => {
   const page = await browser();
   t.after(() => page.close());
-  // These selectors contain newly converted page-width sizes. The existing console
-  // descendants deliberately retain units relative to .comparison, not the page.
-  const pageConsoleRules = ['.proof', '.proof .copy p', '.comparison', '.proof h2'];
+  // These selectors size the section against the page. Everything inside the small
+  // page deliberately keeps units relative to .window, not to the real page.
+  const pageRules = ['.ledger', '.ledger-head p', '.making', '.delay', '.what', '.ledger h2'];
   for (const width of [280, 319, 320, 321, 364, 365, 366, 389, 390, 391, 434, 435, 436,
     499, 500, 501, 568, 569, 570, 759, 760, 761, 929, 930, 931, 1099, 1100, 1101, 1439, 1440, 1441, 1920]) {
     await load(page, width);
     const before = await geometry(page);
-    const consoleGeometry = () => page.evaluate(`(() => {
-      return [...document.querySelectorAll('.comparison, .console-window, .console-head, .proof-tabs, .mini-ui')].map(e => {
+    const windowGeometry = () => page.evaluate(`(() => {
+      return [...document.querySelectorAll('.window, .mini, .mini-brand, .mini-title, .mini-actions b, .mini-logos')].map(e => {
         const r = e.getBoundingClientRect(), s = getComputedStyle(e);
         return [r.x, r.y + scrollY, r.width, r.height, s.fontSize, s.padding, s.gap];
       });
     })()`);
-    const nested = await consoleGeometry();
+    const nested = await windowGeometry();
     await page.evaluate(`(() => {
-      function original(rules, consoleSheet) {
+      function original(rules, makingSheet) {
         return [...rules].map(rule => {
-          if (rule.cssRules) return rule.cssText.slice(0, rule.cssText.indexOf('{') + 1) + original(rule.cssRules, consoleSheet) + '}';
+          if (rule.cssRules) return rule.cssText.slice(0, rule.cssText.indexOf('{') + 1) + original(rule.cssRules, makingSheet) + '}';
           if (!rule.style || !rule.cssText.includes('cqw')) return '';
-          if (consoleSheet && !${JSON.stringify(pageConsoleRules)}.includes(rule.selectorText)) return '';
+          if (makingSheet && !${JSON.stringify(pageRules)}.includes(rule.selectorText)) return '';
           return rule.cssText.replaceAll('cqw', 'vw');
         }).join('\\n');
       }
-      const css = [...document.styleSheets].map(s => original(s.cssRules, s.href?.endsWith('/console.css'))).join('\\n');
+      const css = [...document.styleSheets].map(s => original(s.cssRules, s.href?.endsWith('/making.css'))).join('\\n');
       window.fixture = document.createElement('style');
       fixture.textContent = css + 'body {container-type:normal}';
       document.head.append(fixture);
     })()`);
     assert.deepEqual(await geometry(page), before, `${width}: original page geometry preserved`);
-    assert.deepEqual(await consoleGeometry(), nested, `${width}: console keeps its original local sizing`);
+    assert.deepEqual(await windowGeometry(), nested, `${width}: small page keeps its own sizing`);
     await page.evaluate('fixture.remove()');
     for (const id of ids) {
       await capture(page, id);
       assert.deepEqual(await geometry(page), before, `${width}, ${id}: capture boundary`);
-      assert.deepEqual(await consoleGeometry(), nested, `${width}: nested console stable after capture`);
+      assert.deepEqual(await windowGeometry(), nested, `${width}: small page stable after capture`);
     }
     const horizontal = async () => (await headings(page)).map(([id, x, , w]) => [id, x, w]);
     const regular = await horizontal();
@@ -181,15 +181,15 @@ test('fluid sizing preserves the original layout and nested console container at
   }
   // Independently resize only the nested container. Its own query and units must respond.
   await load(page, 1440);
-  for (const width of [454, 455, 456]) {
-    await page.evaluate(`document.querySelector('.comparison').style.width = '${width}px'`);
+  for (const width of [420, 640, 900]) {
+    await page.evaluate(`document.querySelector('.window').style.width = '${width}px'`);
     const result = await page.evaluate(`(() => {
-      const container = document.querySelector('.comparison'), e = document.querySelector('.console-window');
-      return [container.clientWidth, e.getBoundingClientRect().width, parseFloat(getComputedStyle(e).paddingLeft)];
+      const size = selector => parseFloat(getComputedStyle(document.querySelector(selector)).fontSize);
+      return [document.querySelector('.window').clientWidth, size('.mini-title'), size('.mini-logos')];
     })()`);
     assert.equal(result[0], width);
-    assert.ok(Math.abs(result[1] - width * (width <= 455 ? .93 : .85)) < .02);
-    assert.ok(Math.abs(result[2] - width * (width <= 455 ? .04 : .047)) < .02);
+    assert.ok(Math.abs(result[1] - width * .0543) < .02);
+    assert.ok(Math.abs(result[2] - width * .0215) < .02);
   }
   assert.deepEqual(page.external, []);
   assert.deepEqual(page.errors, []);

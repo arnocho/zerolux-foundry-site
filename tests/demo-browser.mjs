@@ -63,7 +63,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     await load();
     assert.deepEqual(await value(`['#demo-h', '.demoHeading p', '.issue strong', '.settings-head'].map(s => document.querySelector(s)?.textContent)`), [
       'Du ticket à l’écran.',
-      'Un agent développe la fonctionnalité, un autre vérifie son travail. Foundry lance les tests et fusionne le code validé.',
+      'Un agent développe et un autre relit. Ici la première version est refusée, alors le ticket repart en correction avant la fusion.',
       'Ajouter un mode sombre', 'Réglages',
     ]);
     assert.equal(await value(`!!document.querySelector('#demo #replay')`), true);
@@ -99,18 +99,18 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     }
   });
 
-  await t.test('7.6 seconds light, 5.6 dark, repeat; duplicate visibility never resets the clock', async () => {
+  await t.test('12.6 seconds light, 5.6 dark, repeat; duplicate visibility never resets the clock', async () => {
     await load();
     assert.equal(await timers(), 0);
     await intersect(1);
     await mode(false);
     assert.equal(await timers(), 1);
-    await tick(7599); await mode(false);
+    await tick(12599); await mode(false);
     await intersect(.8); await tick(1); await mode(true);
     await tick(5599); await mode(true);
     await intersect(1); await tick(1); await mode(false);
     for (let i = 0; i < 3; i++) {
-      await tick(7600); await mode(true);
+      await tick(12600); await mode(true);
       await tick(5600); await mode(false);
       assert.equal(await timers(), 1);
     }
@@ -143,7 +143,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
   });
 
   await t.test('partial visibility and hidden tabs stop motion; repeated resumes leave one timer', async () => {
-    await load(); await intersect(1); await tick(7600); await mode(true);
+    await load(); await intersect(1); await tick(12600); await mode(true);
     for (let i = 0; i < 3; i++) {
       await intersect(.37);
       assert.equal(await timers(), 0);
@@ -156,7 +156,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
       await tick(20000); await mode(false);
       await hidden(false); await hidden(false);
       assert.equal(await timers(), 1);
-      await tick(7600); await mode(true);
+      await tick(12600); await mode(true);
     }
     await intersect(0); assert.equal(await timers(), 0);
   });
@@ -168,7 +168,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     assert.equal(await value(`document.querySelector('.story').getAnimations({subtree:true}).length`), 0);
     await toggle(); await mode(false);
     await motion(false); await tick(20000); await mode(false);
-    await intersect(0); await intersect(1); await tick(7600); await mode(true);
+    await intersect(0); await intersect(1); await tick(12600); await mode(true);
     await motion(true); await page.wait('demoTimers.size === 0');
     await tick(20000); await mode(true);
     await motion(false); await page.wait('demoTimers.size === 1'); await mode(false);
@@ -215,7 +215,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
       await page.key('Tab'); await page.key('Enter');
       await page.wait('demoTimers.size === 1');
       assert.equal(await value('document.activeElement.id'), 'demo');
-      await mode(false); await tick(7700); await mode(true); await tick(5900); await mode(false);
+      await mode(false); await tick(12700); await mode(true); await tick(5900); await mode(false);
       assert.ok(page.resources.includes(prefix + 'demo.mjs'));
       assert.ok(page.resources.includes(prefix + 'scene.css'));
       await value(`location.hash = '#replay'`);
@@ -262,7 +262,7 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     await intersect(1); await tick(20000); await mode(false);
     assert.equal(await timers(), 0);
     await hidden(false); await mode(false);
-    await tick(7600); await mode(true);
+    await tick(12600); await mode(true);
     await toggle(); await mode(false); await tick(20000); await mode(false);
     assert.deepEqual(page.external, []);
     assert.deepEqual(page.errors, []);
@@ -285,6 +285,6 @@ test('demo scene, lifecycle and offline integration', { timeout: 110000 }, async
     }
     await intersect(0); await intersect(1);
     assert.equal(await timers(), 1);
-    await tick(7600); await mode(true);
+    await tick(12600); await mode(true);
   });
 });

@@ -1,0 +1,42 @@
+/* What a visitor can verify: the terms under the title, the rule, then this site's own tickets. */
+.intro .facts { font-size: 14px; line-height: 1.5; margin-top: 22px; max-width: none; color: #4c4642; letter-spacing: -.012em; text-wrap: balance; }
+.rule { margin-top: clamp(60px, 6cqw, 110px); padding-top: 0; }
+.rule-panel { background: #1f1f22; color: #fff; border-radius: 26px; padding: clamp(34px, 5.6cqw, 88px); position: relative; }
+.rule h2, .ledger h2, .bridge h2 { font-weight: 490; line-height: 1.07; letter-spacing: -.052em; }
+.rule-head { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 37fr); gap: 20px 7%; align-items: end; }
+.rule-head p { color: #c8c6ca; font-size: clamp(16px, 1.32cqw, 20px); line-height: 1.55; text-wrap: pretty; }
+/* One commit, three gates: the line carries the same identifier from the first to the last. */
+.chain { list-style: none; margin: clamp(48px, 5.6cqw, 88px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 5%; position: relative; }
+.chain:before { content: ''; position: absolute; left: 0; right: 30%; top: 19px; height: 2px; background: #ff570a; }
+.chain li { position: relative; }
+.chain code { display: inline-block; position: relative; background: #ff570a; color: #1f1f22; font: 650 15px/40px Mono, monospace; letter-spacing: -.01em; padding: 0 16px; border-radius: 100px; box-shadow: 0 0 0 9px #1f1f22; }
+.chain h3 { margin: 26px 0 8px; font-size: clamp(20px, 1.72cqw, 26px); font-weight: 530; letter-spacing: -.04em; line-height: 1.2; }
+.chain p { color: #c8c6ca; font-size: 16px; line-height: 1.52; max-width: 33ch; text-wrap: pretty; }
+.origin { margin-top: clamp(34px, 3.4cqw, 52px); font-size: 15px; color: #c8c6ca; }
+.origin a, .more { font-weight: 530; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.origin a { color: #fff; }
+.origin .icon, .more .icon { width: 15px; height: 15px; }
+.origin a:hover { color: #ffb48a; }
+.more:hover { color: #b43e00; }
+@media (max-width: 900px) {
+  .rule-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .rule, .ledger { max-width: 520px; }
+  .ledger { margin-top: 90px; }
+  .rule h2, .ledger h2, .bridge h2 { font-size: clamp(31px, 7cqw, 46px); }
+  .rule-panel { border-radius: 20px; padding: 34px 24px 32px; }
+  .chain { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 38px; padding-left: 26px; }
+  .chain:before { display: none; }
+  .chain li:not(:last-child):after { content: ''; position: absolute; left: -21px; top: 27px; bottom: -39px; width: 2px; background: #ff570a; }
+  .chain li:before { content: ''; position: absolute; left: -26px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #ff570a; box-shadow: 0 0 0 5px #1f1f22; }
+  .chain code { font-size: 13px; line-height: 32px; padding: 0 13px; box-shadow: none; }
+  .chain h3 { margin: 14px 0 5px; }
+  .intro .facts { font-size: 13px; max-width: 300px; margin-top: 18px; }
+}
+@media (forced-colors: active) {
+  .rule-panel { border: 1px solid CanvasText; }
+  .chain code { border: 1px solid CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
+  .chain:before, .chain li:before, .chain li:after { background: CanvasText; box-shadow: none; }
+  .more:hover, .origin a:hover { color: LinkText; }
+}

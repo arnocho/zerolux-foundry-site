@@ -84,17 +84,23 @@ export async function browser() {
     let path = url.pathname.replace(/^\/nested\//, '/');
     if (path.endsWith('/')) path += 'index.html';
     const file = resolve('web', '.' + path);
-    const types = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.woff2': 'font/woff2' };
+    const types = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+    // A navigation or the end of a test may drop an image still on its way: no one is left to read that answer.
+    const answer = response => command('Fetch.fulfillRequest', { requestId, ...response }).catch(error => {
+      if (!/Invalid InterceptionId|Session with given id not found|Browser exited/.test(error.message)) throw error;
+    });
+    let data;
     try {
       if (!file.startsWith(resolve('web') + '/')) throw new Error('Outside web');
-      const data = await readFile(file);
-      resources.push(url.pathname);
-      await command('Fetch.fulfillRequest', { requestId, responseCode: 200,
-        responseHeaders: [{ name: 'Content-Type', value: types[extname(file)] ?? 'application/octet-stream' }],
-        body: data.toString('base64') });
+      data = await readFile(file);
     } catch {
-      await command('Fetch.fulfillRequest', { requestId, responseCode: 404 });
+      await answer({ responseCode: 404 });
+      return;
     }
+    resources.push(url.pathname);
+    await answer({ responseCode: 200,
+      responseHeaders: [{ name: 'Content-Type', value: types[extname(file)] ?? 'application/octet-stream' }],
+      body: data.toString('base64') });
   }]);
   await command('Page.enable');
   await command('Page.bringToFront');

@@ -26,16 +26,16 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
     assert.equal(await value(`${$('.claude path')}.getAttribute('d').split('M').length - 1`), 15);
     assert.deepEqual(await value(`[...document.fonts].map(f => [f.family, f.status])`), [['Geist', 'loaded'], ['Mono', 'loaded']]);
     verifyDestinations = async () => {
-    assert.deepEqual(await value(`['demo','fonctionnalites','console'].map(id => {
+    assert.deepEqual(await value(`['demo','fonctionnalites','integrations'].map(id => {
       const e = document.getElementById(id); return [e.querySelectorAll('h2').length, e.querySelector('h2')?.textContent.replace(/\\s+/g, ' ').trim() ?? ''];
-    })`), [[1, 'Du ticket à l’écran.'], [1, 'Gardez la main sur votre backlog.'], [1, 'Voyez ce qui a changé.']]);
-      assert.equal(await value(`['demo','fonctionnalites','console'].every(id => {
+    })`), [[1, 'Du ticket à l’écran.'], [1, 'Gardez la main sur votre backlog.'], [1, 'Bientôt dans vos outils.']]);
+      assert.equal(await value(`['demo','fonctionnalites','integrations'].every(id => {
         const section = document.getElementById(id);
         return document.getElementById(section.getAttribute('aria-labelledby')) === section.querySelector('h2');
       })`), true);
       assert.deepEqual(await value(`[...document.querySelectorAll('#links a')].map(e =>
         [e.textContent.replace(/\\s+/g, ' ').trim(), e.getAttribute('href')])`),
-      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Console', '#console'], ['Docs', '#docs']]);
+      [['Démo', '#demo'], ['Fonctionnalités', '#fonctionnalites'], ['Intégrations', '#integrations'], ['Docs', '#docs']]);
       assert.equal(await value(`document.getElementById(${$('.menu')}.getAttribute('aria-controls')) === ${$('#links')}`), true);
     };
     await verifyDestinations();
@@ -45,7 +45,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
 
   await t.test('destination checks accept enriched sections and reject heading, ARIA and menu regressions', async () => {
     try {
-      await value(`['demo','fonctionnalites','console'].forEach(id => {
+      await value(`['demo','fonctionnalites','integrations'].forEach(id => {
         const section = document.getElementById(id), heading = section.querySelector('h2');
         heading.innerHTML = '<span> \\n\\t' + heading.innerHTML + ' \\n</span>';
         section.insertAdjacentHTML('beforeend', '<p>Un paragraphe supplémentaire.</p><div><h3>Démonstration</h3><p>Contenu local.</p></div>');
@@ -81,12 +81,12 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
         ['dangling menu control target', "document.querySelector('.menu').setAttribute('aria-controls', 'missing-menu')"],
         ['existing wrong menu control target', "document.querySelector('.menu').setAttribute('aria-controls', section.id)"],
       ];
-      for (const [index, id] of ['demo', 'fonctionnalites', 'console'].entries()) {
+      for (const [index, id] of ['demo', 'fonctionnalites', 'integrations'].entries()) {
         for (const [name, mutation] of cases) {
           await value(`{
             const section = document.getElementById(${JSON.stringify(id)});
             const heading = section.querySelector('h2');
-            const other = document.getElementById(${JSON.stringify(['fonctionnalites', 'console', 'demo'][index])});
+            const other = document.getElementById(${JSON.stringify(['fonctionnalites', 'integrations', 'demo'][index])});
             const link = document.querySelectorAll('#links a')[${index}];
             ${mutation};
           }`);
@@ -187,7 +187,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
     assert.equal(await value(`${$('.mist')}.getAnimations({ subtree: true }).length`), 2);
     // Zero visible pixels stop motion; one visible pixel must resume it.
     for (const visible of [1, 0, 1]) {
-      await value(`scrollTo(0, document.querySelector('.hero').offsetHeight - ${visible})`);
+      await value(`scrollTo(0, Math.ceil(document.querySelector('.hero').getBoundingClientRect().height) - ${visible})`);
       await page.wait(`${$('.mist')}.classList.contains('running') === ${visible > 0}`);
     }
     await value('scrollTo(0, 0)');

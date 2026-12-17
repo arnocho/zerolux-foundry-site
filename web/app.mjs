@@ -1,4 +1,4 @@
-import { proof } from './console.mjs';
+import { making } from './making.mjs';
 import { features } from './features.mjs';
 import { demo } from './demo.mjs';
 import { clouds } from './art.mjs';
@@ -42,7 +42,7 @@ layout();
 // All controls are ready before optional artwork starts preparing.
 demo();
 features();
-proof();
+making();
 
 const hero = document.querySelector('.hero'), outro = document.querySelector('.outro');
 const mist = document.querySelector('.mist'), lowerMist = document.querySelector('.outro .mist');

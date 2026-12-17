@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="./scene.css">
   <link rel="stylesheet" href="./features.css">
   <link rel="stylesheet" href="./guides.css">
-  <link rel="stylesheet" href="./console.css">
+  <link rel="stylesheet" href="./making.css">
+  <link rel="stylesheet" href="./bridge.css">
+  <link rel="stylesheet" href="./trust.css">
   <link rel="stylesheet" href="./print.css" media="print">
 </head>
 <body id="top" tabindex="-1">
@@ -36,13 +38,15 @@
 <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="2.5"/></symbol>
 <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="2.5"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
 </defs>
 </svg>
 <header>
   <a class="brand" href="#top"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>zerolux-foundry</a>
   <button class="menu" type="button" hidden aria-label="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" focusable="false" class="icon"><use href="#menu"/></svg></button>
-  <nav id="links" aria-label="Navigation principale"><a href="#demo">Démo</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#console">Console</a><a href="#docs">Docs</a></nav>
+  <nav id="links" aria-label="Navigation principale"><a href="#demo">Démo</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#integrations">Intégrations</a><a href="#docs">Docs</a></nav>
   <a class="repo" href="https://github.com/arnocho/zerolux-foundry" target="_blank" rel="noopener noreferrer" aria-label="GitHub (ouvre un nouvel onglet)"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a>
 </header>
 <main id="contenu" tabindex="-1">
@@ -51,25 +55,26 @@
   <div class="intro">
     <h1 id="titre">Vous écrivez le ticket.<br>Foundry livre le code.</h1>
     <p>Vos agents IA codent, testent et se relisent.<br class="desk"> Foundry fusionne sur GitHub selon vos règles.</p>
-    <div class="actions"><a class="button" href="#demo">Voir la démo</a><a class="button pale" href="#fonctionnalites">Découvrir Foundry<svg aria-hidden="true" focusable="false" class="icon"><use href="#down"/></svg></a></div>
+    <div class="actions"><a class="button" href="./console/">Essayer la console</a><a class="button pale" href="#demo">Voir la démo<svg aria-hidden="true" focusable="false" class="icon"><use href="#down"/></svg></a></div>
+    <p class="facts">Open source sous licence MIT. Foundry tourne sur votre machine avec votre compte Codex.</p>
   </div>
   <div class="tools"><p>Avec les outils que vous utilisez déjà</p>
   <div class="logos">
     <span class="gh"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub</span>
-    <span class="codex"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M11 27H9A8 8 0 0 1 6 12 10 10 0 0 1 25 12 8 8 0 0 1 24 27h-7"/><path d="M10 14l4.5 4L10 22m7 0h5"/></svg>Codex</span>
-    <span class="git"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M14 2Q16 0 18 2L30 14Q32 16 30 18L18 30Q16 32 14 30L2 18Q0 16 2 14L10 6l4 4a2.8 2.8 0 0 0 .6 3.6v6.2a2.8 2.8 0 1 0 2.5 0v-6l3.2 3.2a2.8 2.8 0 1 0 1.8-1.8l-3.5-3.5A2.8 2.8 0 0 0 15.8 9L12 4Z"/></svg>git</span>
-    <span class="claude"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 36" ><path fill="currentColor" d="M16.000 19.000L16.400 2.000L19.900 1.500L19.000 19.000Z M15.765 18.053L23.365 2.842L26.745 3.879L18.479 19.331Z M15.955 17.096L29.308 6.568L31.925 8.946L17.867 19.408Z M16.431 16.407L32.722 11.534L34.280 14.708L17.358 19.260Z M17.259 15.890L34.074 18.418L34.132 21.953L16.883 18.867Z M18.227 15.776L32.367 25.222L30.913 28.445L16.620 18.309Z M19.030 16.015L28.699 30.004L26.161 32.466L16.603 17.779Z M19.777 16.643L22.570 33.417L19.225 34.564L16.830 17.205Z M20.186 17.529L15.571 33.895L12.056 33.509L17.280 16.783Z M20.206 18.367L9.890 31.885L6.764 30.232L17.779 16.603Z M19.840 19.271L4.750 27.110L2.626 24.284L18.395 16.642Z M19.124 19.933L2.132 20.601L1.413 17.140L18.935 16.939Z M18.333 20.211L2.289 14.577L2.895 11.094L19.260 17.358Z M17.360 20.142L5.241 8.214L7.273 5.320L19.414 17.956Z M16.509 19.666L10.622 3.713L13.693 1.959L19.298 18.562Z"/></svg>Claude Code</span>
-    <span class="docker"><svg aria-hidden="true" focusable="false" viewBox="0 0 42 32" fill="currentColor"><path d="M1 16h28c3 0 5-2 5-2q-3-4-1.5-8 4 1 5 5 3-1 5 .4-1 4.4-7 5C31 33 4 37 1 16Z"/><path d="M2 10h5v4H2zm6 0h5v4H8zm6 0h5v4h-5zm6 0h5v4h-5zm6 0h5v4h-5zM8 5h5v4H8zm6 0h5v4h-5zm6 0h5v4h-5zM14 0h5v4h-5z"/></svg>docker</span>
+    <span class="codex"><svg id="logo-codex" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M11 27H9A8 8 0 0 1 6 12 10 10 0 0 1 25 12 8 8 0 0 1 24 27h-7"/><path d="M10 14l4.5 4L10 22m7 0h5"/></svg>Codex</span>
+    <span class="git"><svg id="logo-git" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M14 2Q16 0 18 2L30 14Q32 16 30 18L18 30Q16 32 14 30L2 18Q0 16 2 14L10 6l4 4a2.8 2.8 0 0 0 .6 3.6v6.2a2.8 2.8 0 1 0 2.5 0v-6l3.2 3.2a2.8 2.8 0 1 0 1.8-1.8l-3.5-3.5A2.8 2.8 0 0 0 15.8 9L12 4Z"/></svg>git</span>
+    <span class="claude"><svg id="logo-claude" aria-hidden="true" focusable="false" viewBox="0 0 36 36" ><path fill="currentColor" d="M16.000 19.000L16.400 2.000L19.900 1.500L19.000 19.000Z M15.765 18.053L23.365 2.842L26.745 3.879L18.479 19.331Z M15.955 17.096L29.308 6.568L31.925 8.946L17.867 19.408Z M16.431 16.407L32.722 11.534L34.280 14.708L17.358 19.260Z M17.259 15.890L34.074 18.418L34.132 21.953L16.883 18.867Z M18.227 15.776L32.367 25.222L30.913 28.445L16.620 18.309Z M19.030 16.015L28.699 30.004L26.161 32.466L16.603 17.779Z M19.777 16.643L22.570 33.417L19.225 34.564L16.830 17.205Z M20.186 17.529L15.571 33.895L12.056 33.509L17.280 16.783Z M20.206 18.367L9.890 31.885L6.764 30.232L17.779 16.603Z M19.840 19.271L4.750 27.110L2.626 24.284L18.395 16.642Z M19.124 19.933L2.132 20.601L1.413 17.140L18.935 16.939Z M18.333 20.211L2.289 14.577L2.895 11.094L19.260 17.358Z M17.360 20.142L5.241 8.214L7.273 5.320L19.414 17.956Z M16.509 19.666L10.622 3.713L13.693 1.959L19.298 18.562Z"/></svg>Claude Code</span>
+    <span class="docker"><svg id="logo-docker" aria-hidden="true" focusable="false" viewBox="0 0 42 32" fill="currentColor"><path d="M1 16h28c3 0 5-2 5-2q-3-4-1.5-8 4 1 5 5 3-1 5 .4-1 4.4-7 5C31 33 4 37 1 16Z"/><path d="M2 10h5v4H2zm6 0h5v4H8zm6 0h5v4h-5zm6 0h5v4h-5zm6 0h5v4h-5zM8 5h5v4H8zm6 0h5v4h-5zm6 0h5v4h-5zM14 0h5v4h-5z"/></svg>docker</span>
   </div></div>
 </section>
 <section class="destination" tabindex="-1" id="demo" aria-labelledby="demo-h">
   <span id="replay" aria-hidden="true"></span>
   <div class="demoHeading">
     <h2 id="demo-h">Du ticket à l’écran.</h2>
-    <p>Un agent développe la fonctionnalité, un autre vérifie son travail. Foundry lance les tests et fusionne le code validé.</p>
+    <p>Un agent développe et un autre relit. Ici la première version est refusée, alors le ticket repart en correction avant la fusion.</p>
   </div>
   <figure class="story" data-part="light">
-    <figcaption class="sr">Exemple animé. Vous demandez un mode sombre sur GitHub. Dans Foundry, un agent écrit le code, puis les tests et la relecture d’un second agent le valident. Une fois le code fusionné, l’interrupteur apparaît dans les réglages de l’application.</figcaption>
+    <figcaption class="sr">Exemple animé. Vous demandez un mode sombre sur GitHub. Dans Foundry, un agent écrit le code. Un second agent le relit et le refuse, car l’interrupteur ne répond pas au clavier. Le premier agent corrige, les tests repassent et la relecture approuve. Une fois le code fusionné, l’interrupteur apparaît dans les réglages de l’application.</figcaption>
     <div class="issue">
       <div class="request-head"><svg class="gh-icon" aria-hidden="true"><use href="#github"/></svg>Ticket GitHub</div>
       <strong>Ajouter un mode sombre</strong>
@@ -83,14 +88,14 @@
           <div class="stage-head"><svg focusable="false" class="icon"><use href="#code"/></svg><small>01</small><b>Code</b><span class="count">0</span></div>
           <div class="step"><i></i>Plan<span>#42</span></div>
           <div class="step"><i></i>Développement<span>#42</span></div>
-          <div class="job"><div><p><b>#42</b><em>en cours</em><span>Ajouter un mode sombre</span></p></div></div>
+          <div class="job"><div><p><b>#42</b><em>en cours</em><span class="first">Ajouter un mode sombre</span><span class="second">Corriger l’accès au clavier</span></p></div></div>
         </div>
-        <div class="thread"><i>#42</i></div>
+        <div class="thread loop"><i>#42</i><i class="back">#42</i></div>
         <div class="stage check">
           <div class="stage-head"><svg focusable="false" class="icon"><use href="#flask"/></svg><small>02</small><b>Contrôle</b><span class="count">0</span></div>
           <div class="step"><i></i>Tests<span>#42</span></div>
           <div class="step"><i></i>Relecture<span>#42</span></div>
-          <div class="job"><div><p><b>#42</b><em>en cours</em><span>Ajouter un mode sombre</span></p></div></div>
+          <div class="job"><div><p><b>#42</b><em>en cours</em><em class="refused">refusé</em><em class="done">approuvé</em><span class="first">Ajouter un mode sombre</span><span class="second">Le clavier n’active pas l’interrupteur</span></p></div></div>
         </div>
         <div class="thread"><i>#42</i></div>
         <div class="stage merge">
@@ -111,6 +116,52 @@
       </div>
     </div>
   </figure>
+</section>
+<section class="rule destination" tabindex="-1" id="controle" aria-labelledby="rule-h">
+  <div class="rule-panel">
+    <div class="rule-head">
+      <h2 id="rule-h">Rien ne passe sans avoir été testé et relu.</h2>
+      <p>Un agent seul écrit le code puis se donne raison. Foundry confie la relecture à un autre agent.</p>
+    </div>
+    <ol class="chain">
+      <li><code>07668bf</code><h3>Testé</h3><p>Foundry lance les tests de votre projet. Un projet sans tests n’est jamais approuvé.</p></li>
+      <li><code>07668bf</code><h3>Relu</h3><p>Un nouvel agent compare le commit à votre demande. Il peut le refuser.</p></li>
+      <li><code>07668bf</code><h3>Fusionné</h3><p>Le commit fusionné est celui qui a été approuvé. S’il change, les contrôles recommencent.</p></li>
+    </ol>
+    <p class="origin">Ce commit existe. <a href="https://github.com/arnocho/zerolux-foundry-site/pull/24" target="_blank" rel="noopener noreferrer" aria-label="Voir sa pull request (ouvre un nouvel onglet)">Voir sa pull request<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a></p>
+  </div>
+</section>
+<section class="ledger destination" tabindex="-1" id="tickets" aria-labelledby="ledger-h">
+  <div class="ledger-head">
+    <h2 id="ledger-h">Ce site est livré par Foundry.</h2>
+    <p>Regardez l’accueil se construire avec quatre vrais tickets. Chaque délai va de l’ouverture du ticket à la fusion.</p>
+  </div>
+  <div class="making">
+    <div class="window" role="img" aria-label="Reconstitution. L’accueil du site apparaît morceau par morceau, puis chaque ticket le modifie.">
+      <div class="window-bar" aria-hidden="true"><span class="address">zerolux-foundry.com</span><time>16 déc. 22:39</time></div>
+      <div class="mini" aria-hidden="true" translate="no">
+        <div class="part mini-mist"><div class="in"></div></div>
+        <div class="part mini-nav"><div class="in"><span class="mini-brand"><svg><use href="#z"/></svg>zerolux-foundry</span><span class="link"><span class="two"><span lang="fr">Démo</span><span lang="en">Demo</span></span></span><span class="link"><span class="two"><span lang="fr">Fonctionnalités</span><span lang="en">Features</span></span></span><span class="link">Console</span><span class="mini-repo"><svg><use href="#github"/></svg>GitHub</span></div></div>
+        <div class="part mini-title"><div class="in"><span class="two"><span lang="fr">Vous écrivez le ticket.<br>Foundry livre le code.</span><span lang="en">You write the issue.<br>Foundry delivers the code.</span></span></div></div>
+        <div class="part mini-text"><div class="in"><span class="two"><span lang="fr">Vos agents IA codent, testent et se relisent.<br>Foundry fusionne sur GitHub selon vos règles.</span><span lang="en">Your AI agents code, test and review each other’s work.<br>Foundry merges on GitHub according to your rules.</span></span></div></div>
+        <div class="part mini-actions"><div class="in"><b><span class="two"><span lang="fr">Voir la démo</span><span lang="en">Watch the demo</span></span></b><b><span class="two"><span lang="fr">Découvrir Foundry</span><span lang="en">Discover Foundry</span></span><svg aria-hidden="true" focusable="false" class="icon"><use href="#down"/></svg></b></div></div>
+        <div class="part mini-tools"><div class="in"><span class="two"><span lang="fr">Avec les outils que vous utilisez déjà</span><span lang="en">With the tools you already use</span></span><div class="mini-logos"><span><svg><use href="#github"/></svg>GitHub</span><span><svg><use href="#logo-codex"/></svg>Codex</span><span><svg><use href="#logo-git"/></svg>git</span><span class="claude"><svg><use href="#logo-claude"/></svg>Claude Code</span><span><svg><use href="#logo-docker"/></svg>docker</span></div></div></div>
+        <span class="mini-skip away">Aller au contenu</span>
+        <span class="mini-scroll away"></span>
+        <span class="mini-chip away">#1</span>
+      </div>
+    </div>
+    <ol class="tickets" aria-label="Tickets livrés, du ticket à la fusion">
+      <li><button type="button" class="play" id="t1" disabled><span class="delay">14 min</span> <span class="what">Créer l’accueil et la navigation</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/5" target="_blank" rel="noopener noreferrer">PR nº 5<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(ouvre un nouvel onglet)</span></a></li>
+      <li><button type="button" class="play" id="t2" disabled><span class="delay">42 min</span> <span class="what">Accéder au contenu avec le clavier</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/19" target="_blank" rel="noopener noreferrer">PR nº 19<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(ouvre un nouvel onglet)</span></a></li>
+      <li><button type="button" class="play" id="t3" disabled><span class="delay">3 h 48</span> <span class="what">Cacher la barre de défilement</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/27" target="_blank" rel="noopener noreferrer">PR nº 27<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(ouvre un nouvel onglet)</span></a></li>
+      <li><button type="button" class="play" id="t4" disabled><span class="delay">35 min</span> <span class="what">Afficher le site en anglais</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/29" target="_blank" rel="noopener noreferrer">PR nº 29<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(ouvre un nouvel onglet)</span></a></li>
+    </ol>
+  </div>
+  <div class="making-foot">
+    <p><a class="more" href="https://github.com/arnocho/zerolux-foundry-site/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener noreferrer" aria-label="Voir toutes les pull requests (ouvre un nouvel onglet)">Voir toutes les pull requests<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a></p>
+    <button type="button" class="pace" hidden><svg aria-hidden="true" focusable="false" class="icon"><use href="#pause"/></svg><span>Mettre en pause</span></button>
+  </div>
 </section>
 <section class="destination feature" tabindex="-1" id="fonctionnalites" aria-labelledby="feat-h">
   <div class="copy">
@@ -162,52 +213,27 @@
     </div>
   </div>
 </section>
-<section class="proof destination" tabindex="-1" id="console" aria-labelledby="proof-h">
-  <div class="copy">
-    <h2 id="proof-h">Voyez ce qui<br> a changé.</h2>
-    <p>La console réunit les captures d’écran, les résultats des tests et la revue du code pour chaque modification.</p>
-    <p>Comparez le rendu avant et après. Si la fusion est bloquée, vous voyez quel contrôle a échoué et pourquoi.</p>
+<section class="bridge destination" tabindex="-1" id="integrations" aria-labelledby="bridge-h">
+  <div class="bridge-head">
+    <h2 id="bridge-h">Bientôt dans vos outils.</h2>
+    <p>Aujourd’hui, Foundry travaille avec GitHub. Les connexions à Jira, Linear, Slack et Teams sont en préparation.</p>
   </div>
-  <div class="comparison" role="group" aria-label="Exemple interactif de la console Foundry">
-    <div class="console-window">
-      <div class="console-head"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>Console</div>
-      <div class="proof-tabs" role="tablist" aria-label="Détails de la modification">
-        <button type="button" id="shots-tab" aria-selected="true" aria-controls="shots" role="tab">Captures</button>
-        <button type="button" id="checks-tab" aria-selected="false" aria-controls="checks" role="tab" tabindex="-1">Tests</button>
-        <button type="button" id="review-tab" aria-selected="false" aria-controls="verdict" role="tab" tabindex="-1">Revue</button>
-      </div>
-      <div class="proof-body">
-        <div id="shots" class="shots" role="tabpanel" tabindex="0" aria-labelledby="shots-tab">
-          <div class="mini">
-            <div class="mini-ui" role="img" aria-label="Réglages avant la modification, en thème clair">
-              <strong>Réglages</strong>
-              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#person"/></svg>Mon compte</div>
-              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#globe"/></svg>Langue</div>
-            </div>
-            <span>Avant</span>
-          </div>
-          <div class="mini">
-            <div class="mini-ui night" role="img" aria-label="Réglages après la modification, avec l’interrupteur Mode sombre ajouté et activé">
-              <strong>Réglages</strong>
-              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#person"/></svg>Mon compte</div>
-              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#globe"/></svg>Langue</div>
-              <div><svg aria-hidden="true" focusable="false" class="icon"><use href="#moon"/></svg>Mode sombre<i></i></div>
-            </div>
-            <span>Après</span>
-          </div>
-        </div>
-        <div id="checks" role="tabpanel" tabindex="0" aria-labelledby="checks-tab" hidden inert>
-          <div class="test-report"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Tests du projet<span>Réussis</span></div>
-          <div class="test-report"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Tests indépendants<span>Réussis</span></div>
-          <div class="test-report"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg>Affichage mobile<span>Validé</span></div>
-        </div>
-        <div id="verdict" role="tabpanel" tabindex="0" aria-labelledby="review-tab" hidden inert>
-          <div class="verdict-icon"><svg aria-hidden="true" focusable="false" class="icon"><use href="#tick"/></svg></div>
-          <strong>Code approuvé</strong>
-          <p>Un second agent a relu la version testée. Aucun point bloquant.</p>
-        </div>
-      </div>
-    </div>
+  <div class="network">
+    <p class="side-name" id="sources">Vos tickets</p>
+    <p class="side-name" id="talks">Vos échanges</p>
+    <ul class="side" aria-labelledby="sources">
+      <li class="tool ready"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg><div><h3>GitHub</h3><p>Foundry lit vos issues et ouvre les pull requests.</p></div><span class="state">Disponible</span></li>
+      <li class="tool "><img src="./logos/jira.svg" width="30" height="30" alt="" loading="lazy" decoding="async"><div><h3>Jira</h3><p>Vos tickets Jira entreront dans la file.</p></div><span class="state">En préparation</span></li>
+      <li class="tool "><img src="./logos/linear.svg" width="30" height="30" alt="" loading="lazy" decoding="async"><div><h3>Linear</h3><p>Vos tickets Linear entreront dans la file.</p></div><span class="state">En préparation</span></li>
+    </ul>
+    <svg class="wires in" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="live" d="M0 15C60 15 40 50 100 50"/><path d="M0 50H100"/><path d="M0 85C60 85 40 50 100 50"/></svg>
+    <div class="hub"><svg aria-hidden="true" focusable="false"><use href="#z"/></svg>Foundry</div>
+    <svg class="wires out" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50C60 50 40 15 100 15"/><path d="M0 50H100"/><path d="M0 50C60 50 40 85 100 85"/></svg>
+    <ul class="side" aria-labelledby="talks">
+      <li class="tool "><img src="./logos/slack.svg" width="30" height="30" alt="" loading="lazy" decoding="async"><div><h3>Slack</h3><p>Foundry posera ses questions dans votre canal.</p></div><span class="state">En préparation</span></li>
+      <li class="tool "><img src="./logos/teams.svg" width="30" height="30" alt="" loading="lazy" decoding="async"><div><h3>Teams</h3><p>Foundry posera ses questions dans votre équipe.</p></div><span class="state">En préparation</span></li>
+      <li class="tool ask"><div><h3>Un autre outil ?</h3><p>Dites-nous lequel connecter ensuite.</p></div><a href="https://github.com/arnocho/zerolux-foundry/issues/new" target="_blank" rel="noopener noreferrer">Proposer un outil<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(ouvre un nouvel onglet)</span></a></li>
+    </ul>
   </div>
 </section>
 <section class="guides destination" tabindex="-1" id="docs" aria-labelledby="docs-h">

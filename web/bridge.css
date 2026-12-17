@@ -1,0 +1,57 @@
+/* What Foundry talks to: a full line is available today, a dashed one is being prepared. */
+.bridge { padding-top: 0; margin-top: clamp(120px, 13cqw, 230px); }
+.bridge-head { display: grid; grid-template-columns: minmax(0, 50fr) minmax(0, 42fr); gap: 18px 8%; align-items: end; }
+.bridge-head p { color: #625d58; font-size: clamp(16px, 1.32cqw, 20px); line-height: 1.55; text-wrap: pretty; }
+.network {
+  position: relative; isolation: isolate; border-radius: 26px; margin-top: clamp(34px, 3.8cqw, 60px); padding: clamp(24px, 3.4cqw, 52px);
+  display: grid; grid-template-columns: minmax(0, 37fr) minmax(24px, 9fr) auto minmax(24px, 9fr) minmax(0, 37fr); grid-template-rows: auto 1fr; row-gap: 16px;
+  background: radial-gradient(ellipse 60% 80% at 50% 56%, #ffbd8a 0, #ffd9b8 42%, transparent 88%), linear-gradient(148deg, #fff3de, #fbf5f0 90%);
+}
+.network:before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: var(--grain); pointer-events: none; z-index: -1; }
+.side-name { grid-row: 1; grid-column: 1; font-size: 15px; font-weight: 530; color: #5b4a3f; padding-left: 4px; }
+.side-name + .side-name { grid-column: 5; }
+/* Three equal cards: their middles sit at 15, 50 and 85 % of the height, where the wires end. */
+.side { grid-row: 2; list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 30fr)); row-gap: 5%; height: clamp(384px, 33cqw, 440px); }
+.tool { background: #fff; border-radius: 16px; padding: 14px 18px; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; align-content: center; box-shadow: 0 0 0 1px #3f150a12, 0 10px 22px -14px #53230259; position: relative; }
+.tool > img, .tool > svg { grid-row: 1 / 3; width: 30px; height: 30px; object-fit: contain; }
+.tool:not(.ask) > div { display: contents; }
+.tool:not(.ask) p { grid-column: 2 / 4; }
+.tool h3 { margin: 0; font-size: 18px; font-weight: 570; letter-spacing: -.035em; line-height: 1.25; }
+.tool p { font-size: 15px; line-height: 1.4; color: #625d58; margin-top: 3px; text-wrap: pretty; }
+.state { grid-row: 1; grid-column: 3; font-size: 13px; line-height: 1.5; font-weight: 510; color: #6f6760; white-space: nowrap; }
+.ready .state { color: #116b48; }
+.ask { background: #ffffff80; box-shadow: inset 0 0 0 1px #ffffffb5; grid-template-columns: minmax(0, 1fr); }
+.ask a { font-size: 15px; font-weight: 530; display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 6px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.ask a:hover { color: #b43e00; }
+.ask .icon { width: 15px; height: 15px; }
+.wires { grid-row: 2; width: 100%; height: 100%; overflow: visible; }
+.wires path { fill: none; stroke: #8f6f5a; stroke-width: 1.5; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; }
+.wires .live { stroke: #ff570a; stroke-width: 2.5; stroke-dasharray: none; }
+.hub { grid-row: 2; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 22px 20px; border-radius: 22px; background: #fff; font-size: 18px; font-weight: 600; letter-spacing: -.045em; box-shadow: 0 0 0 1px #3f150a14, 0 18px 40px -16px #8a3a0a80; }
+.hub svg { width: 52px; height: 52px; }
+@media (max-width: 1000px) {
+  .network { grid-template-columns: minmax(0, 1fr); row-gap: 0; justify-items: stretch; }
+  .side-name, .side-name + .side-name { grid-column: 1; padding-bottom: 12px; }
+  .side-name { grid-row: 1; } .side-name + .side-name { grid-row: 6; padding-top: 12px; }
+  .side { grid-row: 2; height: auto; grid-template-rows: none; gap: 10px; }
+  .hub { grid-row: 4; justify-self: center; flex-direction: row; padding: 14px 22px 14px 16px; }
+  .hub svg { width: 34px; height: 34px; }
+  .wires { display: none; }
+  .hub:before, .hub:after { content: ''; position: absolute; left: 50%; height: 34px; border-left: 1.5px solid #8f6f5a; }
+  .hub { position: relative; margin: 34px 0; }
+  .hub:before { bottom: 100%; } .hub:after { top: 100%; }
+  .hub ~ .side { grid-row: 7; }
+}
+@media (max-width: 900px) { .bridge-head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .bridge { margin-top: 90px; max-width: 520px; }
+  .bridge h2 { font-size: clamp(31px, 7cqw, 46px); }
+  .network { border-radius: 20px; padding: 18px; }
+  .tool { padding: 15px 16px; }
+}
+@media (forced-colors: active) {
+  .network, .tool, .hub { border: 1px solid CanvasText; }
+  .wires path { stroke: CanvasText; } .wires .live { stroke: Highlight; }
+  .ready .state { color: CanvasText; }
+  .ask a:hover { color: LinkText; }
+}

@@ -9,16 +9,16 @@ const headings = [
   ['.hero h1', 'Vous écrivez le ticket. Foundry livre le code.'],
   ['#demo h2', 'Du ticket à l’écran.'],
   ['#fonctionnalites h2', 'Gardez la main sur votre backlog.'],
-  ['#console h2', 'Voyez ce qui a changé.'],
+  ['#integrations h2', 'Bientôt dans vos outils.'],
   ['.outro h2', 'Un ticket en tête ?'],
 ];
 const controls = [
   ['header .brand', 'zerolux-foundry', '#top'],
   ['#links a:nth-of-type(1)', 'Démo', '#demo'],
   ['#links a:nth-of-type(2)', 'Fonctionnalités', '#fonctionnalites'],
-  ['#links a:nth-of-type(3)', 'Console', '#console'],
-  ['.actions a:nth-of-type(1)', 'Voir la démo', '#demo'],
-  ['.actions a:nth-of-type(2)', 'Découvrir Foundry', '#fonctionnalites'],
+  ['#links a:nth-of-type(3)', 'Intégrations', '#integrations'],
+  ['.actions a:nth-of-type(1)', 'Essayer la console', './console/'],
+  ['.actions a:nth-of-type(2)', 'Voir la démo', '#demo'],
   ['header .repo', 'GitHub', 'https://github.com/arnocho/zerolux-foundry'],
   ['.outro a', 'Explorer Foundry sur GitHub', 'https://github.com/arnocho/zerolux-foundry'],
 ];
