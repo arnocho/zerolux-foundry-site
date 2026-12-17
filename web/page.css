@@ -55,6 +55,25 @@ nav a:hover, footer a:hover { opacity: .57; }
 h1, h2 { font-weight: 505; line-height: 1.04; letter-spacing: -.054em; text-wrap: balance; }
 h1 { font-size: clamp(52px, min(5.43cqw, 9.7svh), 98px); }
 h2 { font-size: clamp(34px, 3.8cqw, 64px); }
+/* A fading ending may briefly reach past a narrow screen. The mist still spills below. */
+.hero { overflow-x: clip; }
+/* The real ending keeps its place, unseen, under the letters drawn by headline.mjs. */
+.swap > span { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .swap {
+    display: inline-block; position: relative; width: var(--width); white-space: pre; text-align: left;
+    color: transparent; text-decoration: inherit; transition: width .75s cubic-bezier(.5,0,.15,1);
+  }
+  .swap > span { display: block; position: absolute; left: 0; top: 0; color: #171615; pointer-events: none; user-select: none; }
+  .swap i { display: inline-block; font-style: normal; }
+  .swap i::before { content: attr(data-letter); }
+  .leaving i { animation: dissolve .42s cubic-bezier(.5,0,.9,.5) calc(var(--n) * 20ms) both; }
+  .arriving i { animation: condense .85s cubic-bezier(.16,.8,.24,1) calc(.42s + var(--n) * 38ms) both; }
+  .leaving i:not([style]) { visibility: hidden; }
+  .arriving i:not([style]) { animation: none; }
+}
+@keyframes dissolve { to { opacity: 0; filter: blur(.16em); transform: translate(.08em, -.3em) scale(1.08); } }
+@keyframes condense { from { opacity: 0; filter: blur(.22em); transform: translate(-.06em, .32em) scale(.94); } }
 section { position: relative; }
 .halo {
   display: flex; isolation: isolate; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
@@ -94,6 +113,8 @@ section { position: relative; }
   transition: filter .6s ease, translate .85s cubic-bezier(.18,.65,.25,1);
 }
 .mist.running .veil { translate: calc(2.2 * var(--drift-x, 0px)) calc(2 * var(--drift-y, 0px)); }
+/* Drawn by stir.mjs over both layers, below the grain, while the pointer moves the air. */
+.mist.running canvas.stir { inset: 0; width: 100%; height: 100%; translate: none; transition: none; }
 @keyframes haze {
   0% { transform: translate3d(-1.5%, -.9%, 0) scale(1.012); }
   52% { transform: translate3d(1.85%, .85%, 0) scale(1.055); }
