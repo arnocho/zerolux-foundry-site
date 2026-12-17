@@ -10,6 +10,8 @@ La maquette de référence est dans `design/`. Seul le contenu de `web/` est des
 
 Le dernier mot du titre se dissout puis laisse la place à un autre ; la phrase d’origine reste dans la page pour les lecteurs d’écran, la copie et l’impression. La brume de l’accueil suit légèrement la souris, qui la brasse aussi comme un fluide (WebGL, sans calcul une fois l’air retombé ; sans WebGL, seul le léger suivi reste). Le bas de page reprend ses deux couches à la première apparition, sans recalculer la texture. Le bouton de la démo fait défiler la page jusqu’à sa section. Si le navigateur demande une réduction des animations, le titre et la brume restent fixes et la navigation est immédiate.
 
+Un lien partagé vers l’accueil ou la documentation affiche `web/social-preview.webp`, la même image que sur le dépôt du moteur. Les balises sont dans l’en-tête des deux pages. Leur adresse est complète, car les réseaux vont chercher l’image eux-mêmes.
+
 Depuis la racine, servir le site avec `python3 -m http.server 8000 --bind 127.0.0.1 --directory web`, puis ouvrir `http://127.0.0.1:8000`. Aucun service externe ni stockage n’est nécessaire.
 
 Vérifications hors ligne, avec Node 26, Python 3 et Chromium déjà disponibles, sans installation :
