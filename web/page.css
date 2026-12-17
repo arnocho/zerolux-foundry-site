@@ -113,6 +113,8 @@ section { position: relative; }
   transition: filter .6s ease, translate .85s cubic-bezier(.18,.65,.25,1);
 }
 .mist.running .veil { translate: calc(2.2 * var(--drift-x, 0px)) calc(2 * var(--drift-y, 0px)); }
+/* Drawn by stir.mjs over both layers, below the grain, while the pointer moves the air. */
+.mist.running canvas.stir { inset: 0; width: 100%; height: 100%; translate: none; transition: none; }
 @keyframes haze {
   0% { transform: translate3d(-1.5%, -.9%, 0) scale(1.012); }
   52% { transform: translate3d(1.85%, .85%, 0) scale(1.055); }

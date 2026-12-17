@@ -4,7 +4,7 @@ Site de présentation de [zerolux-foundry](https://github.com/arnocho/zerolux-fo
 
 La maquette de référence est dans `design/`. Seul le contenu de `web/` est destiné à être servi. Les polices Geist et Geist Mono sont distribuées avec leur [licence OFL](web/fonts/Geist-LICENSE.txt).
 
-Le dernier mot du titre se dissout puis laisse la place à un autre ; la phrase d’origine reste dans la page pour les lecteurs d’écran, la copie et l’impression. La brume de l’accueil suit légèrement la souris. Le bas de page reprend ses deux couches à la première apparition, sans recalculer la texture. Les deux boutons d’accueil font défiler la page jusqu’à leur section. Si le navigateur demande une réduction des animations, le titre et la brume restent fixes et la navigation est immédiate.
+Le dernier mot du titre se dissout puis laisse la place à un autre ; la phrase d’origine reste dans la page pour les lecteurs d’écran, la copie et l’impression. La brume de l’accueil suit légèrement la souris, qui la brasse aussi comme un fluide (WebGL, sans calcul une fois l’air retombé ; sans WebGL, seul le léger suivi reste). Le bas de page reprend ses deux couches à la première apparition, sans recalculer la texture. Les deux boutons d’accueil font défiler la page jusqu’à leur section. Si le navigateur demande une réduction des animations, le titre et la brume restent fixes et la navigation est immédiate.
 
 Depuis la racine, servir le site avec `python3 -m http.server 8000 --bind 127.0.0.1 --directory web`, puis ouvrir `http://127.0.0.1:8000`. Aucun service externe ni stockage n’est nécessaire.
 
