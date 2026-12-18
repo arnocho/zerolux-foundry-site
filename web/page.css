@@ -96,7 +96,9 @@ section { position: relative; }
   /* Resuming decorative transforms must not move the document's scroll anchor. */
   overflow-anchor: none;
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, #000000f5 62%, #000000b3 73%, #00000059 83%, #00000017 92%, transparent 100%);
-  background: radial-gradient(ellipse at 42% 33%, #fff 14%, #fff5e8 40%, #ffc798 60%, #ff7b32 100%);
+  /* mist.css gives the hero a picture of the finished mist, shown until the canvases are ready. */
+  background: var(--mist-picture, none) 0 0 / 100% 100% no-repeat,
+    radial-gradient(ellipse at 42% 33%, #fff 14%, #fff5e8 40%, #ffc798 60%, #ff7b32 100%);
 }
 .mist canvas { position: absolute; width: 109%; height: 100%; left: -4.5%; top: -3%; transform-origin: 50% 42%; translate: 0 0; }
 /* Filter opacity reveals both completed layers without overriding their animation opacity. */
