@@ -27,7 +27,8 @@ test('local destination cues and unobstructed feature outlines in offline Chromi
   };
   const tabTo = async selector => {
     // Real Tab events establish keyboard modality, even after pointer navigation.
-    for (let i = 0; i < 50; i++) {
+    // The bound only stops a search that would never end: it stays above the number of stops on the page.
+    for (let i = 0; i < 80; i++) {
       await page.key('Tab');
       if (await value(`document.activeElement === ${$(selector)}`)) return;
     }

@@ -18,5 +18,6 @@ class StaticAssets(unittest.TestCase):
                 self.assertFalse(entry.name.startswith("."))
                 if entry.is_file():
                     self.assertIn(entry.suffix, {
-                        ".html", ".css", ".mjs", ".svg", ".woff2", ".txt", ".webp"
+                        ".html", ".css", ".mjs", ".svg", ".woff2", ".txt", ".webp",
+                        ".xml", ".json", ".ico", ".png", ".jpg",
                     })

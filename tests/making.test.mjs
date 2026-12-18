@@ -167,7 +167,8 @@ test('integrations: only GitHub is announced as available', { timeout: 60000 }, 
     ['Slack', 'En préparation'], ['Teams', 'En préparation'],
   ]);
   assert.equal(await page.evaluate(`document.querySelectorAll('.wires .live').length`), 1, 'one full line, for what exists');
-  assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.bridge a')].map(e => [e.href, e.rel])`),
+  // The ticket opens with its title and its questions filled in: tests/claims.test.mjs reads them.
+  assert.deepEqual(await page.evaluate(`[...document.querySelectorAll('.bridge a')].map(e => [e.href.split('?')[0], e.rel])`),
     [['https://github.com/arnocho/zerolux-foundry/issues/new', 'noopener noreferrer']]);
   await page.evaluate(`document.querySelector('#integrations').scrollIntoView()`);
   await page.wait(`[...document.querySelectorAll('.tool img')].every(e => e.complete && e.naturalWidth > 0)`);

@@ -35,10 +35,9 @@
 .mini-actions b + b { background: #ffffff9c; color: inherit; }
 .mini-actions svg { width: 1.45cqw; height: 1.45cqw; }
 .mini-tools { margin-top: 6.2cqw; width: 80%; font-size: 1.28cqw; font-weight: 480; }
-.mini-logos { display: flex; justify-content: space-between; align-items: center; margin-top: 2.6cqw; font-size: 2.15cqw; font-weight: 650; letter-spacing: -.055em; line-height: 1; }
+.mini-logos { display: flex; justify-content: center; gap: 9cqw; align-items: center; margin-top: 2.6cqw; font-size: 2.15cqw; font-weight: 650; letter-spacing: -.055em; line-height: 1; }
 .mini-logos span { display: flex; align-items: center; gap: .22em; }
 .mini-logos svg { width: 1.15em; height: 1.15em; }
-.mini-logos .claude { font-family: Georgia, serif; font-weight: 500; }
 /* Both languages share one place, so the page never moves when the English ticket lands. */
 .two { display: inline-grid; justify-items: center; }
 .two > * { grid-area: 1 / 1; transition: opacity .45s ease, filter .45s ease; white-space: nowrap; }

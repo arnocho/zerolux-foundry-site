@@ -20,10 +20,9 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
   await page.viewport(1440);
   await page.load();
 
-  await t.test('both fonts, five static brands, definitive headings and local links', async () => {
+  await t.test('both fonts, three static brands, definitive headings and local links', async () => {
     assert.deepEqual(await value(`[...document.querySelectorAll('.logos span')].map(e => e.textContent)`),
-      ['GitHub', 'Codex', 'git', 'Claude Code', 'docker']);
-    assert.equal(await value(`${$('.claude path')}.getAttribute('d').split('M').length - 1`), 15);
+      ['GitHub', 'Codex', 'git']);
     assert.deepEqual(await value(`[...document.fonts].map(f => [f.family, f.status])`), [['Geist', 'loaded'], ['Mono', 'loaded']]);
     verifyDestinations = async () => {
     assert.deepEqual(await value(`['demo','fonctionnalites','integrations'].map(id => {
@@ -120,7 +119,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
     assert.equal(await open(), false);
     await showMenu();
     for (let i = 0; i < 5; i++) await page.key('Tab');
-    assert.equal(await active(), 'repo');
+    assert.equal(await active(), 'lang');
     assert.equal(await open(), false);
     await showMenu();
     await page.key('Tab');
@@ -210,7 +209,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
     assert.equal(await value(`getComputedStyle(${$('#links')}).display`), 'flex');
     assert.equal(await value('document.documentElement.scrollWidth <= innerWidth'), true);
     assert.equal(await value(`${$('header')}.getBoundingClientRect().bottom < ${$('h1')}.getBoundingClientRect().top`), true);
-    assert.equal(await value(`${$('.claude path')}.getAttribute('d').length > 100`), true);
+    assert.equal(await value(`${$('.logos .git path')}.getAttribute('d').length > 100`), true);
     assert.match(await value(`getComputedStyle(${$('.mist')}).backgroundImage`), /radial-gradient/);
   });
 
