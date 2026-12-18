@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M16 7H96V28L44 70H69L56 93H4V72L56 30H3Z' fill='%23211f24'/%3E%3Cpath d='M78 70H99L86 93H65Z' fill='%23ff570a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./page.css">
+  <link rel="stylesheet" href="./mist.css">
   <link rel="stylesheet" href="./scene.css">
   <link rel="stylesheet" href="./features.css">
   <link rel="stylesheet" href="./guides.css">
@@ -134,11 +135,14 @@
       <h2 id="rule-h">Rien ne passe sans avoir été testé et relu.</h2>
       <p>Un agent seul écrit le code puis se donne raison. Foundry confie la relecture à un autre agent.</p>
     </div>
-    <ol class="chain">
-      <li><code>07668bf</code><h3>Testé</h3><p>Foundry lance les tests de votre projet. Un projet sans tests n’est jamais approuvé.</p></li>
-      <li><code>07668bf</code><h3>Relu</h3><p>Un nouvel agent compare le commit à votre demande. Il peut le refuser.</p></li>
-      <li><code>07668bf</code><h3>Fusionné</h3><p>Le commit fusionné est celui qui a été approuvé. S’il change, les contrôles recommencent.</p></li>
-    </ol>
+    <div class="chain">
+      <code>07668bf</code>
+      <ol>
+        <li><h3>Testé</h3><p>Foundry lance les tests de votre projet. Un projet sans tests n’est jamais approuvé.</p></li>
+        <li><h3>Relu</h3><p>Un nouvel agent compare le commit à votre demande. Il peut le refuser.</p></li>
+        <li><h3>Fusionné</h3><p>Le commit fusionné est celui qui a été approuvé. S’il change, les contrôles recommencent.</p></li>
+      </ol>
+    </div>
     <p class="origin">Ce commit existe. <a href="https://github.com/arnocho/zerolux-foundry-site/pull/24" target="_blank" rel="noopener noreferrer" aria-label="Voir sa pull request (ouvre un nouvel onglet)">Voir sa pull request<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a></p>
   </div>
 </section>
