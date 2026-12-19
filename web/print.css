@@ -82,7 +82,7 @@
     width: auto;
   }
   .rule-panel, .chain, .chain li, .tickets { margin: 0 !important; padding: 0 !important; border: 0; }
-  .rule-head p, .chain p, .ledger-head p, .bridge-head p, .making-foot p, .origin, .intro .facts { font: inherit; letter-spacing: normal; max-width: none; margin: 0 0 2mm !important; }
+  .rule-head p, .chain p, .ledger-head p, .bridge-head p, .making-foot p, .origin { font: inherit; letter-spacing: normal; max-width: none; margin: 0 0 2mm !important; }
   .chain h3 { font: bold 11pt/1.4 Arial, sans-serif; letter-spacing: normal; margin: 3mm 0 1mm; }
   .window, .pace, .tickets .sr, .wires, .hub, .tool > img, .tool > svg, .ask a { display: none !important; }
   .making, .making-foot, .tickets, .tickets li, .network, .side, .tool { display: block !important; height: auto; margin: 0 !important; padding: 0 !important; border: 0; box-shadow: none; background: none; }
