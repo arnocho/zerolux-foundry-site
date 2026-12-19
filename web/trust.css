@@ -1,5 +1,4 @@
-/* What a visitor can verify: the terms under the title, the rule, then this site's own tickets. */
-.intro .facts { font-size: 14px; line-height: 1.5; margin-top: 22px; max-width: none; color: #4c4642; letter-spacing: -.012em; text-wrap: balance; }
+/* What a visitor can verify: the rule, then this site's own tickets. */
 .rule { margin-top: clamp(60px, 6cqw, 110px); padding-top: 0; }
 .rule-panel {
   background: #1f1f22; color: #fff; border-radius: 26px; padding: clamp(34px, 5.6cqw, 88px); position: relative;
@@ -55,7 +54,6 @@
   .rule h2, .ledger h2, .bridge h2 { font-size: clamp(31px, 7cqw, 46px); }
   .rule-panel { border-radius: 20px; padding: 34px 24px 32px; }
   .chain { border-radius: 18px; }
-  .intro .facts { font-size: 13px; max-width: 300px; margin-top: 18px; }
 }
 @media (forced-colors: active) {
   .rule-panel { border: 1px solid CanvasText; }
