@@ -51,11 +51,15 @@ function snapshot() {
     words,
     labels: [...document.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')),
     title: document.title, description: document.querySelector('meta[name=description]').content,
-    links: [...document.querySelectorAll('a, use')].map(e => e.getAttribute('href')),
+    // Both languages lead to the same places: an address is read from the root of its own language,
+    // without the words a link fills in, and the link to the other language is set apart.
+    links: [...document.querySelectorAll('a:not(.lang), use')].map(e => e.getAttribute('href')).map(href => /^(#|https?:)/.test(href)
+      ? href.split('?')[0] : new URL(href, location.href).pathname.replace(/\/en\//, '/')),
     brands: [...document.querySelectorAll('.brand, .logos span')].map(e => e.innerText),
   };
 }
-const common = new Set(['zerolux-foundry', 'Foundry', 'GitHub', 'Codex', 'git', 'Claude Code', 'docker',
+// A language is named on both pages: as the other one to read, and as the chosen one in the example of settings.
+const common = new Set(['zerolux-foundry', 'Foundry', 'GitHub', 'Codex', 'git', 'Documentation', 'English', 'Français',
   'Console', 'Menu', 'Tests', 'Interface', 'Docs', 'Code', 'Plan', '#42', '01', '02', '03', '0',
   '07668bf', 'zerolux-foundry.com', '14 min', '42 min', '3 h 48', '35 min', 'Jira', 'Linear', 'Slack', 'Teams']);
 function translated(french, english) {

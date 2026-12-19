@@ -45,7 +45,7 @@ test('docs: every guide is reachable, readable and usable offline', async t => {
     assert.deepEqual(await value(`[...document.querySelectorAll('a')].filter(a => {
       const href = a.getAttribute('href');
       if (href.startsWith('#')) return !document.getElementById(href.slice(1));
-      if (href.startsWith('./')) return href !== './';
+      if (href.startsWith('./')) return !['./', './en/docs.html'].includes(href);
       return !(href === '${repository}' || href.startsWith('${repository}/blob/main/')) || a.target !== '_blank'
         || !['noopener', 'noreferrer'].every(token => a.relList.contains(token))
         || !/ouvre un nouvel onglet/.test(a.textContent + a.getAttribute('aria-label'));

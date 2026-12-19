@@ -7,7 +7,9 @@ import { mkdtemp } from 'node:fs/promises';
 import { resolve as absolute } from 'node:path';
 
 // CDP pipes and intercepted resources keep the browser entirely offline.
-export async function browser() {
+// `policy` also sends the content policy of the host. It is asked for by the checks that use the
+// pages as a reader does: many others build their control cases by adding styles, which it refuses.
+export async function browser({ policy = false } = {}) {
   // Keep the original resource paths, but give each browser its own disposable root.
   const absolute = (...parts) => parts[0] === '.verification-'
     ? temporaryPath(tmpdir(), '.verification-') : temporaryPath(...parts);
@@ -73,6 +75,10 @@ export async function browser() {
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const command = (method, params) => send(method, params, sessionId);
   const external = [], errors = [], resources = [];
+  // The pages are tested under the headers the host sends with them, read from its own file in web/.
+  const rules = JSON.parse(await readFile(resolve('web', 'vercel.json'), 'utf8')).headers
+    .map(rule => ({ match: new RegExp(`^${rule.source}$`), headers: rule.headers }));
+  const headers = path => rules.filter(rule => rule.match.test(path)).flatMap(rule => rule.headers);
   listeners.set('Runtime.exceptionThrown', [event => errors.push(event.exceptionDetails)]);
   listeners.set('Fetch.requestPaused', [async ({ requestId, request }) => {
     const url = new URL(request.url);
@@ -84,7 +90,8 @@ export async function browser() {
     let path = url.pathname.replace(/^\/nested\//, '/');
     if (path.endsWith('/')) path += 'index.html';
     const file = resolve('web', '.' + path);
-    const types = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+    const types = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.webp': 'image/webp',
+      '.ico': 'image/x-icon', '.png': 'image/png', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain' };
     // A navigation or the end of a test may drop an image still on its way: no one is left to read that answer.
     const answer = response => command('Fetch.fulfillRequest', { requestId, ...response }).catch(error => {
       if (!/Invalid InterceptionId|Session with given id not found|Browser exited/.test(error.message)) throw error;
@@ -99,7 +106,8 @@ export async function browser() {
     }
     resources.push(url.pathname);
     await answer({ responseCode: 200,
-      responseHeaders: [{ name: 'Content-Type', value: types[extname(file)] ?? 'application/octet-stream' }],
+      responseHeaders: [{ name: 'Content-Type', value: types[extname(file)] ?? 'application/octet-stream' },
+        ...headers(path).filter(({ key }) => policy || key !== 'Content-Security-Policy').map(({ key, value }) => ({ name: key, value }))],
       body: data.toString('base64') });
   }]);
   await command('Page.enable');
@@ -113,7 +121,8 @@ export async function browser() {
   }
   async function wait(expression) {
     for (let i = 0; i < 100; i++) {
-      if (await evaluate(expression)) return;
+      // A page that sends its reader to the other language drops its context on the way.
+      if (await evaluate(expression).catch(error => { if (!/context|navigat/i.test(error.message)) throw error; })) return;
       await new Promise(resolve => setTimeout(resolve, 20));
     }
     throw new Error(`Timed out: ${expression}; ${JSON.stringify(await evaluate('({scrollY, innerHeight, hero: document.querySelector(".hero").getBoundingClientRect().toJSON()})'))}`);
@@ -136,7 +145,7 @@ export async function browser() {
       script = setup ? (await command('Page.addScriptToEvaluateOnNewDocument', { source: setup })).identifier : null;
       await command('Emulation.setScriptExecutionDisabled', { value: !js });
       await command('Page.navigate', { url: `http://foundry.test${prefix}?case=${++sequence}` });
-      await wait('document.readyState === "complete" && !!document.querySelector(".hero")');
+      await wait('document.readyState === "complete" && !!document.querySelector(".hero") && document.documentElement.style.visibility !== "hidden"');
       if (js) await wait('document.querySelector(".mist").matches(".painted, .fallback")');
       await evaluate('document.fonts.ready.then(() => true)');
     },

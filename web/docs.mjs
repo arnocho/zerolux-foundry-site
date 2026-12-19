@@ -7,6 +7,7 @@ const search = document.querySelector('.search'), input = search.querySelector('
 const results = search.querySelector('.results'), hits = results.querySelector('ul'), status = results.querySelector('p');
 const narrow = matchMedia('(max-width: 860px)');
 const title = article => article.querySelector('h1').textContent;
+const text = globalThis.foundryLanguage?.text ?? (value => value);
 const make = (tag, props = {}, ...children) => {
   const element = Object.assign(document.createElement(tag), props);
   element.append(...children);
@@ -45,7 +46,7 @@ function show(focus, position) {
       if (link.hash === '#' + article.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    document.title = `${title(article)} • Docs Foundry`;
+    document.title = `${title(article)} • ${text('Docs Foundry')}`;
     const headings = [...article.querySelectorAll('h2[id]')];
     outline.replaceChildren(...headings.map(h => make('li', {}, make('a', { href: '#' + h.id, textContent: h.textContent }))));
     toc.hidden = headings.length < 2;
@@ -101,7 +102,7 @@ function copier(button, read, label) {
     let done = true;
     try { await navigator.clipboard.writeText(read()); } catch { done = false; }
     button.querySelector('use').setAttribute('href', done ? '#tick' : '#copy');
-    say.textContent = done ? 'Copié' : 'Copie impossible';
+    say.textContent = text(done ? 'Copié' : 'Copie impossible');
     timer = setTimeout(() => { button.querySelector('use').setAttribute('href', '#copy'); say.textContent = idle; }, 1800);
   });
 }
@@ -111,13 +112,13 @@ articles.forEach((article, i) => {
   for (const section of article.querySelectorAll('h2[id]')) section.tabIndex = -1;
   if (navigator.clipboard) {
     for (const block of article.querySelectorAll('pre')) {
-      const label = make('span', { className: 'sr', textContent: 'Copier' });
+      const label = make('span', { className: 'sr', textContent: text('Copier') });
       label.setAttribute('aria-live', 'polite');
-      const button = make('button', { type: 'button', title: 'Copier' }, glyph('copy'), label);
+      const button = make('button', { type: 'button', title: text('Copier') }, glyph('copy'), label);
       copier(button, () => block.querySelector('code').textContent, label);
       block.append(button);
     }
-    const label = make('span', { textContent: 'Copier la page' });
+    const label = make('span', { textContent: text('Copier la page') });
     label.setAttribute('aria-live', 'polite');
     const button = make('button', { type: 'button', className: 'page-copy' }, glyph('copy'), label);
     const row = make('div', { className: 'title' });
@@ -126,9 +127,9 @@ articles.forEach((article, i) => {
     copier(button, () => markdown(article) + '\n', label);
   }
   const turn = make('nav', { className: 'turn' });
-  turn.setAttribute('aria-label', 'Guide précédent et suivant');
+  turn.setAttribute('aria-label', text('Guide précédent et suivant'));
   for (const [other, word, name] of [[articles[i - 1], 'Précédent', 'previous'], [articles[i + 1], 'Suivant', 'next']]) {
-    if (other) turn.append(make('a', { href: '#' + other.id, className: name }, make('small', { textContent: word }), title(other)));
+    if (other) turn.append(make('a', { href: '#' + other.id, className: name }, make('small', { textContent: text(word) }), title(other)));
   }
   article.append(turn);
 });
@@ -153,7 +154,7 @@ function find() {
     .filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 8) : [];
   hits.replaceChildren(...found.map(({ entry }) => make('li', {}, make('a', { href: '#' + entry.hash },
     entry.title, make('small', { textContent: entry.under })))));
-  status.textContent = !words.length ? '' : !found.length ? 'Aucun résultat' : found.length === 1 ? '1 résultat' : `${found.length} résultats`;
+  status.textContent = !words.length ? '' : !found.length ? text('Aucun résultat') : found.length === 1 ? text('1 résultat') : `${found.length} ${text('résultats')}`;
 }
 input.addEventListener('input', find);
 input.addEventListener('focus', find);

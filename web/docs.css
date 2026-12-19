@@ -4,6 +4,8 @@
 .docs header { position: sticky; min-height: var(--top); padding: 0 max(24px, calc(50cqw - 720px)); gap: 24px; background: #fff; border-bottom: 1px solid var(--hair); }
 .docs .brand { font-size: 19px; }
 .docs .repo { margin-left: 0; }
+.docs .lang { margin-left: 0; }
+.docs .lang + .repo { margin-left: -10px; }
 .docs .menu { order: 0; }
 .search { position: relative; width: min(100%, 440px); margin-inline: auto; }
 .search > .icon { position: absolute; left: 14px; top: 13px; width: 17px; height: 17px; color: var(--mute); pointer-events: none; }
@@ -107,6 +109,8 @@ td { padding-right: 0; }
   .docs { --top: 122px; }
   .docs header { flex-wrap: wrap; padding: 12px 24px; gap: 10px 12px; }
   .docs .brand { margin-right: auto; }
+  .docs .lang { order: 1; }
+  .docs .lang + .repo { margin-left: 0; }
   .docs .repo { order: 1; }
   .docs .menu { order: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; }
   .docs .menu[hidden] { display: none; }
@@ -151,3 +155,5 @@ td { padding-right: 0; }
   article h1, article h2 { break-after: avoid; }
   pre, dl > div, tr, .card { break-inside: avoid; }
 }
+/* The guides have no footer: the language link stays in the header at every width. */
+@media (max-width: 335px) { .docs header .lang { display: block; } .docs .brand { font-size: 16px; } }

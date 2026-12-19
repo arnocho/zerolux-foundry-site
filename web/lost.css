@@ -1,0 +1,10 @@
+/* The page shown for an address that does not exist. It is served from any depth, so its
+   own addresses start at the root of the site. */
+.lost main { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 40px 24px; text-align: center; }
+.lost .brand { margin-bottom: 34px; }
+.lost h1 { font-size: clamp(34px, 6cqw, 64px); line-height: 1.05; letter-spacing: -.045em; font-weight: 600; }
+.lost p { font-size: 17px; color: #5d5955; }
+.lost .actions { flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.lost .button { min-height: 46px; padding: 12px 20px; font-size: 14px; font-weight: 510; }
+.lost .pale { background: #f1eeeb; color: inherit; }
+.lost .pale:hover { background: #e6e1dc; }

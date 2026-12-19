@@ -1,17 +1,11 @@
-// Classic, parser-blocking script: choose the language before the body can paint.
+// Classic, parser-blocking script: settle the language before the body can paint.
+// Each language has its own address. web/en/ is written by scripts/english.mjs from the
+// French pages and from the words below, which the scripts also use for what they insert.
 (() => {
-  let english = false;
-  try {
-    const languages = navigator.languages;
-    const preference = Array.isArray(languages) && languages.length ? languages[0] : navigator.language;
-    if (typeof preference === 'string') {
-      const canonical = Intl.getCanonicalLocales(preference)[0];
-      english = /^en(?:-|$)/.test(canonical);
-    }
-  } catch { /* An unreadable preference retains the static French page. */ }
+  const root = document.documentElement, english = root.lang === 'en';
   const translations = new Map([
     ['zerolux-foundry — Vous écrivez le ticket. Foundry livre le code.', 'zerolux-foundry — You write the issue. Foundry delivers the code.'],
-    ['Confiez vos tickets GitHub à des agents IA qui développent en parallèle, testent et relisent le code. Foundry orchestre la fusion selon vos règles.', 'Give your GitHub issues to AI agents that develop in parallel, test and review the code. Foundry coordinates merges according to your rules.'],
+    ['Confiez vos tickets GitHub à des agents IA qui développent en parallèle, testent et relisent le code. Vous décidez de ce qui est publié.', 'Give your GitHub issues to AI agents that develop in parallel, test and review the code. You decide what gets published.'],
     ['Aller au contenu', 'Skip to content'],
     ['Navigation principale', 'Main navigation'],
     ['Démo', 'Demo'],
@@ -25,7 +19,7 @@
     ['le mode sombre.', 'the feature.'],
     ['le filtre.', 'the filter.'],
     ['Vos agents IA codent, testent et se relisent.', 'Your AI agents code, test and review each other’s work.'],
-    ['Foundry fusionne sur GitHub selon vos règles.', 'Foundry merges on GitHub according to your rules.'],
+    ['Vous décidez de ce qui est publié sur GitHub.', 'You decide what gets published on GitHub.'],
     ['Voir la démo', 'Watch the demo'],
     ['Avec les outils que vous utilisez déjà', 'With the tools you already use'],
     ['Du ticket à l’écran.', 'From issue to screen.'],
@@ -104,7 +98,7 @@
     ['Suspendre l’inscription', 'Pause sign-up'],
     ['Lancez votre premier ticket.', 'Run your first issue.'],
     ['Des guides courts pour installer Foundry, suivre un ticket et garder le contrôle jusqu’à la fusion.', 'Short guides to install Foundry, follow an issue and stay in control through to the merge.'],
-    ['Ouvrir la documentation', 'Open the docs (in French)'],
+    ['Ouvrir la documentation', 'Open the docs'],
     ['Démarrer', 'Get started'],
     ['Vue d’ensemble', 'Overview'],
     ['Démarrage rapide', 'Quick start'],
@@ -144,7 +138,7 @@
     ['Vos échanges', 'Your conversations'],
     ['Disponible', 'Available'],
     ['En préparation', 'In progress'],
-    ['Foundry lit vos issues et ouvre les pull requests.', 'Foundry reads your issues and opens the pull requests.'],
+    ['Foundry lit vos issues et prépare le commit à publier.', 'Foundry reads your issues and prepares the commit to publish.'],
     ['Vos tickets Jira entreront dans la file.', 'Your Jira tickets will join the queue.'],
     ['Vos tickets Linear entreront dans la file.', 'Your Linear issues will join the queue.'],
     ['Foundry posera ses questions dans votre canal.', 'Foundry will ask its questions in your channel.'],
@@ -156,36 +150,52 @@
     ['Explorer Foundry sur GitHub', 'Explore Foundry on GitHub'],
     ['Explorer Foundry sur GitHub (ouvre un nouvel onglet)', 'Explore Foundry on GitHub (opens in a new tab)'],
     ['Haut de page ↑', 'Back to top ↑'],
+      ['Du ticket au commit relu.', 'From a ticket to a reviewed commit.'],
+    ['Licence MIT', 'MIT license'],
+    ['Signaler un problème', 'Report a problem'],
+    ['Docs Foundry', 'Foundry Docs'],
+    ['Rechercher', 'Search'],
+    ['Rechercher dans la documentation', 'Search the documentation'],
+    ['Sur cette page', 'On this page'],
+    ['Copier', 'Copy'],
+    ['Copier la page', 'Copy page'],
+    ['Copié', 'Copied'],
+    ['Copie impossible', 'Copy failed'],
+    ['Guide précédent et suivant', 'Previous and next guide'],
+    ['Précédent', 'Previous'],
+    ['Suivant', 'Next'],
+    ['Aucun résultat', 'No results'],
+    ['1 résultat', '1 result'],
+    ['résultats', 'results'],
   ]);
   const text = value => english ? translations.get(value) ?? value : value;
   globalThis.foundryLanguage = Object.freeze({ text });
-  if (!english) return;
+  // The link to the other language keeps the reader at the same place: same guide, same section.
+  addEventListener('click', event => {
+    const link = event.target.closest?.('a.lang');
+    if (link) link.hash = location.hash;
+  }, true);
+  if (english) return;
 
-  // Keep the static French fallback untouched. Hiding starts only once this local
-  // script has loaded; no script means no hiding. Reveal atomically after translation.
-  const root = document.documentElement;
-  const visibility = root.style.visibility;
-  root.style.visibility = 'hidden';
-  root.lang = 'en';
-  document.title = text(document.title);
-  const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = text(description.content);
-  function translate() {
-    try {
-      const walker = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (node.parentElement?.closest('script, style, [translate="no"]')) continue;
-        const original = node.data.trim(), translated = text(original);
-        if (translated !== original) node.data = node.data.replace(original, translated);
-      }
-      for (const element of document.querySelectorAll('[aria-label], img[alt], meta[name="description"]')) {
-        const attribute = element.matches('img') ? 'alt' : element.hasAttribute('aria-label') ? 'aria-label' : 'content';
-        element.setAttribute(attribute, text(element.getAttribute(attribute)));
-      }
-    } finally {
-      root.style.visibility = visibility;
-    }
-  }
-  document.addEventListener('DOMContentLoaded', translate, { once: true });
+  // A French address opened by an English reader moves to its English twin, on arrival only:
+  // a reader coming from another page has chosen, by a link or by the FR switch. The console
+  // trial has one way back for both languages, so coming from it still counts as arriving.
+  try {
+    const twin = root.dataset.english;
+    // Robots that read pages keep the address they asked for, and so does a page opened from a disk.
+    if (!twin || !/^https?:$/.test(location.protocol)) return;
+    if (/bot\b|crawl|spider|slurp|lighthouse|inspectiontool|facebookexternalhit/i.test(navigator.userAgent)) return;
+    const from = document.referrer ? new URL(document.referrer) : null;
+    if (from?.origin === location.origin && !from.href.startsWith(new URL('console/', location.href).href)) return;
+    const languages = navigator.languages;
+    const preference = Array.isArray(languages) && languages.length ? languages[0] : navigator.language;
+    if (typeof preference !== 'string' || !/^en(?:-|$)/.test(Intl.getCanonicalLocales(preference)[0])) return;
+    const address = new URL(twin, location.href);
+    address.search = location.search;
+    address.hash = location.hash;
+    // Nothing French is painted while the English page is on its way.
+    root.style.visibility = 'hidden';
+    setTimeout(() => { root.style.visibility = ''; }, 4000);
+    location.replace(address);
+  } catch { /* An unreadable preference or address keeps the French page. */ }
 })();

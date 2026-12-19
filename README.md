@@ -10,9 +10,21 @@ La maquette de référence est dans `design/`. Seul le contenu de `web/` est des
 
 Le dernier mot du titre se dissout puis laisse la place à un autre ; la phrase d’origine reste dans la page pour les lecteurs d’écran, la copie et l’impression. La brume de l’accueil suit légèrement la souris, qui la brasse aussi comme un fluide (WebGL, sans calcul une fois l’air retombé ; sans WebGL, seul le léger suivi reste). La brume est là dès le premier affichage : `web/mist.css` contient son image au repos, et les deux couches calculées apparaissent ensuite par-dessus la même image, sans changement visible. `scripts/mist-poster.mjs` redessine cette image quand la texture, les couches ou leur pose de départ changent. Le bas de page reprend ses deux couches à la première apparition, sans recalculer la texture. Le bouton de la démo fait défiler la page jusqu’à sa section. Si le navigateur demande une réduction des animations, le titre et la brume restent fixes et la navigation est immédiate.
 
-Un lien partagé vers l’accueil ou la documentation affiche `web/social-preview.webp`, la même image que sur le dépôt du moteur. Les balises sont dans l’en-tête des deux pages. Leur adresse est complète, car les réseaux vont chercher l’image eux-mêmes.
+Un lien partagé vers l’accueil ou la documentation affiche `web/social-preview.jpg`, la même image que sur le dépôt du moteur, en JPEG parce que tous les réseaux le lisent. Les balises sont dans l’en-tête de chaque page. Leur adresse est complète, car les réseaux vont chercher l’image eux-mêmes.
 
-Depuis la racine, servir le site avec `python3 -m http.server 8000 --bind 127.0.0.1 --directory web`, puis ouvrir `http://127.0.0.1:8000`. Aucun service externe ni stockage n’est nécessaire.
+## Deux langues
+
+Chaque page existe en français et en anglais, à deux adresses : `/` et `/en/`, `/docs.html` et `/en/docs.html`. Les pages françaises sont la source. `node scripts/english.mjs` écrit `web/en/` à partir d’elles : même balisage, textes anglais, adresses un dossier plus bas. Les mots communs viennent de `web/language.mjs`, ceux de la documentation de `scripts/english-words.mjs`. Un texte français sans anglais arrête le script ; `--missing` liste ce qui manque. Après toute modification d’une page française, relancer le script et livrer `web/en/` avec.
+
+Un lien dans l’en-tête et dans le pied de page passe d’une langue à l’autre. À l’arrivée sur une page française, un navigateur réglé en anglais est envoyé une fois vers la page anglaise. Un lecteur qui vient d’une autre page du site garde la langue qu’il a choisie. Rien n’est enregistré dans le navigateur. Chaque page nomme sa jumelle (`hreflang`), et `web/sitemap.xml` liste les quatre adresses.
+
+## Autour des pages
+
+`web/vercel.json` porte les en-têtes de réponse : une politique de contenu qui n’autorise que les fichiers du site, et les protections habituelles. La console garde la politique écrite dans sa propre page. `web/404.html` répond aux adresses inconnues. `web/robots.txt` et `web/sitemap.xml` s’adressent aux moteurs de recherche. `node scripts/icons.mjs` redessine `web/favicon.ico` et `web/apple-touch-icon.png` à partir du Z de l’en-tête.
+
+## Servir et vérifier
+
+Depuis la racine, servir le site avec `node scripts/serve.mjs`, puis ouvrir `http://127.0.0.1:8000`. Ce serveur envoie les mêmes en-têtes que l’hébergeur et la même page pour une adresse inconnue. Aucun service externe ni stockage n’est nécessaire.
 
 Vérifications hors ligne, avec Node 26, Python 3 et Chromium déjà disponibles, sans installation :
 
