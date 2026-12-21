@@ -23,7 +23,6 @@
     ['Vous décidez de ce qui est publié sur GitHub.', 'You decide what gets published on GitHub.'],
     ['Voir la démo', 'Watch the demo'],
     ['Avec les outils que vous utilisez déjà', 'With the tools you already use'],
-    ['Bientôt', 'Coming soon'],
     ['Du ticket à l’écran.', 'From issue to screen.'],
     ['Exemple animé. Vous demandez un mode sombre sur GitHub. Dans Foundry, un agent écrit le code. Un second agent le relit et le refuse, car l’interrupteur ne répond pas au clavier. Le premier agent corrige, les tests repassent et la relecture approuve. Une fois le code fusionné, l’interrupteur apparaît dans les réglages de l’application.', 'Animated example. You request dark mode on GitHub. In Foundry, an agent writes the code. A second agent reviews it and refuses it, because the switch does not respond to the keyboard. The first agent fixes it, the tests run again and the review approves. Once the code is merged, the switch appears in the application settings.'],
     ['Essayer la console', 'Try the console'],

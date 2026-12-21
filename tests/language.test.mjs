@@ -55,7 +55,7 @@ function snapshot() {
     // without the words a link fills in, and the link to the other language is set apart.
     links: [...document.querySelectorAll('a:not(.lang), use')].map(e => e.getAttribute('href')).map(href => /^(#|https?:)/.test(href)
       ? href.split('?')[0] : new URL(href, location.href).pathname.replace(/\/en\//, '/')),
-    brands: [...document.querySelectorAll('.brand, .logos span')].map(e => e.querySelector('svg').nextSibling.textContent.trim()),
+    brands: [...document.querySelectorAll('.brand, .logos span')].map(e => e.innerText),
   };
 }
 // A language is named on both pages: as the other one to read, and as the chosen one in the example of settings.

@@ -1,14 +1,14 @@
 // Writes web/en/ from the French pages: the same markup, English words, addresses one folder down.
 // The French pages are the source. Shared words come from web/language.mjs, the guides from
 // scripts/english-words.mjs. A French text with no English stops the run.
-// Usage: node scripts/english.mjs            sync tool labels and rewrite the English pages
+// Usage: node scripts/english.mjs            rewrite the English pages
 //        node scripts/english.mjs --check    fail when they are out of date
 //        node scripts/english.mjs --missing  list the texts that still need English
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { guides, planned, same } from './english-words.mjs';
+import { guides, same } from './english-words.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = 'https://zerolux-foundry.com/';
@@ -100,18 +100,10 @@ export function english(html, words) {
   return { html: out, missing: [...new Set(missing)], code: [...new Set(code)] };
 }
 
-// The availability label is static, including when JavaScript is disabled.
-export function toolLabels(html, upcoming = planned) {
-  return html.replace(/<div class="logos">[\s\S]*?<\/div>/, strip =>
-    strip.replace(/<\/svg>([^<]+)(?:<small> Bientôt<\/small>)?<\/span>/g,
-      (_, name) => `</svg>${name}${upcoming.has(name) ? '<small> Bientôt</small>' : ''}</span>`));
-}
-
 export async function build() {
   const words = await shared(), built = {}, missing = [], code = [];
   for (const page of pages) {
-    const source = await readFile(resolve(root, 'web', page), 'utf8');
-    const result = english(page === 'index.html' ? toolLabels(source) : source, words);
+    const result = english(await readFile(resolve(root, 'web', page), 'utf8'), words);
     built[page] = result.html;
     missing.push(...result.missing);
     code.push(...result.code);
@@ -121,20 +113,17 @@ export async function build() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { built, missing, code } = await build();
-  const home = resolve(root, 'web/index.html'), french = await readFile(home, 'utf8');
   if (process.argv.includes('--missing')) {
     console.log(JSON.stringify({ missing, code }, null, 1));
   } else if (missing.length) {
     console.error(`No English for:\n${missing.map(text => `  ${JSON.stringify(text)}`).join('\n')}`);
     process.exitCode = 1;
   } else if (process.argv.includes('--check')) {
-    if (french !== toolLabels(french)) { console.error('Tool labels are out of date: run node scripts/english.mjs'); process.exitCode = 1; }
     for (const page of pages) {
       const current = await readFile(resolve(root, 'web/en', page), 'utf8').catch(() => '');
       if (current !== built[page]) { console.error(`web/en/${page} is out of date: run node scripts/english.mjs`); process.exitCode = 1; }
     }
   } else {
-    if (french !== toolLabels(french)) await writeFile(home, toolLabels(french));
     await mkdir(resolve(root, 'web/en'), { recursive: true });
     for (const page of pages) await writeFile(resolve(root, 'web/en', page), built[page]);
     console.log(`web/en: ${pages.join(', ')}`);
