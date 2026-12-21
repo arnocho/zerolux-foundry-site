@@ -230,7 +230,7 @@ scripts/local hold lift ID_SUSPENSION</code></pre>
 <h1 id="regler-h" tabindex="-1">Régler les modèles</h1>
 <p class="lead">Deux fichiers du dossier <code>config</code> suffisent. Redémarrez le service après une modification.</p>
 <h2 id="regler-modeles">Modèles et effort</h2>
-<p><code>config/run-config.yaml</code> associe chaque rôle à un modèle et à un niveau d’effort. Choisissez un modèle disponible sur votre compte Codex.</p>
+<p><code>config/run-config.yaml</code> associe chaque rôle à un modèle et à un niveau d’effort. L’exemple utilise Codex. Pour Claude Code, choisissez un modèle Claude et indiquez <code>provider: claude</code>.</p>
 <pre><code>aliases:
   '@planner': { provider: codex, model: gpt-6-astra, effort: high }
   '@builder': { provider: codex, model: gpt-6-astra, effort: high }

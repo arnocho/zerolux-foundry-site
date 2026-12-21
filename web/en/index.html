@@ -31,7 +31,8 @@
   <link rel="stylesheet" href="../scene.css">
   <link rel="stylesheet" href="../features.css">
   <link rel="stylesheet" href="../guides.css">
-  <link rel="stylesheet" href="../making.css">
+  <link rel="stylesheet" href="../assembly.css">
+  <script src="../assembly.mjs"></script>
   <link rel="stylesheet" href="../bridge.css">
   <link rel="stylesheet" href="../trust.css">
   <link rel="stylesheet" href="../print.css" media="print">
@@ -75,14 +76,17 @@
   <div class="mist" aria-hidden="true"><canvas class="sky" id="sky"></canvas><canvas class="veil" id="veil"></canvas><div class="grain"></div></div>
   <div class="intro">
     <h1 id="titre">You write the issue.<br>Foundry delivers the code.</h1>
-    <p>Your AI agents code, test and review each other’s work.<br class="desk"> You decide what gets published on GitHub.</p>
+    <p>One AI agent writes the code. Another reviews it.<br class="desk"> You decide what gets published on GitHub.</p>
     <div class="actions"><a class="button" href="../console/">Try the console</a><a class="button pale" href="#demo">Watch the demo<svg aria-hidden="true" focusable="false" class="icon"><use href="#down"/></svg></a></div>
+    <button class="rebuild" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#again"/></svg>Replay this page’s build</button>
   </div>
   <div class="tools"><p>With the tools you already use</p>
   <div class="logos">
     <span class="gh"><svg aria-hidden="true" focusable="false"><use href="#github"/></svg>GitHub</span>
     <span class="codex"><svg id="logo-codex" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M11 27H9A8 8 0 0 1 6 12 10 10 0 0 1 25 12 8 8 0 0 1 24 27h-7"/><path d="M10 14l4.5 4L10 22m7 0h5"/></svg>Codex</span>
     <span class="git"><svg id="logo-git" aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M14 2Q16 0 18 2L30 14Q32 16 30 18L18 30Q16 32 14 30L2 18Q0 16 2 14L10 6l4 4a2.8 2.8 0 0 0 .6 3.6v6.2a2.8 2.8 0 1 0 2.5 0v-6l3.2 3.2a2.8 2.8 0 1 0 1.8-1.8l-3.5-3.5A2.8 2.8 0 0 0 15.8 9L12 4Z"/></svg>git</span>
+    <span class="claude"><svg id="logo-claude" aria-hidden="true" focusable="false" viewBox="0 0 36 36"><path fill="currentColor" d="M16.000 19.000L16.400 2.000L19.900 1.500L19.000 19.000Z M15.765 18.053L23.365 2.842L26.745 3.879L18.479 19.331Z M15.955 17.096L29.308 6.568L31.925 8.946L17.867 19.408Z M16.431 16.407L32.722 11.534L34.280 14.708L17.358 19.260Z M17.259 15.890L34.074 18.418L34.132 21.953L16.883 18.867Z M18.227 15.776L32.367 25.222L30.913 28.445L16.620 18.309Z M19.030 16.015L28.699 30.004L26.161 32.466L16.603 17.779Z M19.777 16.643L22.570 33.417L19.225 34.564L16.830 17.205Z M20.186 17.529L15.571 33.895L12.056 33.509L17.280 16.783Z M20.206 18.367L9.890 31.885L6.764 30.232L17.779 16.603Z M19.840 19.271L4.750 27.110L2.626 24.284L18.395 16.642Z M19.124 19.933L2.132 20.601L1.413 17.140L18.935 16.939Z M18.333 20.211L2.289 14.577L2.895 11.094L19.260 17.358Z M17.360 20.142L5.241 8.214L7.273 5.320L19.414 17.956Z M16.509 19.666L10.622 3.713L13.693 1.959L19.298 18.562Z"/></svg>Claude Code</span>
+    <span class="antigravity"><svg id="logo-antigravity" aria-hidden="true" focusable="false" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z" fill="#202124"/></svg>Google Antigravity<small> Coming soon</small></span>
   </div></div>
 </section>
 <section class="destination" tabindex="-1" id="demo" aria-labelledby="demo-h">
@@ -150,38 +154,6 @@
       </ol>
     </div>
     <p class="origin">This commit is real. <a href="https://github.com/arnocho/zerolux-foundry-site/pull/24" target="_blank" rel="noopener noreferrer" aria-label="See its pull request (opens in a new tab)">See its pull request<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a></p>
-  </div>
-</section>
-<section class="ledger destination" tabindex="-1" id="tickets" aria-labelledby="ledger-h">
-  <div class="ledger-head">
-    <h2 id="ledger-h">This site is delivered by Foundry.</h2>
-    <p>Watch the home page come together with four real issues. Each time runs from opening the issue to the merge.</p>
-  </div>
-  <div class="making">
-    <div class="window" role="img" aria-label="Reconstruction. The home page appears piece by piece, then each issue changes it.">
-      <div class="window-bar" aria-hidden="true"><span class="address">zerolux-foundry.com</span><time>Dec 16, 22:39</time></div>
-      <div class="mini" aria-hidden="true" translate="no">
-        <div class="part mini-mist"><div class="in"></div></div>
-        <div class="part mini-nav"><div class="in"><span class="mini-brand"><svg><use href="#z"/></svg>zerolux-foundry</span><span class="link"><span class="two"><span lang="fr">Démo</span><span lang="en">Demo</span></span></span><span class="link"><span class="two"><span lang="fr">Fonctionnalités</span><span lang="en">Features</span></span></span><span class="link">Console</span><span class="mini-repo"><svg><use href="#github"/></svg>GitHub</span></div></div>
-        <div class="part mini-title"><div class="in"><span class="two"><span lang="fr">Vous écrivez le ticket.<br>Foundry livre le code.</span><span lang="en">You write the issue.<br>Foundry delivers the code.</span></span></div></div>
-        <div class="part mini-text"><div class="in"><span class="two"><span lang="fr">Vos agents IA codent, testent et se relisent.<br>Vous décidez de ce qui est publié sur GitHub.</span><span lang="en">Your AI agents code, test and review each other’s work.<br>You decide what gets published on GitHub.</span></span></div></div>
-        <div class="part mini-actions"><div class="in"><b><span class="two"><span lang="fr">Voir la démo</span><span lang="en">Watch the demo</span></span></b><b><span class="two"><span lang="fr">Découvrir Foundry</span><span lang="en">Discover Foundry</span></span><svg aria-hidden="true" focusable="false" class="icon"><use href="#down"/></svg></b></div></div>
-        <div class="part mini-tools"><div class="in"><span class="two"><span lang="fr">Avec les outils que vous utilisez déjà</span><span lang="en">With the tools you already use</span></span><div class="mini-logos"><span><svg><use href="#github"/></svg>GitHub</span><span><svg><use href="#logo-codex"/></svg>Codex</span><span><svg><use href="#logo-git"/></svg>git</span></div></div></div>
-        <span class="mini-skip away">Aller au contenu</span>
-        <span class="mini-scroll away"></span>
-        <span class="mini-chip away">#1</span>
-      </div>
-    </div>
-    <ol class="tickets" aria-label="Delivered issues, from issue to merge">
-      <li><button type="button" class="play" id="t1" disabled><span class="delay">14 min</span> <span class="what">Create the home page and navigation</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/5" target="_blank" rel="noopener noreferrer">PR no. 5<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
-      <li><button type="button" class="play" id="t2" disabled><span class="delay">42 min</span> <span class="what">Reach the content with the keyboard</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/19" target="_blank" rel="noopener noreferrer">PR no. 19<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
-      <li><button type="button" class="play" id="t3" disabled><span class="delay">3 h 48</span> <span class="what">Hide the scrollbar</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/27" target="_blank" rel="noopener noreferrer">PR no. 27<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
-      <li><button type="button" class="play" id="t4" disabled><span class="delay">35 min</span> <span class="what">Show the site in English</span></button><a class="pr" href="https://github.com/arnocho/zerolux-foundry-site/pull/29" target="_blank" rel="noopener noreferrer">PR no. 29<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg><span class="sr">(opens in a new tab)</span></a></li>
-    </ol>
-  </div>
-  <div class="making-foot">
-    <p><a class="more" href="https://github.com/arnocho/zerolux-foundry-site/pulls?q=is%3Apr+is%3Amerged" target="_blank" rel="noopener noreferrer" aria-label="See every pull request (opens in a new tab)">See every pull request<svg aria-hidden="true" focusable="false" class="icon"><use href="#out"/></svg></a></p>
-    <button type="button" class="pace" hidden><svg aria-hidden="true" focusable="false" class="icon"><use href="#pause"/></svg><span>Pause</span></button>
   </div>
 </section>
 <section class="destination feature" tabindex="-1" id="fonctionnalites" aria-labelledby="feat-h">

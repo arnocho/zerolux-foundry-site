@@ -8,12 +8,12 @@ import { browser } from './browser-helper.mjs';
 
 const repository = 'https://github.com/arnocho/zerolux-foundry';
 const copy = ['h1', '.intro p', '#demo h2', '#demo .demoHeading p', '#rule-h', '.rule-head p', '.chain h3', '.chain p',
-  '#ledger-h', '.ledger-head p', '.tickets .what', '.tickets .delay', '#fonctionnalites h2',
+  '#fonctionnalites h2',
   '#f0', '#a0', '#f1', '#a1', '#f2', '#a2', '#integrations h2', '.bridge-head p', '.tool:not(.ask) h3', '.tool:not(.ask) p', '.state', '.outro h2', '.outro a'];
 const screenControls = ['header .brand', '.menu', '#links', 'header .repo', '.skip-link',
-  '.actions a', '#f0', '#f1', '#f2', '#hold', '.theme-switch', '.play', '.pace', '.outro a'];
+  '.actions a', '#f0', '#f1', '#f2', '#hold', '.theme-switch', '.rebuild', '.outro a'];
 const removed = ['header', '.skip-link', '.mist', 'canvas', '.actions', '.tools', '.story',
-  '.lab', '.window', '.pace', '.wires', '.hub', '.ask', '.choice-sign', 'footer'];
+  '.lab', '.rebuild', '.wires', '.hub', '.ask', '.choice-sign', 'footer'];
 const compact = text => text.replace(/\s+/gu, '');
 
 function texts(selectors) {
@@ -211,7 +211,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
       await page.key('Enter');
       await page.key('Tab');
       assert.equal(await run(() => document.activeElement.matches('.actions a')), true);
-      for (const selector of ['#f0', '#f1', '#f2', '.play', '.outro a']) {
+      for (const selector of ['#f0', '#f1', '#f2', '.rebuild', '.outro a']) {
         await run(selector => document.querySelector(selector).focus(), selector);
         assert.equal(await run(() => getComputedStyle(document.activeElement).outlineStyle), 'solid');
         const [before, without] = await page.evaluate(`(() => {
@@ -227,15 +227,16 @@ test('print is complete, sober, independent of interactions and screen layout', 
     }
   });
 
-  await t.test('every feature and ticket selection prints all copy and restores attributes, layout and focus', async () => {
+  await t.test('every feature and hold state prints all copy and restores attributes, layout and focus', async () => {
     for (const width of [320, 1440]) {
       await page.viewport(width); await page.load();
       for (const feature of ['f0', 'f1', 'f2']) {
-        for (const tab of ['t1', 't4']) {
-          await run((feature, tab) => {
-            document.getElementById(feature).click(); document.getElementById(tab).click();
-            document.getElementById('hold').click(); document.getElementById(feature).focus();
-          }, feature, tab);
+        for (const hold of [true, false]) {
+          await run((feature, hold) => {
+            document.getElementById(feature).click();
+            if (hold) document.getElementById('hold').click();
+            document.getElementById(feature).focus();
+          }, feature, hold);
           // Finish the screen-only reveal before comparing return-to-screen geometry.
           await run(() => Promise.all(document.querySelector('.choices').getAnimations({ subtree: true }).map(a => a.finished)));
           const beforeState = await run(state), beforeScreen = await run(screen, [...copy, ...screenControls]);
@@ -423,7 +424,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
     }
   });
 
-  await t.test('native printing preserves an open menu and a ticket chosen with the keyboard', async () => {
+  await t.test('native printing preserves an open menu and a feature chosen with the keyboard', async () => {
     const settle = () => run(() => new Promise(resolve =>
       requestAnimationFrame(() => requestAnimationFrame(resolve))));
     for (const width of [320, 1440]) {
@@ -440,7 +441,7 @@ test('print is complete, sober, independent of interactions and screen layout', 
         await page.key('Escape');
         assert.equal(await run(() => document.activeElement.matches('.menu')), true);
       }
-      for (const id of ['t1', 't3', 't4']) {
+      for (const id of ['f0', 'f1', 'f2']) {
         await run(id => document.getElementById(id).focus(), id);
         await page.key('Enter');
         const before = await run(state);

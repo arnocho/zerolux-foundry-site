@@ -1,5 +1,8 @@
 // English for the pages, read by scripts/english.mjs with the words of web/language.mjs.
 // A sentence cut by a command or a link is translated piece by piece, in the order of the page.
+// Remove a tool from this list when it ships, then regenerate both home pages.
+export const planned = new Set(['Google Antigravity']);
+
 // Texts that read the same in both languages: names, commands and the engine's own messages.
 export const same = new Set([
   "zerolux-foundry",
@@ -7,6 +10,8 @@ export const same = new Set([
   "Docs",
   "GitHub",
   "Codex",
+  "Claude Code",
+  "Google Antigravity",
   "git",
   "Foundry",
   "Code",
@@ -160,7 +165,7 @@ export const guides = new Map([
   ["Deux fichiers du dossier", "Two files in the"],
   ["suffisent. Redémarrez le service après une modification.", "folder are enough. Restart the service after a change."],
   ["Modèles et effort", "Models and effort"],
-  ["associe chaque rôle à un modèle et à un niveau d’effort. Choisissez un modèle disponible sur votre compte Codex.", "maps each role to a model and an effort level. Choose a model available on your Codex account."],
+  ["associe chaque rôle à un modèle et à un niveau d’effort. L’exemple utilise Codex. Pour Claude Code, choisissez un modèle Claude et indiquez", "maps each role to a model and an effort level. This example uses Codex. For Claude Code, choose a Claude model and set"],
   ["règle le moteur et la console.", "configures the engine and the console."],
   ["Nombre de tickets traités en même temps. La valeur fournie est 2.", "Number of issues handled at the same time. The value provided is 2."],
   ["Adresse de la console,", "Address of the console,"],

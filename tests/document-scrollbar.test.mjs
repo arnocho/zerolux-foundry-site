@@ -8,7 +8,7 @@ import { classicScrollbar } from './classic-scrollbar-fixture.mjs';
 
 const call = (fn, ...args) => `(${fn.toString()})(${args.map(arg => JSON.stringify(arg)).join(',')})`;
 const legacy = ':root {scrollbar-width:auto; scrollbar-gutter:stable} :root::-webkit-scrollbar {display:revert}';
-const selectors = ['#titre', '#demo-h', '#feat-h', '#bridge-h', '.actions a', '#f0', '#f1', '#f2', '#t1', '#t2', '#t3', '#t4'];
+const selectors = ['#titre', '#demo-h', '#feat-h', '#bridge-h', '.actions a', '#f0', '#f1', '#f2'];
 function rendered(selectors) {
   return selectors.flatMap(selector => [...document.querySelectorAll(selector)].map(e => {
     const s = getComputedStyle(e);

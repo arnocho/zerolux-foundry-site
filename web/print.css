@@ -21,12 +21,12 @@
   /* Remove the interactive examples as units, including their reserved space. */
   header, .skip-link, .symbols, .mist, canvas, .tools, .actions,
   .story, .lab, .choice-sign, svg, footer, .chain code, .chain::before, .chain li::before, .chain li::after,
-  button:not(.choices button, .play) { display: none !important; }
+  button:not(.choices button) { display: none !important; }
   .outro::before, .outro::after { content: none; }
 
   :is(html, body, main, main section, #demo, .intro, .copy, .demoHeading,
       .feature .choices, .feature .choices > div, .guides-head, .rule-panel, .rule-head, .chain, .chain li,
-      .ledger-head, .bridge-head, .tickets, .tickets li):not([hidden]) {
+      .bridge-head):not([hidden]) {
     display: block !important;
   }
   html, body, main, main section, #demo, .intro, .copy, .demoHeading,
@@ -48,7 +48,7 @@
   body { margin-bottom: 1000000px !important; }
   h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
   h1 { font-size: 22pt; line-height: 1.15; margin-bottom: 3mm; }
-  main h2, .feature h2, .bridge h2, .guides-head h2, .rule h2, .ledger h2, #demo .demoHeading h2 {
+  main h2, .feature h2, .bridge h2, .guides-head h2, .rule h2, #demo .demoHeading h2 {
     font-size: 14pt;
     line-height: 1.2;
     margin: 0 0 2mm !important;
@@ -81,17 +81,11 @@
     padding: 0;
     width: auto;
   }
-  .rule-panel, .chain, .chain li, .tickets { margin: 0 !important; padding: 0 !important; border: 0; }
-  .rule-head p, .chain p, .ledger-head p, .bridge-head p, .making-foot p, .origin { font: inherit; letter-spacing: normal; max-width: none; margin: 0 0 2mm !important; }
+  .rule-panel, .chain, .chain li { margin: 0 !important; padding: 0 !important; border: 0; }
+  .rule-head p, .chain p, .bridge-head p, .origin { font: inherit; letter-spacing: normal; max-width: none; margin: 0 0 2mm !important; }
   .chain h3 { font: bold 11pt/1.4 Arial, sans-serif; letter-spacing: normal; margin: 3mm 0 1mm; }
-  .window, .pace, .tickets .sr, .wires, .hub, .tool > img, .tool > svg, .ask a { display: none !important; }
-  .making, .making-foot, .tickets, .tickets li, .network, .side, .tool { display: block !important; height: auto; margin: 0 !important; padding: 0 !important; border: 0; box-shadow: none; background: none; }
-  .tickets li { border-bottom: .2mm solid #bbb; padding: 1mm 0 !important; }
-  .tickets li::before, .tickets li::after, .network::before { display: none; }
-  .tickets .play { display: inline; padding: 0; color: inherit; }
-  .making-foot { font: inherit; }
-  .tickets :is(.what, .delay, .pr) { display: inline; font: inherit; letter-spacing: normal; margin: 0; padding: 0; }
-  .tickets :is(.what, .pr)::before { content: ' · '; }
+  .wires, .hub, .tool > img, .tool > svg, .ask a { display: none !important; }
+  .network, .side, .tool { display: block !important; height: auto; margin: 0 !important; padding: 0 !important; border: 0; box-shadow: none; background: none; }
   .side-name { display: none !important; }
   .tool { break-inside: avoid; margin-bottom: 1mm !important; }
   .tool :is(h3, p), .tool .state { display: inline; position: static; font: inherit; letter-spacing: normal; color: inherit; }

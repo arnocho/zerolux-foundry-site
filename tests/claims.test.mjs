@@ -2,20 +2,31 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { planned } from '../scripts/english-words.mjs';
+import { toolLabels } from '../scripts/english.mjs';
 
 const read = file => readFile(`web/${file}`, 'utf8');
 const repository = 'https://github.com/arnocho/zerolux-foundry';
 
-test('the tools shown under the title are the ones the guides connect', async () => {
-  const guides = await read('docs.html');
-  for (const home of ['index.html', 'en/index.html']) {
+test('home tools are documented or clearly marked as planned in both languages', async () => {
+  for (const prefix of ['', 'en/']) {
+    const home = prefix+'index.html', guides = await read(prefix+'docs.html');
     const html = await read(home), strip = html.slice(html.indexOf('<div class="logos">'), html.indexOf('</div>', html.indexOf('<div class="logos">')));
-    const tools = [...strip.matchAll(/<\/svg>([^<]+)<\/span>/g)].map(([, name]) => name);
-    assert.deepEqual(tools, ['GitHub', 'Codex', 'git'], home);
-    for (const tool of tools) assert.ok(guides.includes(tool), tool);
-    // The guides cover neither of these: the home page does not announce them.
-    assert.doesNotMatch(html, /claude|docker/i, home);
+    const tools = [...strip.matchAll(/<\/svg>([^<]+)(?:<small> ([^<]+)<\/small>)?<\/span>/g)];
+    assert.deepEqual(tools.map(([, name]) => name), ['GitHub', 'Codex', 'git', 'Claude Code', 'Google Antigravity'], home);
+    for (const [, name, label] of tools) {
+      if (planned.has(name)) assert.equal(label, prefix ? 'Coming soon' : 'Bientôt');
+      else { assert.equal(label, undefined); assert.ok(guides.includes(name), name); }
+    }
+    assert.doesNotMatch(html, /docker/i, home);
   }
+});
+
+test('releasing a tool removes only its badge and leaves the brand intact', async () => {
+  const home = await read('index.html');
+  const published = toolLabels(home, new Set());
+  assert.ok(published.includes('</svg>Google Antigravity</span>'));
+  assert.equal(toolLabels(published), home);
 });
 
 test('home page and guides agree on who publishes: Foundry prepares the commit, the reader decides', async () => {

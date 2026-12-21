@@ -70,9 +70,21 @@ export function headline() {
     return true;
   }
   // An empty animation is the clock: it pauses with the page and needs no timer.
-  const clock = heading.animate(null, 2900);
+  // Give the original ending a moment on its own after the cursors leave.
+  const entranceDelay = 1900;
+  const assembling = document.documentElement.matches('.priming,.constructing');
+  const clock = heading.animate(null, { duration:2900, delay:assembling ? entranceDelay : 0 });
   clock.pause();
-  clock.onfinish = () => { if (swap()) clock.play(); };
+  // A replay always starts with the original sentence, even midway through a dissolve.
+  document.querySelector('.rebuild')?.addEventListener('click', () => {
+    clock.effect.updateTiming({ delay:entranceDelay });
+    clock.currentTime = 0;
+    if (tail) { tail.replaceWith(words[0]); tail = null; index = 0; }
+  }, { capture: true });
+  clock.onfinish = () => {
+    clock.effect.updateTiming({ delay:0 });
+    if (swap()) clock.play();
+  };
   return active => {
     if (active && clock.playState === 'paused') clock.play();
     if (!active && clock.playState === 'running') clock.pause();

@@ -4,7 +4,7 @@
   background: #1f1f22; color: #fff; border-radius: 26px; padding: clamp(34px, 5.6cqw, 88px); position: relative;
   display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); grid-template-rows: auto 1fr; column-gap: 8%;
 }
-.rule h2, .ledger h2, .bridge h2 { font-weight: 490; line-height: 1.07; letter-spacing: -.052em; }
+.rule h2, .bridge h2 { font-weight: 490; line-height: 1.07; letter-spacing: -.052em; }
 .rule-head { grid-area: 1 / 1; }
 .rule-head p { margin-top: clamp(20px, 2.2cqw, 32px); max-width: 31ch; color: #c8c6ca; font-size: clamp(16px, 1.32cqw, 20px); line-height: 1.55; text-wrap: pretty; }
 /* One commit, shown once: an orange thread leaves it and ties the three gates it went through. */
@@ -49,9 +49,8 @@
   .origin { margin-top: 26px; }
 }
 @media (max-width: 760px) {
-  .rule, .ledger { max-width: 520px; }
-  .ledger { margin-top: 90px; }
-  .rule h2, .ledger h2, .bridge h2 { font-size: clamp(31px, 7cqw, 46px); }
+  .rule { max-width: 520px; }
+  .rule h2, .bridge h2 { font-size: clamp(31px, 7cqw, 46px); }
   .rule-panel { border-radius: 20px; padding: 34px 24px 32px; }
   .chain { border-radius: 18px; }
 }

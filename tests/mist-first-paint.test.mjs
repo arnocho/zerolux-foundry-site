@@ -8,6 +8,8 @@ const call = (fn, ...args) => `(${fn})(${args.map(arg => JSON.stringify(arg)).jo
 const bare = 'header, .hero > :not(.mist) { visibility: hidden !important; } .mist .grain { display: none !important; }';
 const gradientOnly = '.hero .mist { --mist-picture: none !important; } .hero .mist canvas { display: none !important; }';
 function prepare(css) {
+  // Measure the poster and its canvases independently of the hero's entrance.
+  window.dispatchEvent(new Event('resize'));
   document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
   const mist = document.querySelector('.hero .mist');
   // Back to the pose each layer holds at the moment it appears.

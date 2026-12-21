@@ -11,7 +11,7 @@ const box = (left = 0, top = 0) => ({ top, bottom: top + 620, left, right: left 
 const visible = box();
 
 function early(f) {
-  assert.deepEqual(f.controls, ['demo', 'features', 'making']);
+  assert.deepEqual(f.controls, ['demo', 'features']);
   assert.equal(f.draws, 0, 'No pixel or seed computation before the first paint opportunity');
   assert.equal(f.classes.has('painted'), false);
   f.button.dispatchEvent(new Event('click'));

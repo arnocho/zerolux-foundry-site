@@ -15,8 +15,8 @@ const expected = {
     '#f0': 'Avancez en parallèle', '#f1': 'Fixez les règles de fusion', '#f2': 'Suspendez un seul ticket',
     '.actions a': 'Essayer la console', '.actions .pale': 'Voir la démo',
     '.outro a': 'Explorer Foundry sur GitHub', 'footer a:last-child': 'Haut de page ↑',
-    '#rule-h': 'Rien ne passe sans avoir été testé et relu.', '#ledger-h': 'Ce site est livré par Foundry.',
-    '#t1 .what': 'Créer l’accueil et la navigation', '.ready .state': 'Disponible', '.tool:not(.ready) .state': 'En préparation', '#docs-h': 'Lancez votre premier ticket.', '.check b': 'Contrôle',
+    '#rule-h': 'Rien ne passe sans avoir été testé et relu.',
+    '.ready .state': 'Disponible', '.tool:not(.ready) .state': 'En préparation', '#docs-h': 'Lancez votre premier ticket.', '.check b': 'Contrôle',
   },
   en: {
     '#titre': 'You write the issue. Foundry delivers the code.',
@@ -25,8 +25,8 @@ const expected = {
     '#f0': 'Work in parallel', '#f1': 'Set the merge rules', '#f2': 'Pause a single issue',
     '.actions a': 'Try the console', '.actions .pale': 'Watch the demo',
     '.outro a': 'Explore Foundry on GitHub', 'footer a:last-child': 'Back to top ↑',
-    '#rule-h': 'Nothing gets through untested or unreviewed.', '#ledger-h': 'This site is delivered by Foundry.',
-    '#t1 .what': 'Create the home page and navigation', '.ready .state': 'Available', '.tool:not(.ready) .state': 'In progress', '#docs-h': 'Run your first issue.', '.check b': 'Checks',
+    '#rule-h': 'Nothing gets through untested or unreviewed.',
+    '.ready .state': 'Available', '.tool:not(.ready) .state': 'In progress', '#docs-h': 'Run your first issue.', '.check b': 'Checks',
   },
 };
 async function headings(page, locale) {
@@ -55,13 +55,13 @@ function snapshot() {
     // without the words a link fills in, and the link to the other language is set apart.
     links: [...document.querySelectorAll('a:not(.lang), use')].map(e => e.getAttribute('href')).map(href => /^(#|https?:)/.test(href)
       ? href.split('?')[0] : new URL(href, location.href).pathname.replace(/\/en\//, '/')),
-    brands: [...document.querySelectorAll('.brand, .logos span')].map(e => e.innerText),
+    brands: [...document.querySelectorAll('.brand, .logos span')].map(e => e.querySelector('svg').nextSibling.textContent.trim()),
   };
 }
 // A language is named on both pages: as the other one to read, and as the chosen one in the example of settings.
-const common = new Set(['zerolux-foundry', 'Foundry', 'GitHub', 'Codex', 'git', 'Documentation', 'English', 'Français',
+const common = new Set(['zerolux-foundry', 'Foundry', 'GitHub', 'Codex', 'Claude Code', 'Google Antigravity', 'git', 'Documentation', 'English', 'Français',
   'Console', 'Menu', 'Tests', 'Interface', 'Docs', 'Code', 'Plan', '#42', '01', '02', '03', '0',
-  '07668bf', 'zerolux-foundry.com', '14 min', '42 min', '3 h 48', '35 min', 'Jira', 'Linear', 'Slack', 'Teams']);
+  '07668bf', 'Jira', 'Linear', 'Slack', 'Teams', 'Sam', 'Ada', 'Lou']);
 function translated(french, english) {
   assert.deepEqual(english.links, french.links);
   assert.deepEqual(english.brands, french.brands);
@@ -162,15 +162,9 @@ async function states(page, locale) {
       locale === 'en' ? (ready ? 'Ready' : 'On hold') : (ready ? 'Prêt' : 'En attente'));
     samples.push(await run(page, snapshot));
   }
-  // Hold the replay on the spot: both languages then show the same moment of the same ticket.
-  for (const id of ['t2', 't4', 't1']) {
-    await activate(page, `#${id}`);
-    assert.equal(await run(page, id => document.querySelector(`#${id}`).getAttribute('aria-current'), id), 'step');
-    const paced = await run(page, () => getComputedStyle(document.querySelector('.pace')).visibility === 'visible');
-    if (paced) {
-      await activate(page, '.pace');
-      assert.equal(await run(page, () => document.querySelector('.pace').innerText.trim()), locale === 'en' ? 'Resume' : 'Reprendre');
-    }
+  if (!await run(page, () => document.querySelector('.rebuild').hidden)) {
+    await activate(page, '.rebuild');
+    await page.key('Escape');
     samples.push(await run(page, snapshot));
   }
   return samples;
@@ -243,9 +237,9 @@ test('language acceptance controls reject partial translations and preserve comm
   assert.ok(english.words.includes('Docs')); assert.ok(english.words.includes('Interface'));
   for (const [selector, value, attribute] of [
     ['#titre', 'Vous écrivez le ticket.'],
-    ['.intro p', 'Vos agents IA codent, testent et se relisent.'],
+    ['.intro p', 'Un agent IA écrit le code, un autre le relit.'],
     ['.settings', 'Exemple de réglages de l’application', 'aria-label'],
-    ['.window', 'Reconstitution. L’accueil du site apparaît morceau par morceau, puis chaque ticket le modifie.', 'aria-label'],
+    ['.rebuild', 'Rejouer la création de cette page'],
     ['.tool:not(.ready) .state', 'En préparation'],
     ['title', french.title], ['meta[name=description]', french.description, 'content'],
   ]) {
@@ -275,7 +269,6 @@ test('language English layout boundaries and unavailable storage', { timeout: 60
     await page.viewport(width);
     for (const index of [0, 1, 2]) {
       await activate(page, `#f${index}`);
-      await activate(page, ['#t1', '#t2', '#t4'][index]);
       assert.deepEqual(await run(page, () => {
         const outside = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {
