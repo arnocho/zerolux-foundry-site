@@ -86,11 +86,18 @@ section { position: relative; }
 .intro, .tools { flex-direction: column; }
 .intro p { font-size: clamp(17px, 1.35cqw, 22px); line-height: 1.47; margin-top: clamp(20px, 2.9svh, 35px); max-width: 620px; }
 .tools { gap: clamp(32px, 5.25svh, 72px); margin-top: 60px; width: 100%; font-size: 15px; font-weight: 480; }
-.logos { max-width: 1160px; width: 83%; justify-content: center; gap: clamp(44px, 9cqw, 132px); line-height: 1; }
-.logos span { font-size: clamp(23px, 2.15cqw, 36px); letter-spacing: -.055em; font-weight: 650; gap: .22em; }
+.logos { max-width: 1160px; width: 92%; justify-content: center; gap: clamp(18px, 4cqw, 74px); line-height: 1; font-size: clamp(18px, 2.12cqw, 31px); }
+.logos span { position: relative; letter-spacing: -.055em; font-weight: 650; gap: .22em; white-space: nowrap; }
 .logos .gh { font-weight: 730; }
+.logos .claude { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.06em; }
 .logos svg { width: 1.15em; height: 1.15em; }
-.logos .git { font-weight: 750; font-size: clamp(30px, 2.88cqw, 48px); gap: .12em; }
+.logos .git { font-weight: 750; font-size: 1.32em; gap: .12em; }
+.logos .antigravity { gap: .06em; font-weight: 550; }
+.logos .antigravity svg { width: 1.44em; height: 1.44em; }
+.logos small {
+  position: absolute; top: 100%; left: 50%; translate: -50% 0; color: #84340c;
+  font: 560 clamp(11px, .94cqw, 14px)/1.25 Geist, sans-serif; letter-spacing: normal;
+}
 .git svg { width: .92em; height: .92em; }
 .mist {
   position: absolute; inset: 0 0 -12%; z-index: -1; overflow: hidden; pointer-events: none;
@@ -152,7 +159,6 @@ footer .lang { margin: 0; padding-inline: 0; font-weight: inherit; letter-spacin
   footer a:not(.brand, :last-child) { order: 2; }
   .outro { padding-bottom: 230px; }
 }
-@media (max-width: 1100px) { .logos { width: 92%; } }
 @media (max-width: 760px) {
   :root { --pad: 6cqw; scroll-padding-top: 25px; }
   header { padding: 12px var(--pad); gap: 10px; flex-wrap: wrap; }
@@ -170,19 +176,17 @@ footer .lang { margin: 0; padding-inline: 0; font-weight: inherit; letter-spacin
   .actions { gap: 8px; margin-top: 25px; }
   .button { font-size: 13px; min-height: 44px; padding: 11px 15px; gap: 6px; }
   .tools { gap: 25px; font-size: 14px; margin-top: 65px; }
-  .logos { flex-wrap: wrap; max-width: 415px; width: 100%; justify-content: center; gap: 22px 24px; }
-  .logos span { font-size: 21px; }
-  .logos .git { font-size: 27px; }
+  .logos { width: 100%; max-width: 19.5em; flex-wrap: wrap; gap: 12px 1.35em; font-size: clamp(14px, 4.6cqw, 21px); }
   footer .brand { font-size: 14px; }
 }
 @media (max-width: 390px) {
-  .brand { font-size: 16px; } .logos span { font-size: 19px; } .logos .git { font-size: 25px; }
+  .brand { font-size: 16px; }
   .hero .actions a { font-size: 12px; padding: 10px 12px; } .hero .actions .pale svg { display: none; }
 }
 /* The language link stays in the header down to the narrowest phones, then only in the footer. */
 @media (max-width: 372px) { header { gap: 6px; } }
 @media (max-width: 335px) { header .lang { display: none; } }
-@media (max-width: 365px) { header { padding-inline: 4%; gap: 6px; } .brand { font-size: 15px; } .logos span { font-size: 17px; } }
+@media (max-width: 365px) { header { padding-inline: 4%; gap: 6px; } .brand { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) {
   .mist canvas, .mist .grain { transition: none !important; }
   .mist canvas { animation: none !important; translate: none; } .mist .veil { opacity: .52; }

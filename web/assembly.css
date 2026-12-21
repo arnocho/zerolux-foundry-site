@@ -1,0 +1,40 @@
+/* Keep the real layout from the first paint. Only the opening pose is white. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .priming header, .priming .hero { opacity:0 }
+  /* A narrower layout can paint before the resize event cancels the desktop drag. */
+  .constructing header { overflow-x:clip }
+  .constructing .rebuild:not(:focus-visible) { opacity:0; pointer-events:none }
+}
+.hero .intro { position:relative }
+.rebuild:not([hidden]) {
+  position:absolute; top:100%; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:7px; margin-top:10px; min-height:44px;
+  padding:0 10px; color:#4b352a; font-size:14px; letter-spacing:-.02em; font-weight:500;
+}
+.rebuild .icon { width:16px; height:16px }
+.rebuild:hover { text-decoration:underline; text-underline-offset:4px }
+.construction { position:absolute; z-index:6; inset:0 0 auto; overflow:clip; pointer-events:none; user-select:none }
+.construction>* { position:absolute; left:0; top:0; color:var(--ink); transform-origin:0 0 }
+.builder { width:clamp(23px,2.1vw,32px); filter:drop-shadow(0 2px 3px #24130030); overflow:visible }
+.agent {
+  position:absolute; left:75%; top:66%; display:flex; align-items:center; gap:7px;
+  white-space:nowrap; padding:6px 10px; border:1px solid #fff; border-radius:4px 14px 14px;
+  background:color-mix(in srgb,var(--ink) 82%,black); color:white; box-shadow:0 2px 6px #2413001c;
+  font-size:13px; font-weight:640; line-height:1.1; letter-spacing:-.01em;
+}
+.agent span { padding-left:7px; border-left:1px solid #fff7; font-size:12px; font-weight:480 }
+.reverse .builder { transform:scaleX(-1) translateX(100%) }
+.reverse .agent { left:auto; right:175%; border-radius:14px 4px 14px 14px }
+@media (max-width:760px) {
+  .pointer .agent {
+    left:0; right:auto; translate:-50% 0; top:90%; border-radius:12px;
+    gap:5px; padding:5px 8px; font-size:12px;
+  }
+  .agent span { padding-left:5px; font-size:11px }
+}
+.guide { border:1.5px solid; border-radius:3px; background:color-mix(in srgb,currentColor 3%,transparent) }
+.guide b { position:absolute; width:7px; height:7px; background:white; border:1.5px solid; border-radius:1px }
+.guide b:nth-child(odd) { left:-4px } .guide b:nth-child(even) { right:-4px }
+.guide b:nth-child(-n+2) { top:-4px } .guide b:nth-child(n+3) { bottom:-4px }
+.drop { width:34px; height:34px; border:2px solid; border-radius:100%; transform-origin:center; margin:-17px }
+@media print { .construction, .rebuild { display:none !important } }

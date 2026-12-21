@@ -230,7 +230,7 @@ scripts/local hold lift HOLD_ID</code></pre>
 <h1 id="regler-h" tabindex="-1">Configure models</h1>
 <p class="lead">Two files in the <code>config</code> folder are enough. Restart the service after a change.</p>
 <h2 id="regler-modeles">Models and effort</h2>
-<p><code>config/run-config.yaml</code> maps each role to a model and an effort level. Choose a model available on your Codex account.</p>
+<p><code>config/run-config.yaml</code> maps each role to a model and an effort level. This example uses Codex. For Claude Code, choose a Claude model and set <code>provider: claude</code>.</p>
 <pre><code>aliases:
   '@planner': { provider: codex, model: gpt-6-astra, effort: high }
   '@builder': { provider: codex, model: gpt-6-astra, effort: high }

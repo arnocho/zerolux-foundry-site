@@ -7,9 +7,8 @@ import { browser } from './browser-helper.mjs';
 
 const actions = ['header .repo', '.actions a[href="./console/"]', '.actions a.pale', '.outro a'];
 const choices = ['#f0', '#f1', '#f2'];
-const plays = ['#t1', '#t2', '#t3', '#t4'];
 const headings = ['.hero h1', '#demo h2', '#fonctionnalites h2', '#integrations h2', '.outro h2'];
-const stable = [...headings, ...actions, ...choices, ...plays, '.theme-switch'];
+const stable = [...headings, ...actions, ...choices, '.theme-switch'];
 const call = (fn, ...args) => `(${fn.toString()})(...${JSON.stringify(args)})`;
 
 function rendered(selectors) {
@@ -223,13 +222,6 @@ test('forced colors preserve boundaries, state, keyboard focus and the normal of
       const info = await read(selector); focus(info, selector); await fits(selector);
       if (pixels) await painted(info, true);
     };
-    // The ticket being replayed keeps a double edge: its state never depends on color alone.
-    const replayed = async selector => {
-      for (const other of plays) {
-        const info = await read(other);
-        assert.equal(info?.borders[0][0], other === selector ? 'double' : 'solid', `${other} while ${selector} plays`);
-      }
-    };
     const expandedChoice = async selector => {
       const info = await read(selector), sign = await read(`${selector} .choice-sign`, '::after');
       assert.equal(info?.expanded, 'true'); assert.equal(info.decoration, 'underline');
@@ -285,7 +277,7 @@ test('forced colors preserve boundaries, state, keyboard focus and the normal of
           const baseline = await text();
           await media(true, palette);
           const source = call(setup, pixels) + `;document.addEventListener('DOMContentLoaded', () => {
-            requestAnimationFrame(() => { window.firstControls = ${JSON.stringify([...actions, ...choices, ...plays])}
+            requestAnimationFrame(() => { window.firstControls = ${JSON.stringify([...actions, ...choices])}
               .map(selector => [selector, (${inspect.toString()})(selector)]);
               window.firstSwitch = [(${inspect.toString()})('.theme-switch', '::before'),
                 (${inspect.toString()})('.theme-switch i')];
@@ -324,13 +316,7 @@ test('forced colors preserve boundaries, state, keyboard focus and the normal of
           assert.equal(await run(() => document.querySelector('#qstate').innerText), 'Prêt');
           await page.key(' ');
           assert.equal(await run(() => document.querySelector('#qstate').innerText), 'En attente');
-          for (const selector of plays) {
-            await control(selector, pixels); await focused(selector, pixels); await page.key('Enter');
-            await replayed(selector);
-          }
-          // Moving focus alone does not move the state indicator.
-          await run(() => document.querySelector('#t1').focus());
-          focus(await read('#t1'), 'focused ticket'); await replayed('#t4');
+          assert.equal(await run(() => document.querySelector('.rebuild').hidden), true);
         }
       }
     });
@@ -340,7 +326,7 @@ test('forced colors preserve boundaries, state, keyboard focus and the normal of
         await page.viewport(width); await media(true, 'light', 'no-preference');
         for (const js of [false, true]) {
           await load({ prefix: '/nested/', js, setup: call(setup, true) });
-          for (const selector of [...actions, ...choices, ...plays]) await control(selector);
+          for (const selector of [...actions, ...choices]) await control(selector);
           await focused('.theme-switch');
           boundary(await read('.theme-switch', '::before'), 'switch without drawing');
           boundary(await read('.theme-switch i'), 'thumb without drawing');
@@ -368,7 +354,7 @@ test('forced colors preserve boundaries, state, keyboard focus and the normal of
         finally { await run(() => fixtureStyle.remove()); }
         await verify();
       };
-      for (const selector of [...actions, '.menu', ...choices, ...plays]) {
+      for (const selector of [...actions, '.menu', ...choices]) {
         const verify = async () => boundary(await read(selector), selector);
         for (const rule of ['display:none', 'visibility:hidden', 'opacity:0', 'border:0', 'border-color:Canvas']) {
           await fixture(`${selector} {${rule} !important}`, verify);
@@ -395,10 +381,6 @@ test('forced colors preserve boundaries, state, keyboard focus and the normal of
       for (const rule of ['.theme-switch:before {display:none}', '.theme-switch i {visibility:hidden}',
         '.theme-switch i {border-color:Canvas !important}', '.theme-switch i {transform:none !important}']) {
         await fixture(rule, () => switchStates());
-      }
-      await focused('#t2'); await page.key('Enter');
-      for (const rule of ['border-style:solid', 'border:0', 'background:Highlight; border-style:solid']) {
-        await fixture(`#t2 {${rule} !important}`, () => replayed('#t2'));
       }
       // Same-color screenshot control: restoring the border must restore painted pixels.
       await center('.actions a.pale');

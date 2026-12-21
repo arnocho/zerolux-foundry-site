@@ -24,7 +24,7 @@ test('policy: the home page and the guides work under the headers of the host, i
       await page.evaluate(`scrollTo(0, ${y})`);
       await page.evaluate(frames);
     }
-    for (const selector of ['#f1', '#f2', '#f0', '#hold', '#hold', '.theme-switch', '#t2', '#t4', '#t1']) {
+    for (const selector of ['#f1', '#f2', '#f0', '#hold', '#hold', '.theme-switch', '.rebuild']) {
       await press(selector);
       await page.evaluate(frames);
     }

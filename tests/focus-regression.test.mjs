@@ -245,13 +245,10 @@ test('local destination cues and unobstructed feature outlines in offline Chromi
         await page.key(' ');
         assert.equal(await value(`${$('.theme-switch')}.getAttribute('aria-checked')`), String(checked !== 'true'));
         assert.equal(await value('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
-        for (const id of ['t1', 't2', 't3', 't4']) {
-          await tabTo(`#${id}`); await page.key('Enter');
-          assert.equal(await value('document.activeElement.getAttribute("aria-current")'), 'step');
-          assert.equal(await value('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
-          // Each ticket is followed by the link to its own pull request.
-          await page.key('Tab');
-          assert.match(await value('document.activeElement.href'), /zerolux-foundry-site\/pull\/\d+$/);
+        if (motion === 'reduce') assert.equal(await value('document.querySelector(".rebuild").hidden'), true);
+        else {
+          await tabTo('.rebuild'); await page.key('Enter');
+          assert.equal(await value('document.activeElement.matches(".rebuild")'), true);
           assert.equal(await value('getComputedStyle(document.activeElement).outlineStyle'), 'solid');
         }
         if (width <= 760) {

@@ -76,7 +76,13 @@ test('skip navigation boundaries and independent regression controls', { timeout
   page = await browser();
   const run = (fn, ...args) => page.evaluate(`(${fn.toString()})(...${JSON.stringify(args)})`);
   const stable = async () => assert.deepEqual(await run(content, headings, controls), { headings, controls });
-  const measure = () => run(layout, selectors);
+  const measure = async () => {
+    // Measure the placed controls. Their entrance uses deliberate translations.
+    await page.wait('!document.documentElement.classList.contains("priming")');
+    await run(() => document.querySelector('.construction')?.getAnimations({subtree:true}).forEach(a => a.finish()));
+    await page.wait('!document.querySelector(".construction")');
+    return run(layout, selectors);
+  };
   const css = value => run(value => {
     window.regressionStyle = document.createElement('style');
     regressionStyle.textContent = value; document.head.append(regressionStyle);
