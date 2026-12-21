@@ -1,6 +1,8 @@
 /* Keep the real layout from the first paint. Only the opening pose is white. */
 @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   .priming header, .priming .hero { opacity:0 }
+  /* A narrower layout can paint before the resize event cancels the desktop drag. */
+  .constructing header { overflow-x:clip }
   .constructing .rebuild:not(:focus-visible) { opacity:0; pointer-events:none }
 }
 .hero .intro { position:relative }
