@@ -2,31 +2,26 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { planned } from '../scripts/english-words.mjs';
-import { toolLabels } from '../scripts/english.mjs';
 
 const read = file => readFile(`web/${file}`, 'utf8');
 const repository = 'https://github.com/arnocho/zerolux-foundry';
 
-test('home tools are documented or clearly marked as planned in both languages', async () => {
-  for (const prefix of ['', 'en/']) {
-    const home = prefix+'index.html', guides = await read(prefix+'docs.html');
-    const html = await read(home), strip = html.slice(html.indexOf('<div class="logos">'), html.indexOf('</div>', html.indexOf('<div class="logos">')));
-    const tools = [...strip.matchAll(/<\/svg>([^<]+)(?:<small> ([^<]+)<\/small>)?<\/span>/g)];
-    assert.deepEqual(tools.map(([, name]) => name), ['GitHub', 'Codex', 'git', 'Claude Code', 'Google Antigravity'], home);
-    for (const [, name, label] of tools) {
-      if (planned.has(name)) assert.equal(label, prefix ? 'Coming soon' : 'Bientôt');
-      else { assert.equal(label, undefined); assert.ok(guides.includes(name), name); }
-    }
+test('the home pages show the same five tools without badges', async () => {
+  for (const home of ['index.html', 'en/index.html']) {
+    const html = await read(home);
+    const strip = html.match(/<div class="logos">([\s\S]*?)<\/div>/)[1];
+    const tools = [...strip.matchAll(/<\/svg>([^<]+)<\/span>/g)].map(([, name]) => name);
+    assert.deepEqual(tools, ['GitHub', 'Codex', 'git', 'Claude Code', 'Google Antigravity'], home);
+    assert.doesNotMatch(strip, /<small|Bientôt|Coming soon/i, home);
     assert.doesNotMatch(html, /docker/i, home);
   }
 });
 
-test('releasing a tool removes only its badge and leaves the brand intact', async () => {
-  const home = await read('index.html');
-  const published = toolLabels(home, new Set());
-  assert.ok(published.includes('</svg>Google Antigravity</span>'));
-  assert.equal(toolLabels(published), home);
+test('both guides cover source control and the configured agent providers', async () => {
+  for (const page of ['docs.html', 'en/docs.html']) {
+    const guide = await read(page);
+    for (const tool of ['GitHub', 'Codex', 'git', 'Claude Code']) assert.ok(guide.includes(tool), tool);
+  }
 });
 
 test('home page and guides agree on who publishes: Foundry prepares the commit, the reader decides', async () => {

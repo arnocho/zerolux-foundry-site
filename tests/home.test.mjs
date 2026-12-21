@@ -21,7 +21,7 @@ test('French home, keyboard navigation, offline resources and mist lifecycle', {
   await page.load();
 
   await t.test('both fonts, five static brands, definitive headings and local links', async () => {
-    assert.deepEqual(await value(`[...document.querySelectorAll('.logos span')].map(e => e.querySelector('svg').nextSibling.data)`),
+    assert.deepEqual(await value(`[...document.querySelectorAll('.logos span')].map(e => e.textContent)`),
       ['GitHub', 'Codex', 'git', 'Claude Code', 'Google Antigravity']);
     assert.deepEqual(await value(`[...document.fonts].map(f => [f.family, f.status])`), [['Geist', 'loaded'], ['Mono', 'loaded']]);
     verifyDestinations = async () => {

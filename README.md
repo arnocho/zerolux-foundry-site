@@ -6,7 +6,7 @@ Le bandeau d’accueil se construit sur place en 4 secondes. Trois curseurs repr
 
 La section des intégrations distingue ce qui existe (GitHub, trait plein) de ce qui est en préparation (traits pointillés). Les logos de `web/logos/` appartiennent à leurs propriétaires.
 
-Le bandeau reprend le [symbole monochrome de Google Antigravity](https://antigravity.google/press/). Lorsqu’un outil devient disponible, documenter sa configuration, retirer son nom de `planned` dans `scripts/english-words.mjs`, puis lancer `node scripts/english.mjs`. La mention « Bientôt » disparaît dans les deux langues.
+Le bandeau reprend le [symbole monochrome de Google Antigravity](https://antigravity.google/press/).
 
 La maquette de référence est dans `design/`. Seul le contenu de `web/` est destiné à être servi. Les polices Geist et Geist Mono sont distribuées avec leur [licence OFL](web/fonts/Geist-LICENSE.txt).
 

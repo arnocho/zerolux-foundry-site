@@ -1,8 +1,5 @@
 // English for the pages, read by scripts/english.mjs with the words of web/language.mjs.
 // A sentence cut by a command or a link is translated piece by piece, in the order of the page.
-// Remove a tool from this list when it ships, then regenerate both home pages.
-export const planned = new Set(['Google Antigravity']);
-
 // Texts that read the same in both languages: names, commands and the engine's own messages.
 export const same = new Set([
   "zerolux-foundry",

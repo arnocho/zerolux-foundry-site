@@ -87,17 +87,13 @@ section { position: relative; }
 .intro p { font-size: clamp(17px, 1.35cqw, 22px); line-height: 1.47; margin-top: clamp(20px, 2.9svh, 35px); max-width: 620px; }
 .tools { gap: clamp(32px, 5.25svh, 72px); margin-top: 60px; width: 100%; font-size: 15px; font-weight: 480; }
 .logos { max-width: 1160px; width: 92%; justify-content: center; gap: clamp(18px, 4cqw, 74px); line-height: 1; font-size: clamp(18px, 2.12cqw, 31px); }
-.logos span { position: relative; letter-spacing: -.055em; font-weight: 650; gap: .22em; white-space: nowrap; }
+.logos span { letter-spacing: -.055em; font-weight: 650; gap: .22em; white-space: nowrap; }
 .logos .gh { font-weight: 730; }
 .logos .claude { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.06em; }
 .logos svg { width: 1.15em; height: 1.15em; }
 .logos .git { font-weight: 750; font-size: 1.32em; gap: .12em; }
 .logos .antigravity { gap: .06em; font-weight: 550; }
 .logos .antigravity svg { width: 1.44em; height: 1.44em; }
-.logos small {
-  position: absolute; top: 100%; left: 50%; translate: -50% 0; color: #84340c;
-  font: 560 clamp(11px, .94cqw, 14px)/1.25 Geist, sans-serif; letter-spacing: normal;
-}
 .git svg { width: .92em; height: .92em; }
 .mist {
   position: absolute; inset: 0 0 -12%; z-index: -1; overflow: hidden; pointer-events: none;

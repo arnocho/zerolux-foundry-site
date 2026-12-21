@@ -105,7 +105,7 @@
     const logos = [...hero.querySelectorAll('.logos>span')];
     const last = logos.at(-1).getBoundingClientRect(), first = logos[0].getBoundingClientRect();
     // The label sits below Ada on mobile and extends to her right on larger screens.
-    const rail = Math.max(first.bottom, last.bottom) + scrollY + 18;
+    const rail = Math.max(first.bottom, last.bottom) + scrollY + 8;
     const end = Math.min(width - (small ? 56 : 132), last.right-10);
     // Let Lou fade out and reappear beside the button when the name won't fit past the title.
     const edge = width - (small ? 56 : 18);
